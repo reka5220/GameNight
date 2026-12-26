@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DMV Family Game Night</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            cream: { 50: '#FFFDF9', 100: '#FAF6F0', 200: '#F2E9DC', 300: '#E6D8C3' },
+            ink: { 900: '#1E1B18', 700: '#4A433D', 500: '#786F67' },
+            coral: { 500: '#FF5A5F', 600: '#E6454A' },
+            amberpop: { 400: '#FBBF24', 500: '#F59E0B' },
+            tealpop: { 500: '#14B8A6', 600: '#0D9488' },
+            berry: { 500: '#8B5CF6', 600: '#7C3AED' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: #FAF6F0;
+      color: #1E1B18;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Warm Playful Background Pattern */
+    .warm-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 90, 95, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.12) 0%, transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(20, 184, 166, 0.10) 0%, transparent 48%),
+        #FAF6F0;
+    }
+    .bg-dot-grid {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(30, 27, 24, 0.06) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+    }
+    .float-shape {
+      position: absolute; border-radius: 9999px; opacity: 0.35; filter: blur(48px);
+      animation: gentleFloat 16s ease-in-out infinite alternate;
+    }
+    .shape-1 { width: 320px; height: 320px; background: #FFD6A5; top: -80px; left: -60px; }
+    .shape-2 { width: 280px; height: 280px; background: #FFADAD; bottom: 8%; right: -60px; animation-delay: -5s; }
+    .shape-3 { width: 260px; height: 260px; background: #A0E7E5; top: 45%; left: 38%; animation-delay: -9s; opacity: 0.25; }
+    @keyframes gentleFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -24px) scale(1.08); }
+    }
+
+    /* Tactile Living-Room Party Cards */
+    .party-card {
+      background: #FFFFFF;
+      border: 2px solid #EAE0D2;
+      box-shadow: 0 8px 0 #E6D8C3, 0 18px 36px rgba(30, 27, 24, 0.06);
+    }
+    .party-card-soft {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 2px solid #EAE0D2;
+      box-shadow: 0 10px 28px rgba(30, 27, 24, 0.06);
+    }
+
+    /* Tactile 3D Pressable Buttons */
+    .btn-3d {
+      transition: transform 0.15s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .btn-3d:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.03); }
+    .btn-3d:active:not(:disabled) { transform: translateY(3px) scale(0.98); }
+
+    .btn-coral {
+      background: #FF5A5F; color: #FFFFFF;
+      box-shadow: 0 5px 0 #CC3B40, 0 12px 24px rgba(255, 90, 95, 0.28);
+    }
+    .btn-coral:active:not(:disabled) { box-shadow: 0 2px 0 #CC3B40; }
+
+    .btn-teal {
+      background: #0D9488; color: #FFFFFF;
+      box-shadow: 0 5px 0 #0F766E, 0 12px 24px rgba(13, 148, 136, 0.25);
+    }
+    .btn-teal:active:not(:disabled) { box-shadow: 0 2px 0 #0F766E; }
+
+    .btn-amber {
+      background: #F59E0B; color: #1E1B18;
+      box-shadow: 0 5px 0 #C77C06, 0 12px 24px rgba(245, 158, 11, 0.28);
+    }
+    .btn-amber:active:not(:disabled) { box-shadow: 0 2px 0 #C77C06; }
+
+    .btn-berry {
+      background: #7C3AED; color: #FFFFFF;
+      box-shadow: 0 5px 0 #5B21B6, 0 12px 24px rgba(124, 58, 237, 0.25);
+    }
+    .btn-berry:active:not(:disabled) { box-shadow: 0 2px 0 #5B21B6; }
+
+    .btn-white {
+      background: #FFFFFF; color: #1E1B18; border: 2px solid #E6D8C3;
+      box-shadow: 0 4px 0 #E6D8C3;
+    }
+    .btn-white:active:not(:disabled) { box-shadow: 0 1px 0 #E6D8C3; }
+
+    /* Game Mode Card Hover */
+    .mode-card {
+      transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    .mode-card:hover {
+      transform: translateY(-5px);
+      border-color: #FF5A5F;
+      box-shadow: 0 12px 0 #E6D8C3, 0 22px 40px rgba(30, 27, 24, 0.10);
+    }
+    .mode-card:active { transform: translateY(1px); }
+
+    /* Entrance & Micro Animations */
+    .stage-in { animation: stageIn 0.42s cubic-bezier(0.16, 1.15, 0.3, 1) both; }
+    @keyframes stageIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-bounce { animation: popBounce 0.45s cubic-bezier(0.18, 1.45, 0.32, 1) both; }
+    @keyframes popBounce {
+      0% { opacity: 0; transform: scale(0.7) translateY(12px); }
+      70% { opacity: 1; transform: scale(1.06) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .stagger {
+      animation: stageIn 0.45s cubic-bezier(0.16, 1.2, 0.3, 1) both;
+      animation-delay: calc(var(--i, 0) * 55ms);
+    }
+    .crown-wiggle {
+      display: inline-block;
+      animation: crownWiggle 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes crownWiggle {
+      0% { transform: translateY(0) rotate(-7deg) scale(1); }
+      100% { transform: translateY(-7px) rotate(7deg) scale(1.1); }
+    }
+
+    /* Timer Ring */
+    .timer-ring-circle {
+      transition: stroke-dashoffset 0.85s linear, stroke 0.3s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    .timer-urgent { animation: urgentPulse 0.55s ease-in-out infinite alternate; }
+    @keyframes urgentPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    /* Option Cards */
+    .opt-A { background: #FFF1F2; border-color: #FDA4AF; color: #881337; }
+    .opt-B { background: #EFF6FF; border-color: #93C5FD; color: #1E3A8A; }
+    .opt-C { background: #FFFBEB; border-color: #FCD34D; color: #78350F; }
+    .opt-D { background: #F0FDFA; border-color: #5EEAD4; color: #134E4A; }
+
+    .opt-badge-A { background: #FF5A5F; color: #FFF; }
+    .opt-badge-B { background: #3B82F6; color: #FFF; }
+    .opt-badge-C { background: #F59E0B; color: #1E1B18; }
+    .opt-badge-D { background: #0D9488; color: #FFF; }
+
+    .opt-correct {
+      background: #10B981 !important; border-color: #059669 !important; color: #FFFFFF !important;
+      box-shadow: 0 6px 0 #047857, 0 14px 30px rgba(16, 185, 129, 0.35) !important;
+      animation: popBounce 0.45s ease both;
+    }
+    .opt-dim { opacity: 0.42; transform: scale(0.98); }
+
+    /* Vote Bar Grow */
+    .vote-bar-fill { animation: barGrow 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes barGrow { from { width: 0%; } }
+
+    /* Floating Emoji Layer */
+    #reactionLayer { position: fixed; inset: 0; pointer-events: none; z-index: 70; overflow: hidden; }
+    .floating-emoji {
+      position: absolute; bottom: 72px; line-height: 1; user-select: none; will-change: transform, opacity;
+      filter: drop-shadow(0 6px 12px rgba(30, 27, 24, 0.18));
+      animation: floatUp var(--dur, 2.6s) cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translate3d(0, 0, 0) scale(0.4) rotate(var(--r0, -10deg)); opacity: 0; }
+      15% { transform: translate3d(var(--dx1, 18px), -14vh, 0) scale(1.3) rotate(var(--r1, 10deg)); opacity: 1; }
+      65% { transform: translate3d(var(--dx2, -24px), -55vh, 0) scale(1.08) rotate(var(--r2, -12deg)); opacity: 0.95; }
+      100% { transform: translate3d(var(--dx3, 14px), -90vh, 0) scale(0.75) rotate(var(--r3, 14deg)); opacity: 0; }
+    }
+    .reaction-tag {
+      display: block; font-size: 0.68rem; font-weight: 800; text-align: center;
+      color: #1E1B18; background: #FFFFFF; border: 1.5px solid #E6D8C3;
+      padding: 1px 8px; border-radius: 999px; margin-top: 3px; white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+
+    /* Countdown Overlay */
+    #countdownOverlay {
+      position: fixed; inset: 0; z-index: 95; display: none;
+      align-items: center; justify-content: center; flex-direction: column;
+      background: rgba(250, 246, 240, 0.94); backdrop-filter: blur(14px);
+    }
+    #countdownOverlay.active { display: flex; }
+    .cd-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(6rem, 24vw, 12rem);
+      font-weight: 700; line-height: 1; color: #FF5A5F;
+      text-shadow: 0 8px 0 #FFD6A5;
+      animation: popBounce 0.75s cubic-bezier(0.18, 1.45, 0.32, 1) both;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #DCCBB4; border-radius: 999px; }
+  </style>
+</head>
+<body class="selection:bg-amberpop-400 selection:text-ink-900">
+  <div class="warm-bg">
+    <div class="bg-dot-grid"></div>
+    <div class="float-shape shape-1"></div>
+    <div class="float-shape shape-2"></div>
+    <div class="float-shape shape-3"></div>
+  </div>
+
+  <!-- Floating Reactions -->
+  <div id="reactionLayer" aria-hidden="true"></div>
+
+  <!-- Countdown Overlay -->
+  <div id="countdownOverlay" aria-live="assertive">
+    <div class="text-center px-6">
+      <div id="cdBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberpop-400/25 border-2 border-amberpop-500 text-ink-900 text-xs sm:text-sm font-extrabold uppercase tracking-widest mb-4">GET READY!</div>
+      <div id="cdNumber" class="cd-num">3</div>
+      <div id="cdSubtitle" class="text-ink-700 text-lg sm:text-2xl font-bold mt-4">Eyes on the screen!</div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[90] hidden px-5 py-2.5 rounded-full bg-ink-900 text-white font-bold text-sm shadow-xl whitespace-nowrap pop-bounce"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b-2 border-cream-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <button id="homeBtn" class="flex items-center gap-2.5 group text-left shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-coral-500 text-white flex items-center justify-center text-xl shadow-[0_4px_0_#CC3B40] group-hover:scale-105 transition">
+          🎲
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-lg sm:text-xl text-ink-900 tracking-tight">DMV <span class="text-coral-500">Game Night</span></div>
+          <div id="headerSubStatus" class="text-[11px] font-bold text-ink-500">Living Room Party Hub</div>
+        </div>
+      </button>
+
+      <!-- Active Room Pill (ONLY visible when inside a lobby or game) -->
+      <div id="headerRoomPill" class="hidden items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-200/80 border-2 border-cream-300">
+        <span class="w-2.5 h-2.5 rounded-full bg-tealpop-500 animate-pulse"></span>
+        <span class="text-xs font-extrabold text-ink-700">ROOM <strong id="headerRoomCode" class="text-coral-500 tracking-widest text-sm ml-0.5"></strong></span>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openRosterBtn" class="btn-3d btn-white px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5" title="Family Roster & Standings">
+          <span>👨‍👩‍👧‍👦</span>
+          <span class="hidden sm:inline">Family & Scores</span>
+        </button>
+        <button id="muteBtn" class="btn-3d btn-white p-2 rounded-xl text-ink-900" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+          <span id="soundIcon" class="text-base leading-none">🔊</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Stage -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 pt-6 pb-28">
+    <div id="screenRoot"></div>
+  </main>
+
+  <!-- Floating Reaction Bar (visible when in a lobby or game) -->
+  <div id="reactionBarWrap" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-md">
+    <div class="party-card-soft rounded-full px-3 py-1.5 flex items-center justify-between gap-1">
+      <span class="hidden sm:inline text-[11px] font-extrabold uppercase tracking-wider text-ink-500 pl-2">React</span>
+      <div class="flex items-center justify-around flex-1 gap-1">
+        <button data-emoji="👏" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90">👏</button>
+        <button data-emoji="😂" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90">😂</button>
+        <button data-emoji="🔥" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90">🔥</button>
+        <button data-emoji="🤦" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90">🤦</button>
+        <button data-emoji="🤯" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90">🤯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Family Roster & Scores Modal -->
+  <div id="rosterModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-ink-900/50 backdrop-blur-sm">
+    <div class="party-card w-full max-w-3xl rounded-3xl p-6 max-h-[88vh] flex flex-col pop-bounce">
+      <div class="flex items-center justify-between gap-3 mb-4 shrink-0">
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-coral-500">Family Night Hub</div>
+          <h2 class="font-display text-2xl font-bold text-ink-900">Scores, Crowns & Family Roster</h2>
+        </div>
+        <button id="closeRosterBtn" class="btn-3d btn-white w-9 h-9 rounded-xl font-black text-ink-700">✕</button>
+      </div>
+
+      <div class="flex gap-2 mb-4 shrink-0 flex-wrap">
+        <button data-mtab="players" class="modal-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-coral-500 text-white">🏆 Live Players</button>
+        <button data-mtab="crowns" class="modal-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-cream-200 text-ink-700">👑 Most Likely Crowns</button>
+        <button data-mtab="roster" class="modal-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-cream-200 text-ink-700">👨‍👩‍👧‍👦 22 Family Names</button>
+      </div>
+
+      <div id="rosterModalBody" class="overflow-y-auto flex-1 pr-1"></div>
+
+      <div class="flex items-center justify-between pt-4 mt-4 border-t-2 border-cream-200 shrink-0">
+        <button id="resetAllStatsBtn" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-coral-600 text-xs font-extrabold border border-rose-200">Reset Scores & Crowns</button>
+        <button id="doneRosterBtn" class="btn-3d btn-teal px-5 py-2 rounded-xl text-xs font-extrabold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- URL / QR Settings Modal (Accessible inside active Lobby) -->
+  <div id="qrSettingsModal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-ink-900/50 backdrop-blur-sm">
+    <div class="party-card w-full max-w-lg rounded-3xl p-6 pop-bounce">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-xl font-bold text-ink-900">Edit Join Link for QR Code</h3>
+        <button id="closeQrSettingsBtn" class="btn-3d btn-white w-8 h-8 rounded-xl font-bold">✕</button>
+      </div>
+      <p class="text-xs text-ink-700 mb-3 leading-relaxed">
+        When hosted on <strong>GitHub Pages</strong> (or any HTTPS link), the QR code automatically uses your live page URL. If you're testing locally, paste your live GitHub Pages URL below:
+      </p>
+      <input id="customUrlInput" type="url" placeholder="https://yourname.github.io/family-game-night/" class="w-full px-4 py-3 rounded-2xl bg-cream-100 border-2 border-cream-300 text-sm font-semibold text-ink-900 outline-none focus:border-coral-500 mb-3" />
+      <div class="flex justify-between items-center gap-2">
+        <button id="resetUrlBtn" class="text-xs font-extrabold text-tealpop-600 hover:underline">Use Current Page URL</button>
+        <button id="saveUrlBtn" class="btn-3d btn-coral px-5 py-2.5 rounded-xl text-xs font-extrabold">Save & Update QR</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ALL PRESERVED GAME DATA (EXACT 22 NAMES + 50 MOST LIKELY + ALL TRIVIA)
+    // =========================================================================
+    const DEFAULT_FAMILY_ROSTER = [
+      "Denise", "Olivia", "DeNina", "Destinie", "Noah", "Kesia", "Milton",
+      "Debora", "Nina", "Rock", "Darlene", "Reka", "Charles", "Kadafy",
+      "Rob", "Toni", "Big Di", "Daniel", "Nada", "Sam", "Jonathan", "Lil Di"
+    ];
+
+    const AVATARS = ["😎", "👑", "🎤", "🔥", "🦀", "🦊", "🦁", "🐼", "🦄", "🎧", "🌟", "🍕", "🎯", "🦋", "🏀", "💃"];
+    const PLAYER_COLORS = ["#FF5A5F", "#0D9488", "#F59E0B", "#7C3AED", "#3B82F6", "#EC4899", "#10B981", "#EA580C"];
+
+    const MOST_LIKELY_QUESTIONS = [
+      "Who would most likely get kicked out of a restaurant or bar?",
+      "Who would most likely show up an hour late holding an iced coffee like nothing happened?",
+      "Who would most likely start an intense debate at the cookout over who makes the best mac & cheese?",
+      "Who would most likely accidentally send a screenshot to the exact person they were talking about?",
+      "Who would most likely hog the aux cord and play nothing but throwbacks all night?",
+      "Who would most likely fall asleep first during family movie night and swear they were \"just resting their eyes\"?",
+      "Who would most likely pack 12 outfits for a 2-day weekend trip?",
+      "Who would most likely become a viral TikTok star by complete accident?",
+      "Who would most likely lose their phone while actively holding it in their hand?",
+      "Who would most likely get pulled over and somehow charm their way out of a ticket?",
+      "Who would most likely survive the longest in a scary movie because they run straight to the car?",
+      "Who would most likely sneak an extra plate to-go before everybody else even finishes eating?",
+      "Who would most likely spend $80 at Target when they only went in for toothpaste?",
+      "Who would most likely be the first person on the dance floor when \"Before I Let Go\" drops?",
+      "Who would most likely argue with the GPS and still think they know a better shortcut?",
+      "Who would most likely adopt a stray animal on a random Tuesday without telling anyone?",
+      "Who would most likely win a reality TV show just by staying calm and reading everybody else?",
+      "Who would most likely forget what they walked into the kitchen for—three times in a row?",
+      "Who would most likely take 25 photos of the exact same pose just to get \"one good one\"?",
+      "Who would most likely order the most complicated coffee drink in line?",
+      "Who would most likely cry during a heartwarming commercial?",
+      "Who would most likely try to fix something themselves and make it twice as broken?",
+      "Who would most likely text back \"on my way\" while still sitting on the bed in a towel?",
+      "Who would most likely laugh so hard at their own joke that they never finish telling it?",
+      "Who would most likely become a billionaire from a totally random side hustle?",
+      "Who would most likely accidentally hit \"Reply All\" on a dramatic family group chat message?",
+      "Who would most likely touch the thermostat FIRST after everyone agreed not to touch it?",
+      "Who would most likely get caught dancing in the car at a red light?",
+      "Who would most likely challenge someone to Spades and immediately accuse them of reneging?",
+      "Who would most likely say \"I'm never drinking again\" and still show up to brunch the next morning?",
+      "Who would most likely show up to the airport 4 hours early just in case?",
+      "Who would most likely sprint through the airport gate right as the doors are closing?",
+      "Who would most likely get lost inside a mall they've been to fifty times?",
+      "Who would most likely read the entire menu for 15 minutes and still order chicken tenders or wings?",
+      "Who would most likely put Old Bay on something that definitely does NOT need Old Bay?",
+      "Who would most likely ask for extra mumbo sauce and still complain it's not enough?",
+      "Who would most likely drop their phone straight onto their face while scrolling in bed?",
+      "Who would most likely give the best unsolicited life advice at 2:00 AM?",
+      "Who would most likely start cleaning the whole house the moment company says they're outside?",
+      "Who would most likely pretend they didn't hear their name called so they don't have to get up?",
+      "Who would most likely bring a whole suitcase of snacks to the movie theater?",
+      "Who would most likely win an Oscar for the most dramatic retelling of a minor inconvenience?",
+      "Who would most likely buy a gym membership in January and only visit the smoothie bar?",
+      "Who would most likely answer \"I'm good\" when everybody can clearly tell they are NOT good?",
+      "Who would most likely keep a plastic bag stuffed full of other plastic bags under the sink?",
+      "Who would most likely be the unofficial family detective who finds out everything in 5 minutes?",
+      "Who would most likely accidentally fall in love with a fictional character?",
+      "Who would most likely double-check the oven, the front door, AND the iron before leaving?",
+      "Who would most likely turn a quick 10-minute errand into a 3-hour adventure?",
+      "Who would most likely host the next DMV Family Game Night—and demand a rematch?"
+    ];
+
+    const CULTURE_DMV_QUESTIONS = [
+      { q: "Which iconic Washington, D.C. landmark on U Street is world-famous for its chili half-smokes and survived the 1968 riots?", opts: ["Eastern Market", "Ben's Chili Bowl", "Horace & Dickie's", "Florida Avenue Grill"], ans: 1, fact: "Opened in 1958 by Ben and Virginia Ali, Ben's Chili Bowl is a U Street institution!" },
+      { q: "What classic DMV condiment—sweet, tangy, and slightly spicy—is famously drizzled over fried chicken wings and fries?", opts: ["Yum Yum Sauce", "Comeback Sauce", "Mumbo Sauce", "Sriracha Mayo"], ans: 2, fact: "Mumbo sauce is a staple across D.C. carryouts and Prince George's County!" },
+      { q: "Which legendary D.C. musician is widely celebrated as the \"Godfather of Go-Go\"?", opts: ["Chuck Brown", "Marvin Gaye", "Donny Hathaway", "Babyface"], ans: 0, fact: "Chuck Brown blended funk, jazz, and Latin percussion to birth D.C.'s official music genre." },
+      { q: "What seasoning blend is practically a religion across Maryland for steamed blue crabs, fries, and even popcorn?", opts: ["Lawry's", "Slap Ya Mama", "Tajín", "Old Bay"], ans: 3, fact: "Old Bay was created in Baltimore in 1939 and named after the Old Bay Line steamships." },
+      { q: "Which historic HBCU in Northwest D.C. is known as \"The Mecca\"?", opts: ["Bowie State University", "Howard University", "Morgan State University", "Hampton University"], ans: 1, fact: "Founded in 1867, Howard University is one of the nation's most storied HBCUs." },
+      { q: "On the classic 90s sitcom Martin, what was the name of the fictional radio station where Martin Payne worked?", opts: ["WDJY", "KISS-FM", "WZUP", "WPGC"], ans: 2, fact: "WZUP 103.5! \"You so crazy!\"" },
+      { q: "Which National Harbor attraction in Prince George's County stands 180 feet tall overlooking the Potomac River?", opts: ["The Capital Wheel", "The Tidal Basin Tower", "The Wharf Spire", "Potomac Eye"], ans: 0, fact: "The Capital Wheel has 42 climate-controlled gondolas and lights up the harbor nightly." },
+      { q: "In The Fresh Prince of Bel-Air, which city did Will Smith get sent away from to live with Aunt Viv and Uncle Phil?", opts: ["Baltimore", "Washington, D.C.", "Newark", "West Philadelphia"], ans: 3, fact: "In West Philadelphia born and raised, on the playground is where I spent most of my days." },
+      { q: "Which wildly popular burger-and-fries chain was founded in Arlington, Virginia in 1986 and serves fries cooked in peanut oil?", opts: ["Five Guys", "Shake Shack", "Cook Out", "Zaxby's"], ans: 0, fact: "Five Guys started right in Arlington, VA before exploding nationwide!" },
+      { q: "Which clothing brand founded by Daymond John became a 90s hip-hop staple standing for \"For Us By Us\"?", opts: ["Phat Farm", "Sean John", "FUBU", "Karl Kani"], ans: 2, fact: "FUBU launched in Hollis, Queens in 1992 and reshaped streetwear forever." },
+      { q: "In the movie Coming to America, what was the name of the fast-food restaurant owned by Cleo McDowell?", opts: ["Burger Kingz", "McDowell's", "Big Prince", "Zamunda Grill"], ans: 1, fact: "\"They got the Golden Arches, mine is the Golden Arcs!\"" },
+      { q: "Which D.C. neighborhood—once called \"Black Broadway\"—was home to Duke Ellington and historic jazz clubs?", opts: ["Georgetown", "Adams Morgan", "Foggy Bottom", "U Street Corridor"], ans: 3, fact: "U Street was the heart of Black culture and nightlife in Washington, D.C." },
+      { q: "In Maryland, what individual state sport was officially adopted in 1962—years before lacrosse became the state team sport?", opts: ["Jousting", "Sailing", "Crab Picking", "Horse Racing"], ans: 0, fact: "Yep—Maryland's official individual state sport is jousting!" },
+      { q: "Which 90s sitcom featured four close friends—Khadijah, Synclaire, Regine, and Max—sharing a brownstone in Brooklyn?", opts: ["Girlfriends", "Living Single", "A Different World", "Half & Half"], ans: 1, fact: "Living Single premiered in 1993 and starred Queen Latifah, Kim Coles, Kim Fields, and Erika Alexander." },
+      { q: "What staple Virginia coastal metro area is known worldwide for its Hampton Roads crabs, oysters, and beaches?", opts: ["Roanoke", "Charlottesville", "Norfolk / Virginia Beach", "Lynchburg"], ans: 2, fact: "Virginia is also famous for Smithfield ham and Chesapeake Bay oysters!" },
+      { q: "Which fast-food biscuit and chicken brand across the South and DMV is famous for \"Bo-Berry Biscuits\"?", opts: ["Church's", "Zaxby's", "Raising Cane's", "Bojangles"], ans: 3, fact: "Bojangles started in Charlotte in 1977 and has loyal fans across the DMV." },
+      { q: "Which iconic sneaker line created with Michael Jordan debuted in 1985 and was famously \"banned\" by the NBA?", opts: ["Air Jordan 1", "Air Force 1", "Air Max 90", "Foamposite"], ans: 0, fact: "Nike happily paid the $5,000-per-game fine—turning it into sneaker history!" },
+      { q: "Which DMV region turned the Nike Air Foamposite One into a legendary cultural uniform?", opts: ["Richmond", "Washington, D.C. & PG County", "Ocean City", "Frederick"], ans: 1, fact: "The DMV embraced Foamposites like nowhere else on Earth—earning them iconic local status." }
+    ];
+
+    const MUSIC_QUESTIONS = [
+      { q: "Which iconic D.C. go-go classic by Chuck Brown includes the unforgettable call-and-response \"We need some money\"?", opts: ["Bustin' Loose", "We Need Some Money", "Run Joe", "Go-Go Swing"], ans: 1, fact: "\"We Need Some Money\" (1984) by Chuck Brown & The Soul Searchers gets the whole room chanting!" },
+      { q: "Which Frankie Beverly & Maze anthem makes every family rush straight to the Electric Slide?", opts: ["Before I Let Go", "Joy and Pain", "Happy Feelin's", "Can't Get Over You"], ans: 0, fact: "When \"Before I Let Go\" drops at the cookout, you automatically get up!" },
+      { q: "Which legendary D.C. go-go band is known for the smash hit \"Overnight Scenario\"?", opts: ["Trouble Funk", "EU (Experience Unlimited)", "Rare Essence", "Backyard Band"], ans: 2, fact: "Rare Essence is one of the longest-running and most beloved go-go bands in DMV history." },
+      { q: "Which go-go band scored a Billboard #1 R&B hit and appeared in Spike Lee's School Daze with \"Da Butt\"?", opts: ["Rare Essence", "Junkyard Band", "TCB", "EU (Experience Unlimited)"], ans: 3, fact: "Sugar Bear and EU brought D.C. go-go straight to the big screen in 1988!" },
+      { q: "Which D.C.-raised rapper released Ambition and The Album About Nothing, constantly repping the DMV?", opts: ["Wale", "Logic", "GoldLink", "Shy Glizzy"], ans: 0, fact: "Wale put DMV go-go drums on mainstream hip-hop records like \"Pretty Girls\" and \"Chillin\"." },
+      { q: "Which Virginia Beach super-producer duo created hits for Clipse, Britney Spears, Snoop Dogg, and Nelly?", opts: ["Timbaland & Magoo", "The Neptunes", "Jimmy Jam & Terry Lewis", "Trackmasters"], ans: 1, fact: "Pharrell Williams and Chad Hugo hail from Virginia Beach—the 757!" },
+      { q: "Which iconic 1998 Lauryn Hill album became the first hip-hop album to win Grammy Album of the Year?", opts: ["The Score", "Baduizm", "The Miseducation of Lauryn Hill", "Supa Dupa Fly"], ans: 2, fact: "It won 5 Grammys in 1999 and remains a masterpiece." },
+      { q: "What classic 1978 Chic song provides the unmistakable bassline sampled in Sugarhill Gang's \"Rapper's Delight\"?", opts: ["Le Freak", "Everybody Dance", "I Want Your Love", "Good Times"], ans: 3, fact: "Nile Rodgers and Bernard Edwards created one of the most influential basslines ever recorded." },
+      { q: "Which DMV-connected R&B star from Washington, D.C. released the acclaimed album Shea Butter Baby?", opts: ["Ari Lennox", "Summer Walker", "SZA", "H.E.R."], ans: 0, fact: "Ari Lennox grew up right in D.C. and signed with J. Cole's Dreamville!" },
+      { q: "Who sings the 2002 slow-jam anthem \"Always on Time\" alongside rapper Ja Rule?", opts: ["Mary J. Blige", "Ashanti", "Keyshia Cole", "Monica"], ans: 1, fact: "\"Always on Time\" topped the Billboard Hot 100 in early 2002." },
+      { q: "Which classic Luther Vandross song instantly fills the dance floor at nearly every family reunion and wedding?", opts: ["Purple Rain", "Rock With You", "Never Too Much", "Juicy"], ans: 2, fact: "Released in 1981, \"Never Too Much\" instantly lifts the whole room's energy." },
+      { q: "Which Maryland-born singer from Columbia is behind R&B hits like \"Clouded\" and \"Wasting Time\"?", opts: ["Lucky Daye", "Giveon", "Daniel Caesar", "Brent Faiyaz"], ans: 3, fact: "Brent Faiyaz grew up in Columbia, Maryland!" },
+      { q: "Which Virginia legend produced Missy Elliott's \"Get Ur Freak On\" and Aaliyah's \"One in a Million\"?", opts: ["Timbaland", "Swizz Beatz", "Just Blaze", "Jermaine Dupri"], ans: 0, fact: "Timbaland hails from Norfolk, Virginia." },
+      { q: "Which iconic 1992 Whitney Houston ballad from The Bodyguard spent 14 weeks at #1 on the Billboard Hot 100?", opts: ["I Wanna Dance with Somebody", "I Will Always Love You", "Exhale (Shoop Shoop)", "Saving All My Love for You"], ans: 1, fact: "Originally written by Dolly Parton, Whitney's version became one of the best-selling singles ever." },
+      { q: "What classic song by New Edition includes the unforgettable chorus: \"Can you stand the rain?\"?", opts: ["Candy Girl", "Cool It Now", "Can You Stand the Rain", "If It Isn't Love"], ans: 2, fact: "Written and produced by Jimmy Jam and Terry Lewis in 1988!" },
+      { q: "Which hit Beyoncé album dropped by surprise in December 2013, changing Friday music releases forever?", opts: ["Lemonade", "4", "Renaissance", "Beyoncé (Self-Titled)"], ans: 3, fact: "Its surprise drop helped push the industry to adopt Global Release Day on Fridays." },
+      { q: "Finish this iconic 2000s Usher confession: \"Just when I thought I said all I can say, my chick on the side said...\"", opts: ["She got one on the way", "She's moving away", "I'm leaving today", "Meet me on Saturday"], ans: 0, fact: "\"Confessions Part II\" had the entire country singing along in 2004!" },
+      { q: "Which trio of DMV artists teamed up on the massive 2017 anthem \"Crew\"?", opts: ["Wale, Chris Brown & Shy Glizzy", "GoldLink, Brent Faiyaz & Shy Glizzy", "Logic, Big Sean & Ari Lennox", "Rico Nasty, Cordae & Wale"], ans: 1, fact: "\"Crew\" brought together D.C., MD, and VA talent on one huge hit!" }
+    ];
+
+    const LOGO_QUESTIONS = [
+      { q: "Name this iconic global fast-food chain from its stylized symbol:", opts: ["Burger King", "McDonald's", "Wendy's", "Sonic"], ans: 1, fact: "The Golden Arches debuted in 1953 and are one of the most recognized symbols on Earth.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#da291c"/><path d="M35 112 C35 40, 78 40, 90 95 C102 40, 145 40, 145 112" fill="none" stroke="#ffc72c" stroke-width="18" stroke-linecap="round"/></svg>` },
+      { q: "Name this athletic footwear & apparel powerhouse:", opts: ["Adidas", "Puma", "Nike", "New Balance"], ans: 2, fact: "Graphic designer Carolyn Davidson created the Swoosh in 1971 for just $35!", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#111827"/><path d="M38 66 C26 88, 36 105, 62 96 C92 86, 130 62, 152 46 C115 62, 74 78, 56 76 C45 75, 44 68, 48 61 Z" fill="#f8fafc"/></svg>` },
+      { q: "Name this German luxury automaker with four interlocking rings:", opts: ["Audi", "BMW", "Volkswagen", "Lexus"], ans: 0, fact: "The four rings represent the 1932 merger of four independent car makers.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#1e293b"/><g fill="none" stroke="#e2e8f0" stroke-width="7"><circle cx="48" cy="70" r="22"/><circle cx="76" cy="70" r="22"/><circle cx="104" cy="70" r="22"/><circle cx="132" cy="70" r="22"/></g></svg>` },
+      { q: "Name this iconic retail store known for its red bullseye:", opts: ["Walmart", "Macy's", "Costco", "Target"], ans: 3, fact: "Target launched in 1962—the one store where you go in for paper towels and leave with $120 of stuff.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#f8fafc" stroke="#e2e8f0" stroke-width="4"/><circle cx="90" cy="70" r="46" fill="#cc0000"/><circle cx="90" cy="70" r="30" fill="#f8fafc"/><circle cx="90" cy="70" r="15" fill="#cc0000"/></svg>` },
+      { q: "Name this luxury car brand symbolized by a three-pointed star:", opts: ["Porsche", "Mercedes-Benz", "Cadillac", "Jaguar"], ans: 1, fact: "The three points symbolize domination on land, sea, and air!", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#0f172a"/><circle cx="90" cy="70" r="44" fill="none" stroke="#cbd5e1" stroke-width="7"/><path d="M90 26 L90 70 M90 70 L52 93 M90 70 L128 93" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/></svg>` },
+      { q: "Name this video-streaming giant represented by the play-button badge:", opts: ["Vimeo", "Twitch", "YouTube", "Hulu"], ans: 2, fact: "YouTube launched on Valentine's Day in 2005.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#0f172a"/><rect x="34" y="36" width="112" height="68" rx="18" fill="#ef4444"/><polygon points="78,52 78,88 112,70" fill="#ffffff"/></svg>` },
+      { q: "Name this coffee powerhouse with a famous green & white badge:", opts: ["Starbucks", "Dunkin'", "Panera", "Peet's Coffee"], ans: 0, fact: "Founded in Seattle's Pike Place Market in 1971.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#f1f5f9"/><circle cx="90" cy="70" r="46" fill="#00704a"/><circle cx="90" cy="70" r="34" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="4 4"/><path d="M72 78 Q90 42 108 78 Z" fill="#ffffff"/><polygon points="90,34 94,45 105,45 96,52 99,62 90,56 81,62 84,52 75,45 86,45" fill="#ffffff"/></svg>` },
+      { q: "Name this social media app recognizable by its rounded camera gradient:", opts: ["Snapchat", "TikTok", "Pinterest", "Instagram"], ans: 3, fact: "Instagram launched in 2010 and reached 1 million users in just two months.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#ec4899"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><rect x="35" y="15" width="110" height="110" rx="30" fill="url(#igGrad)"/><rect x="53" y="33" width="74" height="74" rx="20" fill="none" stroke="#fff" stroke-width="7"/><circle cx="90" cy="70" r="18" fill="none" stroke="#fff" stroke-width="7"/><circle cx="113" cy="48" r="5" fill="#fff"/></svg>` },
+      { q: "Name this sportswear brand famous for three diagonal bars:", opts: ["Reebok", "Adidas", "Under Armour", "Fila"], ans: 1, fact: "Maryland's own Under Armour is headquartered up in Baltimore, while Adidas hails from Germany!", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#f8fafc" stroke="#e2e8f0" stroke-width="4"/><g fill="#0f172a"><polygon points="40,104 60,104 52,82 32,82"/><polygon points="72,104 94,104 78,56 56,56"/><polygon points="106,104 130,104 106,32 82,32"/></g></svg>` },
+      { q: "Name this Maryland-born athletic brand with interlocking curved arcs:", opts: ["Champion", "Brooks", "Under Armour", "Mizuno"], ans: 2, fact: "Kevin Plank founded Under Armour in 1996 in his grandmother's basement in Washington, D.C. before moving to Baltimore!", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#0f172a"/><path d="M46 42 Q90 88 134 42" fill="none" stroke="#f8fafc" stroke-width="14" stroke-linecap="round"/><path d="M46 98 Q90 52 134 98" fill="none" stroke="#f8fafc" stroke-width="14" stroke-linecap="round"/></svg>` },
+      { q: "Name this streaming music app with three curved sound waves:", opts: ["Spotify", "Apple Music", "Tidal", "Pandora"], ans: 0, fact: "Spotify launched in Sweden in 2008 and is famous for Spotify Wrapped every December.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#0f172a"/><circle cx="90" cy="70" r="46" fill="#1db954"/><path d="M62 56 Q90 46 118 59" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><path d="M66 72 Q90 64 114 75" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><path d="M70 88 Q90 82 110 90" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/></svg>` },
+      { q: "Name this unmistakable DMV kitchen tin staple (blue, yellow & red!):", opts: ["J.O. Spice", "Lawry's Seasoned Salt", "Chef Paul Magic", "Old Bay Seasoning"], ans: 3, fact: "If you don't have a yellow-lid can in the pantry, are you even from the DMV?", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#1e293b"/><rect x="52" y="22" width="76" height="14" rx="4" fill="#ef4444"/><rect x="54" y="36" width="72" height="82" rx="6" fill="#facc15"/><rect x="54" y="54" width="72" height="36" fill="#1d4ed8"/><text x="90" y="77" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14">BAY</text><rect x="54" y="96" width="72" height="12" fill="#ef4444"/></svg>` },
+      { q: "Name this gas & oil giant symbolized by a red-and-yellow scallop shell:", opts: ["Chevron", "Shell", "Exxon", "BP"], ans: 1, fact: "The company originally started in 1833 selling actual seashells in London!", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#ffffff" stroke="#e2e8f0" stroke-width="4"/><path d="M90 108 L46 92 C36 62, 58 28, 90 28 C122 28, 144 62, 134 92 Z" fill="#fbcf00" stroke="#dd1d21" stroke-width="8" stroke-linejoin="round"/><path d="M90 106 L90 36 M90 106 L65 44 M90 106 L115 44" stroke="#dd1d21" stroke-width="5"/></svg>` },
+      { q: "Name this classic pizza chain with the red & blue domino tile:", opts: ["Pizza Hut", "Papa John's", "Domino's", "Little Caesars"], ans: 2, fact: "The original three dots stood for the first three Domino's store locations.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#0f172a"/><g transform="translate(90,70) rotate(-45)"><rect x="-46" y="-26" width="46" height="52" rx="6" fill="#006491" stroke="#fff" stroke-width="4"/><rect x="0" y="-26" width="46" height="52" rx="6" fill="#e31837" stroke="#fff" stroke-width="4"/><circle cx="-23" cy="0" r="7" fill="#fff"/><circle cx="15" cy="-10" r="6" fill="#fff"/><circle cx="31" cy="10" r="6" fill="#fff"/></g></svg>` }
+    ];
+
+    const BLITZ_QUESTIONS = [
+      { q: "True or False: Washington, D.C. is part of Maryland or Virginia.", opts: ["True — part of Maryland", "False — it's a federal district", "True — part of Virginia", "True — split equally"], ans: 1, fact: "D.C. became the nation's capital in 1790 on land ceded by both Maryland and Virginia (Virginia took its part back in 1846)." },
+      { q: "Which inventor created the three-position traffic light with a yellow \"caution\" signal and the gas mask?", opts: ["Garrett Morgan", "George Washington Carver", "Granville Woods", "Lewis Latimer"], ans: 0, fact: "Garrett Morgan patented his three-position traffic signal in 1923!" },
+      { q: "What is the official state dessert of Maryland?", opts: ["Crab Cake", "Sweet Potato Pie", "Smith Island Cake", "Peach Cobbler"], ans: 2, fact: "Traditional Smith Island Cake has 8 to 10 thin layers frosted with fudge!" },
+      { q: "Which brave teenager refused to give up her bus seat 9 months before Rosa Parks?", opts: ["Fannie Lou Hamer", "Shirley Chisholm", "Ida B. Wells", "Claudette Colvin"], ans: 3, fact: "Claudette Colvin was only 15 years old in Montgomery, Alabama!" },
+      { q: "About how many miles long is the Capital Beltway (I-495) surrounding Washington, D.C.?", opts: ["About 64 miles", "About 28 miles", "About 112 miles", "About 40 miles"], ans: 0, fact: "64 miles of pure DMV traffic memories—especially near the Wilson Bridge!" },
+      { q: "Which classic cereal mascot says \"They're Gr-r-reat!\"?", opts: ["Toucan Sam", "Tony the Tiger", "Chester Cheetah", "Sonny the Cuckoo Bird"], ans: 1, fact: "Tony has been the face of Frosted Flakes since 1952." },
+      { q: "Who was the first Black woman elected to the U.S. Congress?", opts: ["Barbara Jordan", "Maxine Waters", "Shirley Chisholm", "Carol Moseley Braun"], ans: 2, fact: "\"Unbought and Unbossed\"—she also ran for President in 1972!" },
+      { q: "Which fruit is technically a berry—even though most people think it isn't?", opts: ["Strawberry", "Raspberry", "Blackberry", "Banana"], ans: 3, fact: "Botanically, bananas and avocados are berries, while strawberries are NOT!" },
+      { q: "In what year did the Smithsonian National Museum of African American History and Culture open in D.C.?", opts: ["2016", "2008", "2012", "2020"], ans: 0, fact: "It opened in September 2016 right on the National Mall!" },
+      { q: "Which classic fast-food brand uses the slogan \"We Have the Meats\"?", opts: ["Wendy's", "Arby's", "Hardee's", "Popeyes"], ans: 1, fact: "Voiced by actor Ving Rhames!" },
+      { q: "What is the official motto of Maryland?", opts: ["Thus Always to Tyrants", "Justice for All", "Strong Deeds, Gentle Words", "Forward Together"], ans: 2, fact: "In Italian: \"Fatti maschii, parole femine\" — the only state motto in Italian!" },
+      { q: "Who invented the iconic \"Super Soaker\" water gun?", opts: ["Mark Dean", "Neil deGrasse Tyson", "Mae Jemison", "Lonnie Johnson"], ans: 3, fact: "NASA engineer Lonnie Johnson invented it while working on a heat pump!" },
+      { q: "Which D.C. landmark stands 555 feet tall as the tallest stone obelisk in the world?", opts: ["Washington Monument", "Lincoln Memorial", "Jefferson Memorial", "Martin Luther King Jr. Memorial"], ans: 0, fact: "It stands 555 feet 5⅛ inches tall!" },
+      { q: "Which iconic sneaker brand started out as \"Blue Ribbon Sports\"?", opts: ["Reebok", "Nike", "Converse", "Saucony"], ans: 1, fact: "Phil Knight and Bill Bowerman changed the name to Nike in 1971." },
+      { q: "How many states border Washington, D.C.?", opts: ["One (MD only)", "Three (MD, VA, DE)", "Two (MD and VA)", "Four"], ans: 2, fact: "Maryland and Virginia wrap right around the District." },
+      { q: "What classic card game is practically mandatory at every Black family cookout?", opts: ["Bridge", "Go Fish", "Old Maid", "Spades"], ans: 3, fact: "Just make sure nobody reneges or talks across the board!" }
+    ];
+
+    const GAME_MODES = [
+      { id: "whos_most_likely", title: "Who's Most Likely To...", tag: "CROWD FAVORITE", icon: "👑", color: "#FF5A5F", bg: "#FFF1F2", timerSec: 30, countLabel: "50 Prompts • 22 Family Names", desc: "Vote secretly from your phone for who fits the prompt best—most votes wins the crown!" },
+      { id: "culture_dmv", title: "Culture & DMV Trivia", tag: "DMV CLASSIC", icon: "🦀", color: "#F59E0B", bg: "#FFFBEB", timerSec: 25, countLabel: "18 Questions", desc: "Mumbo sauce, half-smokes, Old Bay, U Street, Howard, Martin & classic culture." },
+      { id: "music_round", title: "Music Round", tag: "TURN IT UP", icon: "🎤", color: "#7C3AED", bg: "#F5F3FF", timerSec: 25, countLabel: "18 Questions", desc: "Chuck Brown, Rare Essence, cookout anthems, samples & DMV legends." },
+      { id: "logo_round", title: "Name That Symbol", tag: "VISUAL ROUND", icon: "🎯", color: "#0D9488", bg: "#F0FDFA", timerSec: 20, countLabel: "14 Vector Clues", desc: "Recognizable cars, apps, fast food, sportswear & DMV pantry icons." },
+      { id: "fun_facts", title: "Fun Facts Blitz", tag: "SPEED ROUND", icon: "⚡", color: "#EA580C", bg: "#FFF7ED", timerSec: 15, countLabel: "16 Fast Questions", desc: "Rapid-fire Black history, pop culture, food trivia & DMV fun facts." }
+    ];
+
+    // =========================================================================
+    // 2. SOUND EFFECTS (WEB AUDIO API)
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function playTone(freq, duration = 0.12, type = 'triangle', gainVal = 0.1, delay = 0) {
+      if (state.muted) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(gainVal, ctx.currentTime + delay + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+    const sfx = {
+      pop() { playTone(560, 0.06, 'triangle', 0.09); },
+      join() { playTone(523, 0.09, 'triangle', 0.1, 0); playTone(784, 0.14, 'triangle', 0.11, 0.07); },
+      tick(urgent) { playTone(urgent ? 920 : 600, 0.05, urgent ? 'square' : 'sine', urgent ? 0.06 : 0.035); },
+      reveal() { playTone(523, 0.14, 'triangle', 0.1, 0); playTone(659, 0.16, 'triangle', 0.1, 0.08); playTone(784, 0.25, 'triangle', 0.12, 0.16); },
+      buzzer() { playTone(180, 0.2, 'sawtooth', 0.08, 0); playTone(140, 0.28, 'sawtooth', 0.09, 0.12); },
+      win() { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.24, 'triangle', 0.11, i * 0.08)); },
+      react() { playTone(660, 0.07, 'sine', 0.07, 0); playTone(880, 0.09, 'triangle', 0.06, 0.05); }
+    };
+
+    // =========================================================================
+    // 3. STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'dmv_family_night_jackbox_v1';
+    const state = {
+      role: 'none',          // 'none' | 'host' | 'player'
+      screen: 'home',        // 'home' | 'host_pick' | 'host_lobby' | 'host_game' | 'host_summary' | 'player_join' | 'player_lobby' | 'player_game'
+      muted: false,
+      customQrUrl: '',
+      roster: [...DEFAULT_FAMILY_ROSTER],
+      mostLikelyWins: {},
+
+      // Active Room (Host only creates this when picking a game!)
+      roomCode: '',
+      hostName: 'Host',
+      gameId: null,
+      roomStatus: 'closed',  // 'closed' | 'lobby' | 'playing' | 'finished'
+      players: {},           // { id: { id, name, avatar, color, score, online, isBot, peerId } }
+
+      // Trivia State
+      trivia: { index: 0, total: 0, revealed: false, timerLeft: 25, timerMax: 25, timerRunning: false, answers: {} },
+
+      // Most Likely State
+      ml: { questionCount: 10, shuffle: true, deck: [], index: 0, revealed: false, timerLeft: 30, timerMax: 30, timerRunning: false, votes: {}, voterMap: {} },
+
+      // Player Client Local State
+      player: {
+        id: '',
+        name: '',
+        avatar: AVATARS[0],
+        color: PLAYER_COLORS[0],
+        roomInput: '',
+        status: 'idle',      // 'idle' | 'connecting' | 'connected' | 'error'
+        errorMsg: '',
+        snapshot: null,
+        submitted: null,
+        lastFeedback: null
+      }
+    };
+
+    let timerInterval = null;
+    let countdownInterval = null;
+    let modalTab = 'players';
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (typeof d.muted === 'boolean') state.muted = d.muted;
+          if (typeof d.customQrUrl === 'string') state.customQrUrl = d.customQrUrl;
+          if (Array.isArray(d.roster) && d.roster.length >= 2) state.roster = d.roster;
+          if (d.mostLikelyWins && typeof d.mostLikelyWins === 'object') state.mostLikelyWins = d.mostLikelyWins;
+          if (typeof d.hostName === 'string' && d.hostName.trim()) state.hostName = d.hostName;
+        }
+        let pid = localStorage.getItem('dmv_pid_v1');
+        if (!pid) { pid = 'p_' + Math.random().toString(36).slice(2, 9); localStorage.setItem('dmv_pid_v1', pid); }
+        state.player.id = pid;
+        state.player.name = localStorage.getItem('dmv_pname_v1') || '';
+        state.player.avatar = localStorage.getItem('dmv_pavatar_v1') || AVATARS[Math.floor(Math.random() * AVATARS.length)];
+        state.player.color = localStorage.getItem('dmv_pcolor_v1') || PLAYER_COLORS[Math.floor(Math.random() * PLAYER_COLORS.length)];
+      } catch (e) {}
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          muted: state.muted,
+          customQrUrl: state.customQrUrl,
+          roster: state.roster,
+          mostLikelyWins: state.mostLikelyWins,
+          hostName: state.hostName
+        }));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. REAL-TIME MULTIPLAYER ENGINE (PEERJS WEBRTC + BROADCASTCHANNEL)
+    // =========================================================================
+    let hostPeer = null;
+    let hostConns = {};
+    let hostTransportStatus = 'idle'; // 'idle' | 'connecting' | 'ready' | 'fallback'
+    let clientPeer = null;
+    let clientConn = null;
+    let bc = null;
+    try { if ('BroadcastChannel' in window) bc = new BroadcastChannel('dmv_jackbox_rooms_v1'); } catch (e) {}
+
+    function peerIdFor(code) {
+      return 'dmv-fam-' + String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    }
+
+    function generateRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function buildSnapshot() {
+      const meta = getMode(state.gameId);
+      const snap = {
+        roomCode: state.roomCode,
+        hostName: state.hostName,
+        gameId: state.gameId,
+        gameTitle: meta ? meta.title : '',
+        gameIcon: meta ? meta.icon : '🎲',
+        roomStatus: state.roomStatus,
+        roster: state.roster,
+        players: Object.values(state.players).map(p => ({
+          id: p.id, name: p.name, avatar: p.avatar, color: p.color, score: p.score, online: p.online, isBot: !!p.isBot
+        }))
+      };
+      if (state.roomStatus === 'playing') {
+        if (state.gameId === 'whos_most_likely') {
+          const deck = state.ml.deck;
+          const { leaders, maxVotes, totalVotes, sorted } = getMlResults();
+          snap.ml = {
+            index: state.ml.index,
+            total: deck.length,
+            prompt: deck[state.ml.index] || '',
+            revealed: state.ml.revealed,
+            timerLeft: state.ml.timerLeft,
+            timerMax: state.ml.timerMax,
+            lockedIds: Object.keys(state.ml.voterMap),
+            leaders: state.ml.revealed ? leaders : [],
+            maxVotes: state.ml.revealed ? maxVotes : 0,
+            totalVotes,
+            sorted: state.ml.revealed ? sorted : []
+          };
+        } else {
+          const qs = getQuestions(state.gameId);
+          const qObj = qs[state.trivia.index] || qs[0];
+          snap.trivia = {
+            index: state.trivia.index,
+            total: qs.length,
+            q: qObj.q,
+            opts: qObj.opts,
+            svg: qObj.svg || null,
+            revealed: state.trivia.revealed,
+            ans: state.trivia.revealed ? qObj.ans : null,
+            fact: state.trivia.revealed ? qObj.fact : '',
+            timerLeft: state.trivia.timerLeft,
+            timerMax: state.trivia.timerMax,
+            lockedIds: Object.keys(state.trivia.answers)
+          };
+        }
+      }
+      return snap;
+    }
+
+    function broadcastFromHost(payload) {
+      // 1. Send over PeerJS to all remote phones
+      Object.values(hostConns).forEach(conn => {
+        try { if (conn && conn.open) conn.send(payload); } catch (e) {}
+      });
+      // 2. Send over BroadcastChannel for same-browser testing tabs
+      if (bc && state.roomCode) {
+        try { bc.postMessage({ roomCode: state.roomCode, from: 'host', payload }); } catch (e) {}
+      }
+    }
+
+    function syncAllPlayers() {
+      if (state.role !== 'host' || !state.roomCode) return;
+      broadcastFromHost({ type: 'SYNC', snapshot: buildSnapshot() });
+    }
+
+    function sendToHost(payload) {
+      if (clientConn && clientConn.open) {
+        try { clientConn.send(payload); return; } catch (e) {}
+      }
+      if (bc && state.player.roomInput) {
+        try { bc.postMessage({ roomCode: state.player.roomInput, from: 'player', payload }); } catch (e) {}
+      }
+    }
+
+    function startHostNetwork(code) {
+      closeHostNetwork();
+      hostTransportStatus = 'connecting';
+      if (typeof Peer === 'function') {
+        try {
+          hostPeer = new Peer(peerIdFor(code), { debug: 0 });
+          hostPeer.on('open', () => {
+            hostTransportStatus = 'ready';
+            updateNetworkBadge();
+          });
+          hostPeer.on('error', () => {
+            hostTransportStatus = 'fallback';
+            updateNetworkBadge();
+          });
+          hostPeer.on('connection', conn => {
+            conn.on('open', () => {
+              hostConns[conn.peer] = conn;
+              conn.send({ type: 'SYNC', snapshot: buildSnapshot() });
+            });
+            conn.on('data', msg => handleHostReceive(msg, conn.peer));
+            conn.on('close', () => {
+              delete hostConns[conn.peer];
+              Object.values(state.players).forEach(p => { if (p.peerId === conn.peer) p.online = false; });
+              render();
+              syncAllPlayers();
+            });
+          });
+        } catch (e) {
+          hostTransportStatus = 'fallback';
+        }
+      } else {
+        hostTransportStatus = 'fallback';
+      }
+    }
+
+    function closeHostNetwork() {
+      if (hostPeer) { try { hostPeer.destroy(); } catch (e) {} hostPeer = null; }
+      hostConns = {};
+      hostTransportStatus = 'idle';
+    }
+
+    function closePlayerNetwork() {
+      if (clientPeer) { try { clientPeer.destroy(); } catch (e) {} clientPeer = null; }
+      clientConn = null;
+    }
+
+    function handleHostReceive(msg, peerId = null) {
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'JOIN' || msg.type === 'UPDATE_PROFILE') {
+        const pid = msg.playerId;
+        if (!pid) return;
+        const cleanName = String(msg.name || 'Player').trim().slice(0, 18) || 'Player';
+        const isNew = !state.players[pid];
+        state.players[pid] = {
+          id: pid,
+          name: cleanName,
+          avatar: msg.avatar || (state.players[pid]?.avatar || AVATARS[0]),
+          color: msg.color || (state.players[pid]?.color || PLAYER_COLORS[Object.keys(state.players).length % PLAYER_COLORS.length]),
+          score: state.players[pid] ? state.players[pid].score : 0,
+          online: true,
+          isBot: false,
+          peerId: peerId || state.players[pid]?.peerId || null
+        };
+        if (isNew) {
+          sfx.join();
+          showToast(`${state.players[pid].avatar} ${cleanName} joined the lobby!`);
+        } else {
+          sfx.pop();
+        }
+        render();
+        syncAllPlayers();
+      } else if (msg.type === 'SUBMIT_TRIVIA') {
+        if (state.roomStatus !== 'playing' || state.trivia.revealed) return;
+        if (msg.qIndex !== state.trivia.index) return;
+        state.trivia.answers[msg.playerId] = { opt: Number(msg.opt), timeLeft: state.trivia.timerLeft };
+        sfx.pop();
+        render();
+        syncAllPlayers();
+      } else if (msg.type === 'SUBMIT_ML') {
+        if (state.roomStatus !== 'playing' || state.ml.revealed) return;
+        if (msg.qIndex !== state.ml.index || !msg.target) return;
+        const prev = state.ml.voterMap[msg.playerId];
+        if (prev && state.ml.votes[prev]) state.ml.votes[prev] = Math.max(0, state.ml.votes[prev] - 1);
+        state.ml.voterMap[msg.playerId] = msg.target;
+        state.ml.votes[msg.target] = (state.ml.votes[msg.target] || 0) + 1;
+        sfx.pop();
+        render();
+        syncAllPlayers();
+      } else if (msg.type === 'REACTION' && msg.emoji) {
+        spawnEmoji(msg.emoji, 5, msg.name || '');
+        broadcastFromHost({ type: 'REACTION', emoji: msg.emoji, name: msg.name || '' });
+      }
+    }
+
+    function handlePlayerReceive(msg) {
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'ROOM_CLOSED') {
+        showToast('The host closed the lobby.');
+        leavePlayerRoom();
+        return;
+      }
+      if (msg.type === 'COUNTDOWN') {
+        runCountdown(msg.seconds || 3, msg.badge || 'GET READY!', msg.subtitle || 'Game starting...', null);
+        return;
+      }
+      if (msg.type === 'REACTION' && msg.emoji) {
+        spawnEmoji(msg.emoji, 4, msg.name || '');
+        return;
+      }
+      if (msg.type === 'FEEDBACK') {
+        state.player.lastFeedback = msg;
+        if (msg.correct) { sfx.reveal(); fireConfetti(1); } else { sfx.buzzer(); }
+        render();
+        return;
+      }
+      if (msg.type === 'SYNC' && msg.snapshot) {
+        const prev = state.player.snapshot;
+        const next = msg.snapshot;
+        state.player.snapshot = next;
+        if (state.player.status !== 'connected') {
+          state.player.status = 'connected';
+          state.player.errorMsg = '';
+          sfx.join();
+        }
+        const prevKey = prev ? `${prev.roomStatus}:${prev.trivia?.index ?? prev.ml?.index ?? ''}` : '';
+        const nextKey = `${next.roomStatus}:${next.trivia?.index ?? next.ml?.index ?? ''}`;
+        if (prevKey !== nextKey) {
+          state.player.submitted = null;
+          state.player.lastFeedback = null;
+        }
+        if (next.roomStatus === 'lobby') state.screen = 'player_lobby';
+        else if (next.roomStatus === 'playing' || next.roomStatus === 'finished') state.screen = 'player_game';
+        render();
+      }
+    }
+
+    // BroadcastChannel listener for instant same-browser multi-tab support
+    if (bc) {
+      bc.onmessage = (ev) => {
+        const d = ev.data;
+        if (!d) return;
+        if (state.role === 'host' && d.from === 'player' && d.roomCode === state.roomCode) {
+          handleHostReceive(d.payload, null);
+        } else if (state.role === 'player' && d.from === 'host' && d.roomCode === state.player.roomInput) {
+          handlePlayerReceive(d.payload);
+        }
+      };
+    }
+
+    function connectPlayerToRoom(codeInput, nameInput) {
+      const code = String(codeInput || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const name = String(nameInput || '').trim().slice(0, 18);
+      if (code.length < 4) {
+        state.player.status = 'error';
+        state.player.errorMsg = 'Enter a valid 4-letter Room Code shown on the Host screen.';
+        render(); return;
+      }
+      if (!name) {
+        state.player.status = 'error';
+        state.player.errorMsg = 'Please enter your display name first!';
+        render(); return;
+      }
+      state.role = 'player';
+      state.player.roomInput = code;
+      state.player.name = name;
+      state.player.status = 'connecting';
+      state.player.errorMsg = '';
+      try {
+        localStorage.setItem('dmv_pname_v1', name);
+        localStorage.setItem('dmv_pavatar_v1', state.player.avatar);
+        localStorage.setItem('dmv_pcolor_v1', state.player.color);
+      } catch (e) {}
+      render();
+
+      closePlayerNetwork();
+      const joinPayload = {
+        type: 'JOIN',
+        playerId: state.player.id,
+        name: state.player.name,
+        avatar: state.player.avatar,
+        color: state.player.color
+      };
+
+      // Try local BroadcastChannel immediately (for same-browser tabs)
+      if (bc) {
+        try { bc.postMessage({ roomCode: code, from: 'player', payload: joinPayload }); } catch (e) {}
+      }
+
+      // Also connect via PeerJS for cross-device phones
+      let timeoutId = setTimeout(() => {
+        if (state.player.status === 'connecting') {
+          state.player.status = 'error';
+          state.player.errorMsg = `No active lobby found for code "${code}". Make sure the Host created the room first!`;
+          render();
+        }
+      }, 7500);
+
+      if (typeof Peer === 'function') {
+        try {
+          clientPeer = new Peer({ debug: 0 });
+          clientPeer.on('open', () => {
+            const conn = clientPeer.connect(peerIdFor(code), { reliable: true });
+            clientConn = conn;
+            conn.on('open', () => {
+              clearTimeout(timeoutId);
+              conn.send(joinPayload);
+            });
+            conn.on('data', msg => {
+              clearTimeout(timeoutId);
+              handlePlayerReceive(msg);
+            });
+            conn.on('close', () => {
+              if (state.role === 'player' && state.player.status === 'connected') {
+                showToast('Disconnected from host.');
+                leavePlayerRoom();
+              }
+            });
+          });
+          clientPeer.on('error', () => {
+            // Wait for timeout in case BroadcastChannel succeeds
+          });
+        } catch (e) {}
+      }
+    }
+
+    function leavePlayerRoom() {
+      closePlayerNetwork();
+      state.role = 'none';
+      state.screen = 'home';
+      state.player.status = 'idle';
+      state.player.snapshot = null;
+      state.player.submitted = null;
+      state.player.lastFeedback = null;
+      render();
+    }
+
+    // =========================================================================
+    // 5. HELPERS (QR, TIMERS, CONFETTI, REACTIONS)
+    // =========================================================================
+    function getMode(id) { return GAME_MODES.find(m => m.id === id) || null; }
+    function getQuestions(id) {
+      if (id === 'culture_dmv') return CULTURE_DMV_QUESTIONS;
+      if (id === 'music_round') return MUSIC_QUESTIONS;
+      if (id === 'logo_round') return LOGO_QUESTIONS;
+      if (id === 'fun_facts') return BLITZ_QUESTIONS;
+      return [];
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function getJoinUrl(code) {
+      let base = (state.customQrUrl || '').trim();
+      if (!base) {
+        try {
+          const u = new URL(window.location.href);
+          if (u.protocol === 'http:' || u.protocol === 'https:') {
+            u.searchParams.set('room', code);
+            u.hash = '';
+            return u.toString();
+          }
+        } catch (e) {}
+        return `https://yourname.github.io/dmv-game-night/?room=${encodeURIComponent(code)}`;
+      }
+      try {
+        const u = new URL(base);
+        u.searchParams.set('room', code);
+        return u.toString();
+      } catch (e) {
+        return `${base}${base.includes('?') ? '&' : '?'}room=${encodeURIComponent(code)}`;
+      }
+    }
+
+    function buildQrSvg(code) {
+      const url = getJoinUrl(code);
+      if (typeof qrcode === 'function') {
+        try {
+          const qr = qrcode(0, 'M');
+          qr.addData(url);
+          qr.make();
+          return qr.createSvgTag({ cellSize: 5, margin: 2, scalable: true });
+        } catch (e) {}
+      }
+      return `<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}" alt="QR Code" class="w-full h-full object-contain" />`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2500);
+    }
+
+    function fireConfetti(level = 1) {
+      if (typeof confetti !== 'function') return;
+      const colors = ['#FF5A5F', '#F59E0B', '#0D9488', '#7C3AED', '#FBBF24'];
+      if (level === 1) {
+        confetti({ particleCount: 65, spread: 72, origin: { y: 0.65 }, colors });
+      } else {
+        confetti({ particleCount: 95, angle: 60, spread: 65, origin: { x: 0.08, y: 0.7 }, colors });
+        confetti({ particleCount: 95, angle: 120, spread: 65, origin: { x: 0.92, y: 0.7 }, colors });
+      }
+    }
+
+    function spawnEmoji(emoji, count = 5, sender = '') {
+      const layer = document.getElementById('reactionLayer');
+      if (!layer) return;
+      sfx.react();
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-emoji';
+        el.innerHTML = (sender && i === 0) ? `${emoji}<span class="reaction-tag">${escapeHtml(sender)}</span>` : emoji;
+        el.style.left = (10 + Math.random() * 80) + '%';
+        el.style.fontSize = (2 + Math.random() * 1.4) + 'rem';
+        el.style.animationDelay = (i * 0.07) + 's';
+        el.style.setProperty('--dur', (2.2 + Math.random() * 0.9) + 's');
+        el.style.setProperty('--dx1', (Math.random() * 60 - 30) + 'px');
+        el.style.setProperty('--dx2', (Math.random() * 90 - 45) + 'px');
+        el.style.setProperty('--dx3', (Math.random() * 60 - 30) + 'px');
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 3300);
+      }
+    }
+
+    function runCountdown(seconds, badge, subtitle, onDone) {
+      if (countdownInterval) clearInterval(countdownInterval);
+      const ov = document.getElementById('countdownOverlay');
+      const num = document.getElementById('cdNumber');
+      document.getElementById('cdBadge').textContent = badge;
+      document.getElementById('cdSubtitle').textContent = subtitle;
+      ov.classList.add('active');
+      let left = seconds;
+      const step = (val) => {
+        num.textContent = val;
+        num.style.animation = 'none'; void num.offsetHeight;
+        num.style.animation = 'popBounce 0.75s cubic-bezier(0.18, 1.45, 0.32, 1) both';
+        if (val === 'GO!') sfx.reveal(); else sfx.tick(val <= 1);
+      };
+      step(left);
+      countdownInterval = setInterval(() => {
+        left--;
+        if (left > 0) step(left);
+        else if (left === 0) step('GO!');
+        else {
+          clearInterval(countdownInterval); countdownInterval = null;
+          ov.classList.remove('active');
+          if (onDone) onDone();
+        }
+      }, 850);
+    }
+
+    // Timer Engine
+    const RING_C = 2 * Math.PI * 22;
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      state.trivia.timerRunning = false;
+      state.ml.timerRunning = false;
+    }
+
+    function startTimer(kind) {
+      stopTimer();
+      const target = kind === 'ml' ? state.ml : state.trivia;
+      if (target.timerLeft <= 0) target.timerLeft = target.timerMax;
+      target.timerRunning = true;
+      timerInterval = setInterval(() => {
+        if (target.timerLeft > 0) {
+          target.timerLeft--;
+          sfx.tick(target.timerLeft <= 5);
+          updateTimerDom(kind);
+          if (target.timerLeft === 0) {
+            stopTimer();
+            sfx.buzzer();
+            updateTimerDom(kind);
+          }
+        } else {
+          stopTimer();
+        }
+      }, 1000);
+      updateTimerDom(kind);
+    }
+
+    function updateTimerDom(kind) {
+      const t = kind === 'ml' ? state.ml : state.trivia;
+      const pct = t.timerMax > 0 ? Math.max(0, Math.min(1, t.timerLeft / t.timerMax)) : 0;
+      const offset = RING_C * (1 - pct);
+      const color = t.timerLeft <= 5 ? '#FF5A5F' : (t.timerLeft <= 10 ? '#F59E0B' : '#0D9488');
+      const numEl = document.getElementById('timerNum');
+      const ringEl = document.getElementById('timerRing');
+      const wrapEl = document.getElementById('timerWrap');
+      const btnEl = document.getElementById('timerToggleBtn');
+      if (numEl) { numEl.textContent = t.timerLeft; numEl.style.color = color; }
+      if (ringEl) { ringEl.setAttribute('stroke-dashoffset', offset.toFixed(2)); ringEl.setAttribute('stroke', color); }
+      if (wrapEl) wrapEl.classList.toggle('timer-urgent', t.timerLeft <= 5 && t.timerRunning);
+      if (btnEl) btnEl.textContent = t.timerRunning ? '⏸ Pause' : (t.timerLeft === 0 ? '↺ Reset' : '▶ Start');
+    }
+
+    function renderTimerWidget(left, max, running) {
+      const pct = max > 0 ? Math.max(0, Math.min(1, left / max)) : 0;
+      const offset = RING_C * (1 - pct);
+      const color = left <= 5 ? '#FF5A5F' : (left <= 10 ? '#F59E0B' : '#0D9488');
+      return `
+        <div class="flex items-center gap-2.5 bg-white border-2 border-cream-300 rounded-2xl px-3 py-1.5 shadow-sm">
+          <div id="timerWrap" class="relative w-12 h-12 flex items-center justify-center shrink-0 ${left <= 5 && running ? 'timer-urgent' : ''}">
+            <svg class="w-12 h-12" viewBox="0 0 54 54">
+              <circle cx="27" cy="27" r="22" fill="none" stroke="#EAE0D2" stroke-width="5"/>
+              <circle id="timerRing" class="timer-ring-circle" cx="27" cy="27" r="22" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${RING_C.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"/>
+            </svg>
+            <span id="timerNum" class="absolute inset-0 flex items-center justify-center font-display font-bold text-base tabular-nums" style="color:${color}">${left}</span>
+          </div>
+          <button id="timerToggleBtn" class="btn-3d btn-amber px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap">
+            ${running ? '⏸ Pause' : (left === 0 ? '↺ Reset' : '▶ Start')}
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. HOST GAME FLOW ACTIONS
+    // =========================================================================
+    function createHostLobby(gameId) {
+      sfx.pop();
+      stopTimer();
+      const mode = getMode(gameId);
+      state.role = 'host';
+      state.gameId = gameId;
+      state.roomCode = generateRoomCode();
+      state.roomStatus = 'lobby';
+      state.players = {};
+      state.screen = 'host_lobby';
+      if (gameId === 'whos_most_likely') {
+        state.ml = { questionCount: 10, shuffle: true, deck: [], index: 0, revealed: false, timerLeft: mode.timerSec, timerMax: mode.timerSec, timerRunning: false, votes: {}, voterMap: {} };
+      } else {
+        state.trivia = { index: 0, total: getQuestions(gameId).length, revealed: false, timerLeft: mode.timerSec, timerMax: mode.timerSec, timerRunning: false, answers: {} };
+      }
+      startHostNetwork(state.roomCode);
+      render();
+      syncAllPlayers();
+    }
+
+    function addDemoBot() {
+      const botNames = ["Reka (Bot)", "Kadafy (Bot)", "Olivia (Bot)", "Noah (Bot)", "Darlene (Bot)", "Rob (Bot)"];
+      const existingCount = Object.keys(state.players).length;
+      const name = botNames[existingCount % botNames.length];
+      const id = 'bot_' + Math.random().toString(36).slice(2, 7);
+      state.players[id] = {
+        id,
+        name,
+        avatar: AVATARS[(existingCount + 2) % AVATARS.length],
+        color: PLAYER_COLORS[existingCount % PLAYER_COLORS.length],
+        score: 0,
+        online: true,
+        isBot: true
+      };
+      sfx.join();
+      render();
+      syncAllPlayers();
+    }
+
+    function simulateBotSubmissions() {
+      const bots = Object.values(state.players).filter(p => p.isBot);
+      if (!bots.length) return;
+      bots.forEach((bot, i) => {
+        setTimeout(() => {
+          if (state.roomStatus !== 'playing') return;
+          if (state.gameId === 'whos_most_likely' && !state.ml.revealed) {
+            const pick = state.roster[Math.floor(Math.random() * state.roster.length)];
+            handleHostReceive({ type: 'SUBMIT_ML', playerId: bot.id, qIndex: state.ml.index, target: pick });
+          } else if (state.gameId !== 'whos_most_likely' && !state.trivia.revealed) {
+            const qs = getQuestions(state.gameId);
+            const qObj = qs[state.trivia.index];
+            const pick = Math.random() < 0.65 ? qObj.ans : Math.floor(Math.random() * 4);
+            handleHostReceive({ type: 'SUBMIT_TRIVIA', playerId: bot.id, qIndex: state.trivia.index, opt: pick });
+          }
+        }, 1200 + i * 700);
+      });
+    }
+
+    function startHostedGame() {
+      const mode = getMode(state.gameId);
+      sfx.pop();
+      broadcastFromHost({ type: 'COUNTDOWN', seconds: 3, badge: `${mode.icon} ${mode.title}`, subtitle: 'Phones ready — game starting!' });
+      runCountdown(3, `${mode.icon} ${mode.title}`, 'Phones ready — game starting!', () => {
+        state.roomStatus = 'playing';
+        state.screen = 'host_game';
+        if (state.gameId === 'whos_most_likely') {
+          let pool = [...MOST_LIKELY_QUESTIONS];
+          if (state.ml.shuffle) {
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+          }
+          state.ml.deck = pool.slice(0, state.ml.questionCount);
+          state.ml.index = 0;
+          state.ml.votes = {};
+          state.ml.voterMap = {};
+          state.ml.revealed = false;
+          state.ml.timerLeft = mode.timerSec;
+          state.ml.timerMax = mode.timerSec;
+          startTimer('ml');
+        } else {
+          state.trivia.index = 0;
+          state.trivia.revealed = false;
+          state.trivia.answers = {};
+          state.trivia.timerLeft = mode.timerSec;
+          state.trivia.timerMax = mode.timerSec;
+          startTimer('trivia');
+        }
+        render();
+        syncAllPlayers();
+        simulateBotSubmissions();
+      });
+    }
+
+    function stopGameToLobby() {
+      sfx.pop();
+      stopTimer();
+      state.roomStatus = 'lobby';
+      state.screen = 'host_lobby';
+      render();
+      syncAllPlayers();
+      showToast('Game stopped — back in lobby');
+    }
+
+    function closeHostRoom() {
+      sfx.pop();
+      stopTimer();
+      broadcastFromHost({ type: 'ROOM_CLOSED' });
+      closeHostNetwork();
+      state.role = 'none';
+      state.roomCode = '';
+      state.gameId = null;
+      state.roomStatus = 'closed';
+      state.players = {};
+      state.screen = 'home';
+      render();
+    }
+
+    function revealTriviaAnswer() {
+      if (state.trivia.revealed) return;
+      stopTimer();
+      state.trivia.revealed = true;
+      const qs = getQuestions(state.gameId);
+      const qObj = qs[state.trivia.index];
+
+      Object.entries(state.trivia.answers).forEach(([pid, ansObj]) => {
+        const p = state.players[pid];
+        if (!p) return;
+        const correct = ansObj.opt === qObj.ans;
+        const speedBonus = correct ? Math.round((ansObj.timeLeft / state.trivia.timerMax) * 50) : 0;
+        const delta = correct ? (100 + speedBonus) : 0;
+        p.score += delta;
+
+        const payload = { type: 'FEEDBACK', correct, delta, correctText: qObj.opts[qObj.ans] };
+        const conn = p.peerId ? hostConns[p.peerId] : null;
+        if (conn && conn.open) { try { conn.send(payload); } catch (e) {} }
+        else if (bc && !p.isBot) { try { bc.postMessage({ roomCode: state.roomCode, from: 'host', payload }); } catch (e) {} }
+      });
+
+      sfx.reveal();
+      fireConfetti(2);
+      render();
+      syncAllPlayers();
+    }
+
+    function nextTriviaQuestion() {
+      const qs = getQuestions(state.gameId);
+      sfx.pop();
+      stopTimer();
+      if (state.trivia.index >= qs.length - 1) {
+        state.roomStatus = 'finished';
+        state.screen = 'host_summary';
+        sfx.win();
+        fireConfetti(2);
+        render();
+        syncAllPlayers();
+        return;
+      }
+      state.trivia.index++;
+      state.trivia.revealed = false;
+      state.trivia.answers = {};
+      state.trivia.timerLeft = state.trivia.timerMax;
+      startTimer('trivia');
+      render();
+      syncAllPlayers();
+      simulateBotSubmissions();
+    }
+
+    function getMlResults() {
+      const entries = Object.entries(state.ml.votes).filter(([, v]) => v > 0);
+      if (!entries.length) return { leaders: [], maxVotes: 0, totalVotes: 0, sorted: [] };
+      entries.sort((a, b) => b[1] - a[1]);
+      const maxVotes = entries[0][1];
+      const totalVotes = entries.reduce((s, [, v]) => s + v, 0);
+      const leaders = entries.filter(([, v]) => v === maxVotes).map(([n]) => n);
+      return { leaders, maxVotes, totalVotes, sorted: entries };
+    }
+
+    function revealMostLikely() {
+      const { leaders, maxVotes } = getMlResults();
+      if (!maxVotes) { showToast('Cast at least 1 vote before revealing!'); return; }
+      stopTimer();
+      if (!state.ml.revealed) {
+        leaders.forEach(n => { state.mostLikelyWins[n] = (state.mostLikelyWins[n] || 0) + 1; });
+        saveLocal();
+      }
+      state.ml.revealed = true;
+      sfx.win();
+      fireConfetti(2);
+      render();
+      syncAllPlayers();
+    }
+
+    function nextMostLikely() {
+      sfx.pop();
+      stopTimer();
+      if (state.ml.index >= state.ml.deck.length - 1) {
+        state.roomStatus = 'finished';
+        state.screen = 'host_summary';
+        sfx.win();
+        fireConfetti(2);
+        render();
+        syncAllPlayers();
+        return;
+      }
+      state.ml.index++;
+      state.ml.votes = {};
+      state.ml.voterMap = {};
+      state.ml.revealed = false;
+      state.ml.timerLeft = state.ml.timerMax;
+      startTimer('ml');
+      render();
+      syncAllPlayers();
+      simulateBotSubmissions();
+    }
+
+    function updateNetworkBadge() {
+      const el = document.getElementById('lobbyNetBadge');
+      if (!el) return;
+      if (hostTransportStatus === 'ready') {
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-tealpop-500 animate-pulse"></span> Live Online Room Ready`;
+        el.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-tealpop-600 text-xs font-extrabold';
+      } else if (hostTransportStatus === 'connecting') {
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amberpop-500 animate-ping"></span> Opening Live Room...`;
+        el.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold';
+      } else {
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-tealpop-500"></span> Local Tab Sync Ready`;
+        el.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream-200 text-ink-700 text-xs font-extrabold';
+      }
+    }
+
+    // =========================================================================
+    // 7. SCREENS & RENDERING
+    // =========================================================================
+    function updateHeaderUI() {
+      const pill = document.getElementById('headerRoomPill');
+      const codeEl = document.getElementById('headerRoomCode');
+      const sub = document.getElementById('headerSubStatus');
+      const reactBar = document.getElementById('reactionBarWrap');
+      document.getElementById('soundIcon').textContent = state.muted ? '🔇' : '🔊';
+
+      const inActiveRoom = (state.role === 'host' && state.roomCode) || (state.role === 'player' && state.player.status === 'connected');
+      if (inActiveRoom) {
+        pill.classList.remove('hidden'); pill.classList.add('flex');
+        codeEl.textContent = state.role === 'host' ? state.roomCode : state.player.roomInput;
+        sub.textContent = state.role === 'host' ? `Hosting • ${getMode(state.gameId)?.title || ''}` : `Playing as ${state.player.name}`;
+        reactBar.classList.remove('hidden');
+      } else {
+        pill.classList.add('hidden'); pill.classList.remove('flex');
+        sub.textContent = 'Living Room Party Hub';
+        reactBar.classList.add('hidden');
+      }
+    }
+
+    function render() {
+      updateHeaderUI();
+      const root = document.getElementById('screenRoot');
+      if (!root) return;
+      if (state.screen === 'home') root.innerHTML = renderHome();
+      else if (state.screen === 'host_pick') root.innerHTML = renderHostPick();
+      else if (state.screen === 'host_lobby') { root.innerHTML = renderHostLobby(); updateNetworkBadge(); }
+      else if (state.screen === 'host_game') root.innerHTML = state.gameId === 'whos_most_likely' ? renderHostMostLikely() : renderHostTrivia();
+      else if (state.screen === 'host_summary') root.innerHTML = renderHostSummary();
+      else if (state.screen === 'player_join') root.innerHTML = renderPlayerJoin();
+      else if (state.screen === 'player_lobby') root.innerHTML = renderPlayerLobby();
+      else if (state.screen === 'player_game') root.innerHTML = renderPlayerGame();
+      bindEvents();
+    }
+
+    // --- SCREEN 1: CLEAN START SCREEN (NO QR CODE, NO ROOM CODE!) ---
+    function renderHome() {
+      return `
+        <div class="max-w-4xl mx-auto py-4 sm:py-8 stage-in space-y-8">
+          <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 border-2 border-amber-200 text-amber-900 text-xs font-extrabold uppercase tracking-wider mb-4">
+              <span>🏡</span> DMV Family Game Night
+            </div>
+            <h1 class="font-display text-4xl sm:text-6xl font-bold text-ink-900 leading-[1.06] mb-4">
+              Grab your phones.<br/>Let's play <span class="text-coral-500">together!</span>
+            </h1>
+            <p class="text-ink-700 text-base sm:text-lg font-medium leading-relaxed">
+              Put the Host screen up on the TV or laptop, create a lobby for any game mode, and let the whole family jump in with a 4-letter code.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+            <!-- Host Card -->
+            <button id="goHostPickBtn" class="mode-card party-card rounded-3xl p-7 text-left flex flex-col justify-between gap-5 group">
+              <div>
+                <div class="w-16 h-16 rounded-2xl bg-coral-500 text-white flex items-center justify-center text-3xl shadow-[0_5px_0_#CC3B40] mb-5 group-hover:scale-110 group-hover:-rotate-3 transition">
+                  📺
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink-900 mb-2">Host a Game</h2>
+                <p class="text-sm text-ink-700 font-medium leading-relaxed">
+                  Pick a game mode to open a fresh lobby with a live Room Code & QR code for the big screen.
+                </p>
+              </div>
+              <div class="inline-flex items-center gap-2 font-extrabold text-coral-500 text-sm">
+                <span>Choose a Game Mode</span>
+                <span class="group-hover:translate-x-1.5 transition">→</span>
+              </div>
+            </button>
+
+            <!-- Join Card -->
+            <button id="goPlayerJoinBtn" class="mode-card party-card rounded-3xl p-7 text-left flex flex-col justify-between gap-5 group">
+              <div>
+                <div class="w-16 h-16 rounded-2xl bg-tealpop-600 text-white flex items-center justify-center text-3xl shadow-[0_5px_0_#0F766E] mb-5 group-hover:scale-110 group-hover:rotate-3 transition">
+                  📱
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink-900 mb-2">Join a Lobby</h2>
+                <p class="text-sm text-ink-700 font-medium leading-relaxed">
+                  Already have a 4-letter code on the TV? Enter it here, pick your name & avatar, and play from your phone!
+                </p>
+              </div>
+              <div class="inline-flex items-center gap-2 font-extrabold text-tealpop-600 text-sm">
+                <span>Enter Room Code</span>
+                <span class="group-hover:translate-x-1.5 transition">→</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Game Modes Preview Strip -->
+          <div class="party-card-soft rounded-3xl p-5 sm:p-6">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-ink-500 mb-3 text-center">5 Built-In Family Game Modes</div>
+            <div class="flex flex-wrap justify-center gap-2.5">
+              ${GAME_MODES.map(m => `
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl border-2 border-cream-200 bg-white text-xs sm:text-sm font-bold text-ink-900">
+                  <span>${m.icon}</span> ${escapeHtml(m.title)}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- SCREEN 2: HOST PICKS GAME MODE ---
+    function renderHostPick() {
+      return `
+        <div class="space-y-6 stage-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button id="backToHomeBtn" class="btn-3d btn-white px-4 py-2 rounded-xl text-xs font-extrabold">← Back</button>
+            <div class="flex items-center gap-2 bg-white border-2 border-cream-300 rounded-2xl px-3.5 py-1.5">
+              <span class="text-xs font-extrabold text-ink-500">Host Name:</span>
+              <input id="hostNameInput" type="text" maxlength="18" value="${escapeHtml(state.hostName)}" class="w-28 sm:w-36 font-extrabold text-sm text-ink-900 outline-none bg-transparent" />
+            </div>
+          </div>
+
+          <div class="text-center max-w-xl mx-auto">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink-900 mb-2">Pick a Game to Host</h2>
+            <p class="text-sm text-ink-700 font-medium">Select a mode below to generate a live room code and open your lobby.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${GAME_MODES.map((m, i) => `
+              <button data-create-mode="${m.id}" class="mode-card stagger party-card rounded-3xl p-6 text-left flex flex-col justify-between gap-4" style="--i:${i}">
+                <div>
+                  <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl border-2 border-cream-200" style="background:${m.bg}">${m.icon}</div>
+                    <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider" style="background:${m.bg}; color:${m.color}">${m.tag}</span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-ink-900 mb-1">${escapeHtml(m.title)}</h3>
+                  <div class="text-xs font-extrabold mb-2" style="color:${m.color}">${escapeHtml(m.countLabel)}</div>
+                  <p class="text-sm text-ink-700 leading-relaxed">${escapeHtml(m.desc)}</p>
+                </div>
+                <div class="pt-3 border-t-2 border-cream-100 flex items-center justify-between text-xs font-extrabold text-ink-900">
+                  <span>Create Lobby</span>
+                  <span style="color:${m.color}" class="text-base">→</span>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- SCREEN 3: ACTIVE HOST LOBBY (CODE + QR POP UP HERE!) ---
+    function renderHostLobby() {
+      const mode = getMode(state.gameId);
+      const playerList = Object.values(state.players);
+      const isMl = state.gameId === 'whos_most_likely';
+      const counts = [5, 10, 15, 20, 30, 50];
+
+      return `
+        <div class="space-y-6 stage-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button id="closeRoomBtn" class="btn-3d btn-white px-4 py-2 rounded-xl text-xs font-extrabold text-coral-600">✕ Close Lobby</button>
+            <div id="lobbyNetBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream-200 text-ink-700 text-xs font-extrabold">Opening Live Room...</div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6 items-start">
+            <!-- Left: Room Code & QR Code Card -->
+            <div class="lg:col-span-5 party-card rounded-3xl p-6 text-center space-y-4">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold" style="background:${mode.bg}; color:${mode.color}">
+                <span>${mode.icon}</span> ${escapeHtml(mode.title)}
+              </div>
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-widest text-ink-500">Join with Room Code</div>
+                <div class="font-display text-6xl font-bold tracking-[0.18em] text-coral-500 my-1 select-all">${escapeHtml(state.roomCode)}</div>
+                <div class="text-xs font-bold text-ink-500">Hosted by <strong class="text-ink-900">${escapeHtml(state.hostName)}</strong></div>
+              </div>
+
+              <div class="bg-cream-50 border-2 border-cream-200 rounded-2xl p-4 inline-block shadow-inner">
+                <div class="w-44 h-44 mx-auto flex items-center justify-center">${buildQrSvg(state.roomCode)}</div>
+              </div>
+
+              <div class="flex flex-wrap justify-center gap-2">
+                <button id="copyCodeBtn" class="btn-3d btn-white px-3.5 py-2 rounded-xl text-xs font-extrabold">📋 Copy Code</button>
+                <button id="copyLinkBtn" class="btn-3d btn-white px-3.5 py-2 rounded-xl text-xs font-extrabold">🔗 Copy Join Link</button>
+                <button id="openQrEditBtn" class="btn-3d btn-white px-3.5 py-2 rounded-xl text-xs font-extrabold">⚙️ Edit URL</button>
+              </div>
+            </div>
+
+            <!-- Right: Joined Players & Start Controls -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="party-card rounded-3xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h2 class="font-display text-2xl font-bold text-ink-900">Players in Lobby (${playerList.length})</h2>
+                    <p class="text-xs font-semibold text-ink-500">Players pop up here live as soon as they scan or type the code!</p>
+                  </div>
+                  <button id="addBotBtn" class="btn-3d btn-white px-3.5 py-2 rounded-xl text-xs font-extrabold text-tealpop-600">+ Add Demo Bot</button>
+                </div>
+
+                ${playerList.length === 0 ? `
+                  <div class="rounded-2xl border-2 border-dashed border-cream-300 bg-cream-50 p-8 text-center">
+                    <div class="text-4xl mb-2">👋</div>
+                    <div class="font-display font-bold text-lg text-ink-900 mb-1">Waiting for the family to join...</div>
+                    <p class="text-xs text-ink-500 max-w-sm mx-auto">Open this page in another tab or on a phone, tap <strong>Join a Lobby</strong>, and enter <strong>${escapeHtml(state.roomCode)}</strong> — or tap <strong>+ Add Demo Bot</strong> to test solo!</p>
+                  </div>
+                ` : `
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    ${playerList.map((p, idx) => `
+                      <div class="pop-bounce rounded-2xl p-3 border-2 bg-cream-50 flex items-center gap-2.5" style="border-color:${p.color}55; animation-delay:${idx * 40}ms">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 text-white shadow-sm" style="background:${p.color}">${p.avatar}</div>
+                        <div class="min-w-0 flex-1">
+                          <div class="font-extrabold text-sm text-ink-900 truncate">${escapeHtml(p.name)}</div>
+                          <div class="text-[10px] font-bold ${p.online ? 'text-tealpop-600' : 'text-ink-500'}">${p.isBot ? '🤖 Demo Bot' : (p.online ? '● Ready' : '○ Offline')}</div>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+
+                ${isMl ? `
+                  <div class="mt-5 pt-5 border-t-2 border-cream-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-ink-500">Number of Prompts</span>
+                      <label class="flex items-center gap-1.5 text-xs font-bold text-ink-700 cursor-pointer">
+                        <input id="mlShuffleCheck" type="checkbox" class="accent-coral-500 w-4 h-4" ${state.ml.shuffle ? 'checked' : ''} />
+                        Shuffle prompts
+                      </label>
+                    </div>
+                    <div class="grid grid-cols-6 gap-2">
+                      ${counts.map(c => `
+                        <button data-ml-cnt="${c}" class="btn-3d py-2 rounded-xl font-display font-bold text-sm border-2 ${state.ml.questionCount === c ? 'bg-coral-500 text-white border-coral-600' : 'bg-cream-100 text-ink-900 border-cream-300'}">${c}</button>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+
+                <div class="mt-6 pt-5 border-t-2 border-cream-200 flex flex-wrap items-center justify-between gap-3">
+                  <div class="text-xs font-bold text-ink-500">
+                    ${playerList.length === 0 ? 'Need at least 1 player (or Demo Bot) to start' : `${playerList.length} player${playerList.length === 1 ? '' : 's'} ready to roll!`}
+                  </div>
+                  <button id="startHostedGameBtn" class="btn-3d btn-coral px-8 py-4 rounded-2xl font-display font-bold text-lg disabled:opacity-45 disabled:cursor-not-allowed" ${playerList.length === 0 ? 'disabled' : ''}>
+                    🚀 Start Game
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- SCREEN 4A: HOST TRIVIA GAME ---
+    function renderHostTrivia() {
+      const mode = getMode(state.gameId);
+      const qs = getQuestions(state.gameId);
+      const qObj = qs[state.trivia.index];
+      const letters = ['A', 'B', 'C', 'D'];
+      const playerList = Object.values(state.players);
+      const answeredCount = Object.keys(state.trivia.answers).length;
+
+      return `
+        <div class="space-y-5 stage-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <button id="stopToLobbyBtn" class="btn-3d btn-white px-3.5 py-2 rounded-xl text-xs font-extrabold text-coral-600">⏹ Stop</button>
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider" style="color:${mode.color}">${mode.icon} ${escapeHtml(mode.title)}</div>
+                <div class="font-display font-bold text-base text-ink-900">Question ${state.trivia.index + 1} of ${qs.length}</div>
+              </div>
+            </div>
+            ${renderTimerWidget(state.trivia.timerLeft, state.trivia.timerMax, state.trivia.timerRunning)}
+          </div>
+
+          <!-- Live Player Answer Status Strip -->
+          <div class="party-card-soft rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              ${playerList.map(p => {
+                const locked = state.trivia.answers[p.id] !== undefined;
+                return `
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-2 text-xs font-extrabold transition ${locked ? 'bg-teal-50 border-tealpop-500 text-teal-800 scale-105' : 'bg-white border-cream-200 text-ink-700'}">
+                    <span>${p.avatar}</span>
+                    <span>${escapeHtml(p.name)}</span>
+                    ${locked ? '<span>✅</span>' : ''}
+                    <span class="text-amber-600 ml-0.5 tabular-nums">${p.score}</span>
+                  </span>
+                `;
+              }).join('')}
+            </div>
+            <span class="text-xs font-extrabold text-ink-500">${answeredCount}/${playerList.length} Locked In</span>
+          </div>
+
+          <!-- Question Stage -->
+          <div class="party-card rounded-3xl p-6 sm:p-10">
+            ${qObj.svg ? `<div class="mb-6 flex justify-center pop-bounce">${qObj.svg}</div>` : ''}
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink-900 text-center leading-tight mb-8 max-w-4xl mx-auto">
+              ${escapeHtml(qObj.q)}
+            </h2>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              ${qObj.opts.map((opt, i) => {
+                let cls = `opt-${letters[i]}`;
+                if (state.trivia.revealed) {
+                  cls = i === qObj.ans ? 'opt-correct' : `${cls} opt-dim`;
+                }
+                const voters = state.trivia.revealed
+                  ? playerList.filter(p => state.trivia.answers[p.id]?.opt === i)
+                  : [];
+                return `
+                  <div class="rounded-2xl border-2 px-5 py-4 flex items-center gap-4 font-bold text-base sm:text-lg transition ${cls}">
+                    <span class="w-10 h-10 rounded-xl flex items-center justify-center font-display font-bold text-lg shrink-0 ${state.trivia.revealed && i === qObj.ans ? 'bg-white text-emerald-700' : 'opt-badge-' + letters[i]}">${letters[i]}</span>
+                    <div class="flex-1 min-w-0">
+                      <div>${escapeHtml(opt)}</div>
+                      ${voters.length ? `<div class="flex flex-wrap gap-1 mt-1.5">${voters.map(v => `<span class="text-xs px-2 py-0.5 rounded-full bg-black/15 font-extrabold">${v.avatar} ${escapeHtml(v.name)}</span>`).join('')}</div>` : ''}
+                    </div>
+                    ${state.trivia.revealed && i === qObj.ans ? '<span class="text-2xl">✓</span>' : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${state.trivia.revealed ? `
+              <div class="mt-6 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-center pop-bounce">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-1">Fun Fact</div>
+                <p class="text-sm sm:text-base font-bold text-ink-900">${escapeHtml(qObj.fact)}</p>
+              </div>
+            ` : ''}
+
+            <div class="mt-7 pt-5 border-t-2 border-cream-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs font-bold text-ink-500">Players answer privately on their phones</div>
+              <div class="flex gap-3">
+                ${!state.trivia.revealed ? `
+                  <button id="revealTriviaBtn" class="btn-3d btn-amber px-6 py-3 rounded-2xl font-display font-bold text-base">✨ Reveal Answer</button>
+                ` : `
+                  <button id="nextTriviaBtn" class="btn-3d btn-coral px-7 py-3 rounded-2xl font-display font-bold text-base">
+                    ${state.trivia.index >= qs.length - 1 ? '🏆 Finish & Podium' : 'Next Question →'}
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- SCREEN 4B: HOST MOST LIKELY GAME ---
+    function renderHostMostLikely() {
+      const prompt = state.ml.deck[state.ml.index] || '';
+      const playerList = Object.values(state.players);
+      const { leaders, maxVotes, totalVotes, sorted } = getMlResults();
+      const votedCount = Object.keys(state.ml.voterMap).length;
+
+      return `
+        <div class="space-y-5 stage-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <button id="stopToLobbyBtn" class="btn-3d btn-white px-3.5 py-2 rounded-xl text-xs font-extrabold text-coral-600">⏹ Stop</button>
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-coral-500">👑 Who's Most Likely To...</div>
+                <div class="font-display font-bold text-base text-ink-900">Prompt ${state.ml.index + 1} of ${state.ml.deck.length}</div>
+              </div>
+            </div>
+            ${renderTimerWidget(state.ml.timerLeft, state.ml.timerMax, state.ml.timerRunning)}
+          </div>
+
+          <div class="party-card-soft rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2">
+              ${playerList.map(p => {
+                const voted = state.ml.voterMap[p.id] !== undefined;
+                return `
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-2 text-xs font-extrabold ${voted ? 'bg-teal-50 border-tealpop-500 text-teal-800' : 'bg-white border-cream-200 text-ink-700'}">
+                    <span>${p.avatar}</span> ${escapeHtml(p.name)} ${voted ? '🗳️' : ''}
+                  </span>
+                `;
+              }).join('')}
+            </div>
+            <span class="text-xs font-extrabold text-ink-500">${votedCount}/${playerList.length} Phones Voted • ${totalVotes} Total</span>
+          </div>
+
+          <div class="party-card rounded-3xl p-6 sm:p-10 text-center">
+            <div class="inline-flex px-3.5 py-1 rounded-full bg-rose-100 text-coral-600 text-xs font-extrabold uppercase tracking-wider mb-4">Most Votes Wins the Crown</div>
+            <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-ink-900 leading-tight max-w-4xl mx-auto">
+              ${escapeHtml(prompt)}
+            </h2>
+          </div>
+
+          ${state.ml.revealed ? `
+            <div class="party-card rounded-3xl p-6 sm:p-9 text-center pop-bounce">
+              <div class="text-6xl mb-2 crown-wiggle">👑</div>
+              <div class="text-xs font-extrabold uppercase tracking-widest text-amber-600 mb-1">${leaders.length > 1 ? 'TIE — CO-WINNERS!' : 'CROWN WINNER'}</div>
+              <div class="font-display text-4xl sm:text-5xl font-bold text-coral-500 mb-2">${leaders.map(escapeHtml).join(' & ')}</div>
+              <div class="text-sm font-bold text-ink-700 mb-6">${maxVotes} vote${maxVotes === 1 ? '' : 's'} out of ${totalVotes}</div>
+
+              <div class="max-w-xl mx-auto space-y-3 text-left mb-7">
+                ${sorted.map(([name, v]) => {
+                  const pct = totalVotes > 0 ? Math.round((v / totalVotes) * 100) : 0;
+                  const win = v === maxVotes;
+                  return `
+                    <div>
+                      <div class="flex justify-between text-sm font-extrabold mb-1">
+                        <span class="${win ? 'text-coral-600' : 'text-ink-700'}">${win ? '👑 ' : ''}${escapeHtml(name)}</span>
+                        <span class="tabular-nums text-ink-500">${v} (${pct}%)</span>
+                      </div>
+                      <div class="w-full h-4 rounded-full bg-cream-200 overflow-hidden">
+                        <div class="vote-bar-fill h-full rounded-full ${win ? 'bg-coral-500' : 'bg-tealpop-500'}" style="width:${pct}%"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <button id="nextMlBtn" class="btn-3d btn-coral px-8 py-3.5 rounded-2xl font-display font-bold text-lg">
+                ${state.ml.index >= state.ml.deck.length - 1 ? '🏆 Finish & Crowns' : 'Next Prompt →'}
+              </button>
+            </div>
+          ` : `
+            <div class="party-card rounded-3xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <h3 class="font-display text-lg font-bold text-ink-900">Live Voting (Phones + Optional Quick Tap)</h3>
+                  <p class="text-xs text-ink-500 font-semibold">Phones vote privately, or tap any family name below to add a room vote.</p>
+                </div>
+                <button id="revealMlBtn" class="btn-3d btn-amber px-6 py-2.5 rounded-2xl font-display font-bold text-base">👑 Reveal Winner (${totalVotes})</button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+                ${state.roster.map(name => {
+                  const v = state.ml.votes[name] || 0;
+                  return `
+                    <button data-host-ml-vote="${escapeHtml(name)}" class="btn-3d rounded-2xl p-3 border-2 text-center transition ${v > 0 ? 'bg-rose-50 border-coral-500' : 'bg-cream-50 border-cream-200 hover:border-coral-500/50'}">
+                      <div class="font-extrabold text-sm text-ink-900 truncate">${escapeHtml(name)}</div>
+                      <div class="text-xs font-extrabold mt-0.5 ${v > 0 ? 'text-coral-600' : 'text-ink-500'}">${v} vote${v === 1 ? '' : 's'}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // --- SCREEN 5: HOST SUMMARY PODIUM ---
+    function renderHostSummary() {
+      const isMl = state.gameId === 'whos_most_likely';
+      const sortedPlayers = Object.values(state.players).sort((a, b) => b.score - a.score);
+      const sortedCrowns = Object.entries(state.mostLikelyWins).sort((a, b) => b[1] - a[1]);
+
+      return `
+        <div class="max-w-2xl mx-auto stage-in">
+          <div class="party-card rounded-3xl p-8 text-center">
+            <div class="text-6xl mb-3 crown-wiggle">🏆</div>
+            <div class="text-xs font-extrabold uppercase tracking-widest text-coral-500 mb-1">Game Over!</div>
+            <h2 class="font-display text-4xl font-bold text-ink-900 mb-6">
+              ${isMl ? (sortedCrowns[0] ? `${escapeHtml(sortedCrowns[0][0])} Rules the Night!` : 'What a Round!') : (sortedPlayers[0] ? `${escapeHtml(sortedPlayers[0].name)} Wins!` : 'Great Game!')}
+            </h2>
+
+            <div class="space-y-2.5 text-left mb-7">
+              ${isMl ? sortedCrowns.slice(0, 8).map(([n, c], i) => `
+                <div class="rounded-2xl px-4 py-3 border-2 flex items-center justify-between ${i === 0 ? 'bg-amber-50 border-amberpop-500' : 'bg-cream-50 border-cream-200'}">
+                  <span class="font-extrabold text-ink-900">${i === 0 ? '👑 ' : `${i + 1}. `}${escapeHtml(n)}</span>
+                  <span class="font-display font-bold text-coral-500">${c} crown${c === 1 ? '' : 's'}</span>
+                </div>
+              `).join('') : sortedPlayers.map((p, i) => `
+                <div class="rounded-2xl px-4 py-3 border-2 flex items-center justify-between ${i === 0 ? 'bg-amber-50 border-amberpop-500' : 'bg-cream-50 border-cream-200'}">
+                  <div class="flex items-center gap-3">
+                    <span class="font-display font-bold text-lg text-ink-500 w-6">#${i + 1}</span>
+                    <span class="text-2xl">${p.avatar}</span>
+                    <span class="font-extrabold text-ink-900">${escapeHtml(p.name)}</span>
+                  </div>
+                  <span class="font-display font-bold text-xl text-tealpop-600 tabular-nums">${p.score} pts</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3">
+              <button id="stopToLobbyBtn" class="btn-3d btn-coral px-7 py-3.5 rounded-2xl font-display font-bold text-base">🔄 Back to Lobby</button>
+              <button id="closeRoomBtn" class="btn-3d btn-white px-6 py-3.5 rounded-2xl font-extrabold text-sm">Pick New Game</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- SCREEN 6: PLAYER JOIN SCREEN ---
+    function renderPlayerJoin() {
+      const p = state.player;
+      return `
+        <div class="max-w-md mx-auto py-4 stage-in">
+          <button id="backToHomeBtn" class="btn-3d btn-white px-4 py-2 rounded-xl text-xs font-extrabold mb-4">← Back</button>
+
+          <div class="party-card rounded-3xl p-6 sm:p-8">
+            <div class="text-center mb-6">
+              <div class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-3xl text-white shadow-md mb-3" style="background:${p.color}">${p.avatar}</div>
+              <h2 class="font-display text-3xl font-bold text-ink-900">Join a Lobby</h2>
+              <p class="text-xs font-semibold text-ink-500 mt-1">Enter the 4-letter Room Code shown on the Host screen.</p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-ink-500 mb-1.5">Room Code</label>
+                <input id="joinCodeInput" type="text" maxlength="6" placeholder="ABCD" value="${escapeHtml(p.roomInput)}" class="w-full px-4 py-3.5 rounded-2xl bg-cream-100 border-2 border-cream-300 text-center font-display text-3xl font-bold tracking-[0.25em] uppercase text-coral-500 outline-none focus:border-coral-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-ink-500 mb-1.5">Your Name</label>
+                <input id="joinNameInput" type="text" maxlength="18" placeholder="e.g. Reka, Olivia, Noah..." value="${escapeHtml(p.name)}" class="w-full px-4 py-3 rounded-2xl bg-cream-100 border-2 border-cream-300 font-bold text-base text-ink-900 outline-none focus:border-coral-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-ink-500 mb-1.5">Pick Your Avatar</label>
+                <div class="grid grid-cols-8 gap-1.5">
+                  ${AVATARS.map(av => `
+                    <button data-pick-avatar="${av}" class="py-1.5 rounded-xl text-xl border-2 transition ${p.avatar === av ? 'bg-amber-100 border-amberpop-500 scale-110' : 'bg-cream-50 border-cream-200'}">${av}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              ${p.errorMsg ? `<div class="p-3 rounded-2xl bg-rose-50 border-2 border-rose-200 text-coral-600 text-xs font-extrabold text-center">${escapeHtml(p.errorMsg)}</div>` : ''}
+
+              <button id="submitJoinBtn" class="btn-3d btn-teal w-full py-4 rounded-2xl font-display font-bold text-lg" ${p.status === 'connecting' ? 'disabled' : ''}>
+                ${p.status === 'connecting' ? 'Connecting to Lobby...' : '🚀 Enter Lobby'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- SCREEN 7: PLAYER WAITING IN LOBBY (CAN EDIT NAME & AVATAR LIVE!) ---
+    function renderPlayerLobby() {
+      const p = state.player;
+      const snap = p.snapshot;
+      const players = snap?.players || [];
+
+      return `
+        <div class="max-w-md mx-auto py-2 stage-in space-y-4">
+          <div class="party-card rounded-3xl p-6 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-tealpop-600 text-xs font-extrabold mb-3">
+              <span class="w-2 h-2 rounded-full bg-tealpop-500 animate-pulse"></span> Connected to Room ${escapeHtml(p.roomInput)}
+            </div>
+            <div class="text-5xl mb-2 crown-wiggle">${snap?.gameIcon || '🎲'}</div>
+            <h2 class="font-display text-2xl font-bold text-ink-900">You're In, ${escapeHtml(p.name)}!</h2>
+            <p class="text-xs font-bold text-coral-500 uppercase tracking-wider mt-1">${escapeHtml(snap?.gameTitle || 'Game Night')}</p>
+            <p class="text-sm text-ink-700 font-medium mt-2">Waiting for <strong>${escapeHtml(snap?.hostName || 'the host')}</strong> to press Start...</p>
+
+            <!-- Live Editable Name & Avatar -->
+            <div class="mt-5 p-4 rounded-2xl bg-cream-100 border-2 border-cream-200 text-left space-y-3">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-ink-500">Change Your Name or Avatar Anytime</div>
+              <div class="flex gap-2">
+                <input id="lobbyEditName" type="text" maxlength="18" value="${escapeHtml(p.name)}" class="flex-1 px-3 py-2 rounded-xl bg-white border-2 border-cream-300 font-bold text-sm text-ink-900 outline-none focus:border-coral-500" />
+                <button id="saveProfileBtn" class="btn-3d btn-amber px-4 py-2 rounded-xl text-xs font-extrabold">Update</button>
+              </div>
+              <div class="flex gap-1.5 overflow-x-auto pb-1">
+                ${AVATARS.map(av => `
+                  <button data-live-avatar="${av}" class="w-9 h-9 shrink-0 rounded-xl text-lg border-2 ${p.avatar === av ? 'bg-white border-coral-500' : 'bg-cream-50 border-cream-200'}">${av}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Who's in the lobby -->
+            <div class="mt-4 text-left">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-ink-500 mb-2">Players Here (${players.length})</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${players.map(pl => `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border ${pl.id === p.id ? 'bg-amber-100 border-amberpop-500 text-ink-900' : 'bg-white border-cream-200 text-ink-700'}">
+                    <span>${pl.avatar}</span> ${escapeHtml(pl.name)}${pl.id === p.id ? ' (You)' : ''}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <button id="leaveLobbyBtn" class="mt-5 text-xs font-extrabold text-ink-500 hover:text-coral-600 underline">Leave Lobby</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- SCREEN 8: PLAYER ACTIVE GAME CONTROLLER ---
+    function renderPlayerGame() {
+      const p = state.player;
+      const snap = p.snapshot;
+      if (!snap) return '';
+
+      const me = (snap.players || []).find(x => x.id === p.id);
+      const myScore = me ? me.score : 0;
+
+      if (snap.roomStatus === 'finished') {
+        return `
+          <div class="max-w-md mx-auto stage-in">
+            <div class="party-card rounded-3xl p-8 text-center">
+              <div class="text-5xl mb-3 crown-wiggle">🏆</div>
+              <h2 class="font-display text-3xl font-bold text-ink-900 mb-2">Round Complete!</h2>
+              <p class="text-base font-bold text-tealpop-600 mb-4">Your Score: ${myScore} pts</p>
+              <p class="text-xs text-ink-500 font-semibold">Look at the Host screen for the final podium!</p>
+            </div>
+          </div>
+        `;
+      }
+
+      // Most Likely Controller
+      if (snap.gameId === 'whos_most_likely' && snap.ml) {
+        const m = snap.ml;
+        if (m.revealed) {
+          return `
+            <div class="max-w-md mx-auto stage-in">
+              <div class="party-card rounded-3xl p-7 text-center pop-bounce">
+                <div class="text-5xl mb-2 crown-wiggle">👑</div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Winner Revealed!</div>
+                <div class="font-display text-3xl font-bold text-coral-500 my-2">${(m.leaders || []).map(escapeHtml).join(' & ')}</div>
+                <div class="text-xs font-bold text-ink-500">${m.maxVotes} of ${m.totalVotes} votes</div>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="max-w-md mx-auto space-y-4 stage-in">
+            <div class="party-card-soft rounded-2xl px-4 py-2.5 flex justify-between items-center text-xs font-extrabold">
+              <span class="text-coral-500">👑 Prompt ${m.index + 1}/${m.total}</span>
+              <span class="text-ink-700">${p.avatar} ${escapeHtml(p.name)}</span>
+            </div>
+            <div class="party-card rounded-3xl p-5">
+              <h3 class="font-display text-xl font-bold text-ink-900 text-center mb-4">${escapeHtml(m.prompt)}</h3>
+              ${p.submitted ? `<div class="mb-3 p-2.5 rounded-xl bg-teal-50 border border-teal-200 text-center text-xs font-extrabold text-teal-800">🗳️ Voted for ${escapeHtml(p.submitted)} (tap to change)</div>` : ''}
+              <div class="grid grid-cols-2 gap-2 max-h-[52vh] overflow-y-auto pr-1">
+                ${(snap.roster || state.roster).map(name => `
+                  <button data-p-ml="${escapeHtml(name)}" class="btn-3d px-3 py-3 rounded-xl font-extrabold text-sm border-2 ${p.submitted === name ? 'bg-coral-500 text-white border-coral-600' : 'bg-cream-50 text-ink-900 border-cream-200'}">${escapeHtml(name)}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Trivia Controller
+      if (snap.trivia) {
+        const t = snap.trivia;
+        const letters = ['A', 'B', 'C', 'D'];
+        return `
+          <div class="max-w-md mx-auto space-y-4 stage-in">
+            <div class="party-card-soft rounded-2xl px-4 py-2.5 flex justify-between items-center text-xs font-extrabold">
+              <span class="text-coral-500">${snap.gameIcon} Q${t.index + 1}/${t.total}</span>
+              <span class="text-tealpop-600">${p.avatar} ${myScore} pts</span>
+            </div>
+            <div class="party-card rounded-3xl p-5">
+              ${t.svg ? `<div class="mb-4 max-w-[130px] mx-auto">${t.svg}</div>` : ''}
+              <h3 class="font-display text-lg font-bold text-ink-900 text-center mb-5 leading-snug">${escapeHtml(t.q)}</h3>
+              ${p.lastFeedback ? `
+                <div class="mb-4 p-3.5 rounded-2xl text-center font-extrabold text-sm pop-bounce ${p.lastFeedback.correct ? 'bg-emerald-50 border-2 border-emerald-300 text-emerald-800' : 'bg-rose-50 border-2 border-rose-200 text-coral-600'}">
+                  ${p.lastFeedback.correct ? `✅ Correct! +${p.lastFeedback.delta} pts` : `❌ Answer: ${escapeHtml(p.lastFeedback.correctText)}`}
+                </div>
+              ` : ''}
+              <div class="space-y-2.5">
+                ${t.opts.map((opt, i) => {
+                  const picked = p.submitted === i;
+                  const isRight = t.revealed && i === t.ans;
+                  return `
+                    <button data-p-opt="${i}" class="btn-3d w-full text-left px-4 py-3.5 rounded-2xl border-2 font-extrabold text-sm flex items-center gap-3 ${isRight ? 'opt-correct' : picked ? 'bg-ink-900 text-white border-ink-900' : 'opt-' + letters[i]}" ${t.revealed ? 'disabled' : ''}>
+                      <span class="w-8 h-8 rounded-lg flex items-center justify-center font-display font-bold shrink-0 ${picked && !isRight ? 'bg-amberpop-400 text-ink-900' : 'opt-badge-' + letters[i]}">${letters[i]}</span>
+                      <span class="flex-1">${escapeHtml(opt)}</span>
+                      ${picked && !t.revealed ? '<span class="text-xs">🔒</span>' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    // =========================================================================
+    // 8. EVENT BINDINGS & MODALS
+    // =========================================================================
+    function bindEvents() {
+      const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+
+      bind('goHostPickBtn', () => { sfx.pop(); state.screen = 'host_pick'; render(); });
+      bind('goPlayerJoinBtn', () => { sfx.pop(); state.player.errorMsg = ''; state.screen = 'player_join'; render(); });
+      bind('backToHomeBtn', () => { sfx.pop(); state.screen = 'home'; render(); });
+
+      const hostNameInp = document.getElementById('hostNameInput');
+      if (hostNameInp) hostNameInp.addEventListener('input', () => { state.hostName = hostNameInp.value.trim() || 'Host'; saveLocal(); });
+
+      document.querySelectorAll('[data-create-mode]').forEach(btn => {
+        btn.addEventListener('click', () => createHostLobby(btn.dataset.createMode));
+      });
+
+      bind('closeRoomBtn', closeHostRoom);
+      bind('addBotBtn', addDemoBot);
+      bind('startHostedGameBtn', startHostedGame);
+      bind('stopToLobbyBtn', stopGameToLobby);
+
+      bind('copyCodeBtn', () => {
+        navigator.clipboard?.writeText(state.roomCode);
+        showToast(`Copied code: ${state.roomCode}`);
+      });
+      bind('copyLinkBtn', () => {
+        navigator.clipboard?.writeText(getJoinUrl(state.roomCode));
+        showToast('Copied join link!');
+      });
+      bind('openQrEditBtn', () => {
+        document.getElementById('customUrlInput').value = state.customQrUrl;
+        const m = document.getElementById('qrSettingsModal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+      });
+
+      document.querySelectorAll('[data-ml-cnt]').forEach(btn => {
+        btn.addEventListener('click', () => { sfx.pop(); state.ml.questionCount = Number(btn.dataset.mlCnt); render(); });
+      });
+      const mlShuf = document.getElementById('mlShuffleCheck');
+      if (mlShuf) mlShuf.addEventListener('change', () => { state.ml.shuffle = mlShuf.checked; });
+
+      bind('timerToggleBtn', () => {
+        const kind = state.gameId === 'whos_most_likely' ? 'ml' : 'trivia';
+        const t = kind === 'ml' ? state.ml : state.trivia;
+        if (t.timerRunning) { stopTimer(); updateTimerDom(kind); }
+        else startTimer(kind);
+      });
+
+      bind('revealTriviaBtn', revealTriviaAnswer);
+      bind('nextTriviaBtn', nextTriviaQuestion);
+      bind('revealMlBtn', revealMostLikely);
+      bind('nextMlBtn', nextMostLikely);
+
+      document.querySelectorAll('[data-host-ml-vote]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const n = btn.dataset.hostMlVote;
+          sfx.pop();
+          state.ml.votes[n] = (state.ml.votes[n] || 0) + 1;
+          render();
+          syncAllPlayers();
+        });
+      });
+
+      // Player Join
+      document.querySelectorAll('[data-pick-avatar]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfx.pop();
+          state.player.avatar = btn.dataset.pickAvatar;
+          state.player.name = document.getElementById('joinNameInput')?.value || state.player.name;
+          state.player.roomInput = document.getElementById('joinCodeInput')?.value || state.player.roomInput;
+          render();
+        });
+      });
+      bind('submitJoinBtn', () => {
+        const code = document.getElementById('joinCodeInput')?.value || '';
+        const name = document.getElementById('joinNameInput')?.value || '';
+        connectPlayerToRoom(code, name);
+      });
+
+      // Player Lobby Live Profile Edit
+      bind('saveProfileBtn', () => {
+        const val = (document.getElementById('lobbyEditName')?.value || '').trim().slice(0, 18);
+        if (!val) return;
+        state.player.name = val;
+        try { localStorage.setItem('dmv_pname_v1', val); } catch (e) {}
+        sendToHost({ type: 'UPDATE_PROFILE', playerId: state.player.id, name: state.player.name, avatar: state.player.avatar, color: state.player.color });
+        showToast('Name updated!');
+        render();
+      });
+      document.querySelectorAll('[data-live-avatar]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfx.pop();
+          state.player.avatar = btn.dataset.liveAvatar;
+          try { localStorage.setItem('dmv_pavatar_v1', state.player.avatar); } catch (e) {}
+          sendToHost({ type: 'UPDATE_PROFILE', playerId: state.player.id, name: state.player.name, avatar: state.player.avatar, color: state.player.color });
+          render();
+        });
+      });
+      bind('leaveLobbyBtn', leavePlayerRoom);
+
+      // Player Game Controls
+      document.querySelectorAll('[data-p-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const opt = Number(btn.dataset.pOpt);
+          const snap = state.player.snapshot;
+          if (!snap?.trivia || snap.trivia.revealed) return;
+          sfx.pop();
+          state.player.submitted = opt;
+          sendToHost({ type: 'SUBMIT_TRIVIA', playerId: state.player.id, qIndex: snap.trivia.index, opt });
+          render();
+        });
+      });
+      document.querySelectorAll('[data-p-ml]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.pMl;
+          const snap = state.player.snapshot;
+          if (!snap?.ml || snap.ml.revealed) return;
+          sfx.pop();
+          state.player.submitted = target;
+          sendToHost({ type: 'SUBMIT_ML', playerId: state.player.id, qIndex: snap.ml.index, target });
+          render();
+        });
+      });
+    }
+
+    // Roster & Scores Modal
+    function renderRosterModal() {
+      document.querySelectorAll('.modal-tab').forEach(b => {
+        const active = b.dataset.mtab === modalTab;
+        b.className = `modal-tab px-4 py-2 rounded-xl text-xs font-extrabold ${active ? 'bg-coral-500 text-white' : 'bg-cream-200 text-ink-700'}`;
+      });
+      const body = document.getElementById('rosterModalBody');
+      if (modalTab === 'players') {
+        const list = Object.values(state.role === 'player' ? (state.player.snapshot?.players || []) : state.players).sort((a, b) => b.score - a.score);
+        body.innerHTML = list.length ? `
+          <div class="space-y-2">${list.map((p, i) => `
+            <div class="rounded-2xl px-4 py-3 bg-cream-50 border-2 border-cream-200 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="font-display font-bold text-ink-500">#${i + 1}</span>
+                <span class="text-xl">${p.avatar}</span>
+                <span class="font-extrabold text-ink-900">${escapeHtml(p.name)}</span>
+              </div>
+              <span class="font-display font-bold text-lg text-tealpop-600">${p.score} pts</span>
+            </div>
+          `).join('')}</div>
+        ` : `<div class="text-center py-8 text-sm font-bold text-ink-500">No active lobby players yet. Create or join a lobby to see live scores!</div>`;
+      } else if (modalTab === 'crowns') {
+        const list = state.roster.map(n => ({ n, w: state.mostLikelyWins[n] || 0 })).sort((a, b) => b.w - a.w || a.n.localeCompare(b.n));
+        body.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${list.map(x => `
+          <div class="rounded-xl px-3 py-2 border-2 flex justify-between items-center ${x.w > 0 ? 'bg-amber-50 border-amberpop-400' : 'bg-cream-50 border-cream-200'}">
+            <span class="font-bold text-sm truncate">${x.w > 0 ? '👑 ' : ''}${escapeHtml(x.n)}</span>
+            <span class="font-display font-bold text-coral-500">${x.w}</span>
+          </div>
+        `).join('')}</div>`;
+      } else {
+        body.innerHTML = `
+          <div class="flex gap-2 mb-4">
+            <input id="addFamilyInp" type="text" placeholder="Add a family member..." class="flex-1 px-4 py-2.5 rounded-xl bg-cream-100 border-2 border-cream-300 text-sm font-bold outline-none focus:border-coral-500" />
+            <button id="addFamilyBtn" class="btn-3d btn-teal px-5 py-2 rounded-xl text-xs font-extrabold">+ Add</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${state.roster.map((n, i) => `
+              <div class="rounded-xl px-3 py-2 bg-cream-50 border-2 border-cream-200 flex items-center justify-between gap-2">
+                <span class="font-bold text-sm truncate">${escapeHtml(n)}</span>
+                <button data-del-fam="${i}" class="text-ink-500 hover:text-coral-600 font-bold text-xs">✕</button>
+              </div>
+            `).join('')}
+          </div>
+          <div class="mt-4 text-right">
+            <button id="restore22Btn" class="text-xs font-extrabold text-tealpop-600 hover:underline">Restore Default 22 Family Names</button>
+          </div>
+        `;
+        const addFn = () => {
+          const inp = document.getElementById('addFamilyInp');
+          const v = (inp.value || '').trim();
+          if (!v || state.roster.some(x => x.toLowerCase() === v.toLowerCase())) return;
+          state.roster.push(v); saveLocal(); renderRosterModal(); syncAllPlayers();
+        };
+        document.getElementById('addFamilyBtn').addEventListener('click', addFn);
+        document.getElementById('addFamilyInp').addEventListener('keydown', e => { if (e.key === 'Enter') addFn(); });
+        body.querySelectorAll('[data-del-fam]').forEach(b => b.addEventListener('click', () => {
+          if (state.roster.length <= 2) return;
+          state.roster.splice(Number(b.dataset.delFam), 1); saveLocal(); renderRosterModal(); syncAllPlayers();
+        }));
+        document.getElementById('restore22Btn').addEventListener('click', () => {
+          state.roster = [...DEFAULT_FAMILY_ROSTER]; saveLocal(); renderRosterModal(); syncAllPlayers(); showToast('Restored all 22 names!');
+        });
+      }
+    }
+
+    function init() {
+      loadSaved();
+
+      // Check if opened via QR code (?room=XXXX)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const r = params.get('room');
+        if (r && r.trim()) {
+          state.player.roomInput = r.trim().toUpperCase().slice(0, 6);
+          state.screen = 'player_join';
+        }
+      } catch (e) {}
+
+      // Static Header / Modal Listeners
+      document.getElementById('homeBtn').addEventListener('click', () => {
+        if (state.role === 'host' && state.roomCode) {
+          if (confirm('Close the current lobby and return home?')) closeHostRoom();
+        } else if (state.role === 'player' && state.player.status === 'connected') {
+          if (confirm('Leave the current lobby?')) leavePlayerRoom();
+        } else {
+          state.screen = 'home'; render();
+        }
+      });
+
+      document.getElementById('muteBtn').addEventListener('click', () => {
+        state.muted = !state.muted; saveLocal(); updateHeaderUI();
+        if (!state.muted) sfx.pop();
+        showToast(state.muted ? 'Sound muted' : 'Sound on 🔊');
+      });
+
+      document.getElementById('openRosterBtn').addEventListener('click', () => {
+        sfx.pop();
+        const m = document.getElementById('rosterModal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+        renderRosterModal();
+      });
+      const closeRoster = () => { const m = document.getElementById('rosterModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+      document.getElementById('closeRosterBtn').addEventListener('click', closeRoster);
+      document.getElementById('doneRosterBtn').addEventListener('click', closeRoster);
+      document.getElementById('rosterModal').addEventListener('click', e => { if (e.target.id === 'rosterModal') closeRoster(); });
+      document.querySelectorAll('.modal-tab').forEach(b => b.addEventListener('click', () => { sfx.pop(); modalTab = b.dataset.mtab; renderRosterModal(); }));
+      document.getElementById('resetAllStatsBtn').addEventListener('click', () => {
+        state.mostLikelyWins = {};
+        Object.values(state.players).forEach(p => p.score = 0);
+        saveLocal(); renderRosterModal(); render(); syncAllPlayers(); showToast('Scores & crowns reset!');
+      });
+
+      // QR URL Settings Modal
+      const closeQr = () => { const m = document.getElementById('qrSettingsModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+      document.getElementById('closeQrSettingsBtn').addEventListener('click', closeQr);
+      document.getElementById('qrSettingsModal').addEventListener('click', e => { if (e.target.id === 'qrSettingsModal') closeQr(); });
+      document.getElementById('resetUrlBtn').addEventListener('click', () => {
+        state.customQrUrl = ''; saveLocal(); document.getElementById('customUrlInput').value = ''; render(); closeQr(); showToast('QR reset to current URL');
+      });
+      document.getElementById('saveUrlBtn').addEventListener('click', () => {
+        state.customQrUrl = (document.getElementById('customUrlInput').value || '').trim();
+        saveLocal(); render(); closeQr(); showToast('QR code updated!');
+      });
+
+      // Reactions
+      document.querySelectorAll('.reaction-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const emoji = btn.dataset.emoji;
+          if (state.role === 'player') {
+            spawnEmoji(emoji, 4, state.player.name);
+            sendToHost({ type: 'REACTION', emoji, name: state.player.name });
+          } else if (state.role === 'host') {
+            spawnEmoji(emoji, 5, state.hostName);
+            broadcastFromHost({ type: 'REACTION', emoji, name: state.hostName });
+          }
+        });
+      });
+
+      render();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
