@@ -41,8 +41,6 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
-
-    /* Warm Living-Room Party Background */
     .warm-bg {
       position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
       background:
@@ -67,105 +65,53 @@
       0% { transform: translate(0, 0) scale(1); }
       100% { transform: translate(28px, -24px) scale(1.08); }
     }
-
-    /* Tactile Cards */
     .party-card {
       background: #FFFFFF;
       border: 2px solid #EAE0D2;
       box-shadow: 0 8px 0 #E6D8C3, 0 18px 36px rgba(30, 27, 24, 0.06);
     }
     .party-card-soft {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(12px);
       border: 2px solid #EAE0D2;
       box-shadow: 0 10px 28px rgba(30, 27, 24, 0.06);
     }
-
-    /* Pressable 3D Buttons */
     .btn-3d {
       transition: transform 0.15s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.15s ease, filter 0.15s ease;
     }
     .btn-3d:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.03); }
     .btn-3d:active:not(:disabled) { transform: translateY(3px) scale(0.98); }
-
-    .btn-coral {
-      background: #FF5A5F; color: #FFFFFF;
-      box-shadow: 0 5px 0 #CC3B40, 0 12px 24px rgba(255, 90, 95, 0.28);
-    }
+    .btn-coral { background: #FF5A5F; color: #FFFFFF; box-shadow: 0 5px 0 #CC3B40, 0 12px 24px rgba(255, 90, 95, 0.28); }
     .btn-coral:active:not(:disabled) { box-shadow: 0 2px 0 #CC3B40; }
-
-    .btn-teal {
-      background: #0D9488; color: #FFFFFF;
-      box-shadow: 0 5px 0 #0F766E, 0 12px 24px rgba(13, 148, 136, 0.25);
-    }
+    .btn-teal { background: #0D9488; color: #FFFFFF; box-shadow: 0 5px 0 #0F766E, 0 12px 24px rgba(13, 148, 136, 0.25); }
     .btn-teal:active:not(:disabled) { box-shadow: 0 2px 0 #0F766E; }
-
-    .btn-amber {
-      background: #F59E0B; color: #1E1B18;
-      box-shadow: 0 5px 0 #C77C06, 0 12px 24px rgba(245, 158, 11, 0.28);
-    }
+    .btn-amber { background: #F59E0B; color: #1E1B18; box-shadow: 0 5px 0 #C77C06, 0 12px 24px rgba(245, 158, 11, 0.28); }
     .btn-amber:active:not(:disabled) { box-shadow: 0 2px 0 #C77C06; }
-
-    .btn-white {
-      background: #FFFFFF; color: #1E1B18; border: 2px solid #E6D8C3;
-      box-shadow: 0 4px 0 #E6D8C3;
-    }
+    .btn-berry { background: #7C3AED; color: #FFFFFF; box-shadow: 0 5px 0 #5B21B6, 0 12px 24px rgba(124, 58, 237, 0.25); }
+    .btn-berry:active:not(:disabled) { box-shadow: 0 2px 0 #5B21B6; }
+    .btn-white { background: #FFFFFF; color: #1E1B18; border: 2px solid #E6D8C3; box-shadow: 0 4px 0 #E6D8C3; }
     .btn-white:active:not(:disabled) { box-shadow: 0 1px 0 #E6D8C3; }
 
-    /* Mode Card Hover */
-    .mode-card {
-      transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
-    }
-    .mode-card:hover {
-      transform: translateY(-5px);
-      border-color: #FF5A5F;
-      box-shadow: 0 12px 0 #E6D8C3, 0 22px 40px rgba(30, 27, 24, 0.10);
-    }
+    .mode-card { transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease; }
+    .mode-card:hover { transform: translateY(-5px); border-color: #FF5A5F; box-shadow: 0 12px 0 #E6D8C3, 0 22px 40px rgba(30, 27, 24, 0.10); }
     .mode-card:active { transform: translateY(1px); }
 
-    /* Animations */
     .stage-in { animation: stageIn 0.42s cubic-bezier(0.16, 1.15, 0.3, 1) both; }
-    @keyframes stageIn {
-      from { opacity: 0; transform: translateY(18px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    @keyframes stageIn { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .pop-bounce { animation: popBounce 0.45s cubic-bezier(0.18, 1.45, 0.32, 1) both; }
-    @keyframes popBounce {
-      0% { opacity: 0; transform: scale(0.7) translateY(12px); }
-      70% { opacity: 1; transform: scale(1.06) translateY(-2px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .stagger {
-      animation: stageIn 0.45s cubic-bezier(0.16, 1.2, 0.3, 1) both;
-      animation-delay: calc(var(--i, 0) * 55ms);
-    }
-    .crown-wiggle {
-      display: inline-block;
-      animation: crownWiggle 1.6s ease-in-out infinite alternate;
-    }
-    @keyframes crownWiggle {
-      0% { transform: translateY(0) rotate(-7deg) scale(1); }
-      100% { transform: translateY(-7px) rotate(7deg) scale(1.1); }
-    }
+    @keyframes popBounce { 0% { opacity: 0; transform: scale(0.7) translateY(12px); } 70% { opacity: 1; transform: scale(1.06) translateY(-2px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    .stagger { animation: stageIn 0.45s cubic-bezier(0.16, 1.2, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 55ms); }
+    .crown-wiggle { display: inline-block; animation: crownWiggle 1.6s ease-in-out infinite alternate; }
+    @keyframes crownWiggle { 0% { transform: translateY(0) rotate(-7deg) scale(1); } 100% { transform: translateY(-7px) rotate(7deg) scale(1.1); } }
 
-    /* Timer Ring */
-    .timer-ring-circle {
-      transition: stroke-dashoffset 0.85s linear, stroke 0.3s ease;
-      transform: rotate(-90deg);
-      transform-origin: 50% 50%;
-    }
+    .timer-ring-circle { transition: stroke-dashoffset 0.85s linear, stroke 0.3s ease; transform: rotate(-90deg); transform-origin: 50% 50%; }
     .timer-urgent { animation: urgentPulse 0.55s ease-in-out infinite alternate; }
-    @keyframes urgentPulse {
-      from { transform: scale(1); }
-      to { transform: scale(1.1); }
-    }
+    @keyframes urgentPulse { from { transform: scale(1); } to { transform: scale(1.1); } }
 
-    /* Option Cards */
     .opt-A { background: #FFF1F2; border-color: #FDA4AF; color: #881337; }
     .opt-B { background: #EFF6FF; border-color: #93C5FD; color: #1E3A8A; }
     .opt-C { background: #FFFBEB; border-color: #FCD34D; color: #78350F; }
     .opt-D { background: #F0FDFA; border-color: #5EEAD4; color: #134E4A; }
-
     .opt-badge-A { background: #FF5A5F; color: #FFF; }
     .opt-badge-B { background: #3B82F6; color: #FFF; }
     .opt-badge-C { background: #F59E0B; color: #1E1B18; }
@@ -177,17 +123,16 @@
       animation: popBounce 0.45s ease both;
     }
     .opt-dim { opacity: 0.42; transform: scale(0.98); }
+    .opt-elim { opacity: 0.22 !important; text-decoration: line-through; pointer-events: none; }
 
-    /* Vote Bar Grow */
     .vote-bar-fill { animation: barGrow 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes barGrow { from { width: 0%; } }
 
-    /* Floating Emoji Layer */
     #reactionLayer { position: fixed; inset: 0; pointer-events: none; z-index: 70; overflow: hidden; }
     .floating-emoji {
-      position: absolute; bottom: 72px; line-height: 1; user-select: none; will-change: transform, opacity;
+      position: absolute; bottom: 76px; line-height: 1; user-select: none; will-change: transform, opacity;
       filter: drop-shadow(0 6px 12px rgba(30, 27, 24, 0.18));
-      animation: floatUp var(--dur, 2.6s) cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+      animation: floatUp var(--dur, 2.5s) cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
     }
     @keyframes floatUp {
       0% { transform: translate3d(0, 0, 0) scale(0.4) rotate(var(--r0, -10deg)); opacity: 0; }
@@ -202,11 +147,10 @@
       box-shadow: 0 3px 8px rgba(0,0,0,0.08);
     }
 
-    /* Countdown Overlay */
     #countdownOverlay {
       position: fixed; inset: 0; z-index: 95; display: none;
       align-items: center; justify-content: center; flex-direction: column;
-      background: rgba(250, 246, 240, 0.94); backdrop-filter: blur(14px);
+      background: rgba(250, 246, 240, 0.95); backdrop-filter: blur(14px);
     }
     #countdownOverlay.active { display: flex; }
     .cd-num {
@@ -214,7 +158,7 @@
       font-size: clamp(6rem, 24vw, 12rem);
       font-weight: 700; line-height: 1; color: #FF5A5F;
       text-shadow: 0 8px 0 #FFD6A5;
-      animation: popBounce 0.75s cubic-bezier(0.18, 1.45, 0.32, 1) both;
+      animation: popBounce 0.72s cubic-bezier(0.18, 1.45, 0.32, 1) both;
     }
 
     ::-webkit-scrollbar { width: 7px; height: 7px; }
@@ -233,9 +177,9 @@
   <!-- Floating Reactions -->
   <div id="reactionLayer" aria-hidden="true"></div>
 
-  <!-- Countdown Overlay -->
+  <!-- 3-Second Countdown Overlay (Start & Between Questions) -->
   <div id="countdownOverlay" aria-live="assertive">
-    <div class="text-center px-6">
+    <div class="text-center px-6 max-w-lg">
       <div id="cdBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberpop-400/25 border-2 border-amberpop-500 text-ink-900 text-xs sm:text-sm font-extrabold uppercase tracking-widest mb-4">GET READY!</div>
       <div id="cdNumber" class="cd-num">3</div>
       <div id="cdSubtitle" class="text-ink-700 text-lg sm:text-2xl font-bold mt-4">Eyes on the screen!</div>
@@ -258,7 +202,7 @@
         </div>
       </button>
 
-      <!-- Active Room Pill (ONLY visible when inside a lobby or game) -->
+      <!-- Active Room Pill -->
       <div id="headerRoomPill" class="hidden items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-200/80 border-2 border-cream-300">
         <span class="w-2.5 h-2.5 rounded-full bg-tealpop-500 animate-pulse"></span>
         <span class="text-xs font-extrabold text-ink-700">ROOM <strong id="headerRoomCode" class="text-coral-500 tracking-widest text-sm ml-0.5"></strong></span>
@@ -282,16 +226,16 @@
     <div id="screenRoot"></div>
   </main>
 
-  <!-- Floating Reaction Bar (visible when in a lobby or game) -->
+  <!-- Floating Reaction Bar with Cooldown Timer -->
   <div id="reactionBarWrap" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-md">
-    <div class="party-card-soft rounded-full px-3 py-1.5 flex items-center justify-between gap-1">
-      <span class="hidden sm:inline text-[11px] font-extrabold uppercase tracking-wider text-ink-500 pl-2">React</span>
+    <div class="party-card-soft rounded-full px-3 py-1.5 flex items-center justify-between gap-1.5">
+      <span id="reactLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-ink-500 pl-2 min-w-[54px]">React</span>
       <div class="flex items-center justify-around flex-1 gap-1">
-        <button data-emoji="👏" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90">👏</button>
-        <button data-emoji="😂" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90">😂</button>
-        <button data-emoji="🔥" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90">🔥</button>
-        <button data-emoji="🤦" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90">🤦</button>
-        <button data-emoji="🤯" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90">🤯</button>
+        <button data-emoji="👏" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90 disabled:opacity-35 disabled:pointer-events-none">👏</button>
+        <button data-emoji="😂" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90 disabled:opacity-35 disabled:pointer-events-none">😂</button>
+        <button data-emoji="🔥" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90 disabled:opacity-35 disabled:pointer-events-none">🔥</button>
+        <button data-emoji="🤦" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90 disabled:opacity-35 disabled:pointer-events-none">🤦</button>
+        <button data-emoji="🤯" class="reaction-btn px-2.5 py-1 rounded-full hover:bg-cream-200 text-2xl transition hover:scale-125 active:scale-90 disabled:opacity-35 disabled:pointer-events-none">🤯</button>
       </div>
     </div>
   </div>
@@ -342,148 +286,37 @@
 
   <script>
     // =========================================================================
-    // 1. GAME DATA (ZERO PRE-FILLED NAMES + ALL 5 GAME MODES)
+    // 1. EXPANDED QUESTION POOLS & 6 GAME MODES (ZERO ANSWER LEAKS, ZERO PRE-FILLED NAMES)
     // =========================================================================
     const AVATARS = ["😎", "👑", "🎤", "🔥", "🦀", "🦊", "🦁", "🐼", "🦄", "🎧", "🌟", "🍕", "🎯", "🦋", "🏀", "💃"];
     const PLAYER_COLORS = ["#FF5A5F", "#0D9488", "#F59E0B", "#7C3AED", "#3B82F6", "#EC4899", "#10B981", "#EA580C"];
 
-    const MOST_LIKELY_QUESTIONS = [
-      "Who would most likely get kicked out of a restaurant or bar?",
-      "Who would most likely show up an hour late holding an iced coffee like nothing happened?",
-      "Who would most likely start an intense debate at the cookout over who makes the best mac & cheese?",
-      "Who would most likely accidentally send a screenshot to the exact person they were talking about?",
-      "Who would most likely hog the aux cord and play nothing but throwbacks all night?",
-      "Who would most likely fall asleep first during family movie night and swear they were \"just resting their eyes\"?",
-      "Who would most likely pack 12 outfits for a 2-day weekend trip?",
-      "Who would most likely become a viral TikTok star by complete accident?",
-      "Who would most likely lose their phone while actively holding it in their hand?",
-      "Who would most likely get pulled over and somehow charm their way out of a ticket?",
-      "Who would most likely survive the longest in a scary movie because they run straight to the car?",
-      "Who would most likely sneak an extra plate to-go before everybody else even finishes eating?",
-      "Who would most likely spend $80 at Target when they only went in for toothpaste?",
-      "Who would most likely be the first person on the dance floor when \"Before I Let Go\" drops?",
-      "Who would most likely argue with the GPS and still think they know a better shortcut?",
-      "Who would most likely adopt a stray animal on a random Tuesday without telling anyone?",
-      "Who would most likely win a reality TV show just by staying calm and reading everybody else?",
-      "Who would most likely forget what they walked into the kitchen for—three times in a row?",
-      "Who would most likely take 25 photos of the exact same pose just to get \"one good one\"?",
-      "Who would most likely order the most complicated coffee drink in line?",
-      "Who would most likely cry during a heartwarming commercial?",
-      "Who would most likely try to fix something themselves and make it twice as broken?",
-      "Who would most likely text back \"on my way\" while still sitting on the bed in a towel?",
-      "Who would most likely laugh so hard at their own joke that they never finish telling it?",
-      "Who would most likely become a billionaire from a totally random side hustle?",
-      "Who would most likely accidentally hit \"Reply All\" on a dramatic family group chat message?",
-      "Who would most likely touch the thermostat FIRST after everyone agreed not to touch it?",
-      "Who would most likely get caught dancing in the car at a red light?",
-      "Who would most likely challenge someone to Spades and immediately accuse them of reneging?",
-      "Who would most likely say \"I'm never drinking again\" and still show up to brunch the next morning?",
-      "Who would most likely show up to the airport 4 hours early just in case?",
-      "Who would most likely sprint through the airport gate right as the doors are closing?",
-      "Who would most likely get lost inside a mall they've been to fifty times?",
-      "Who would most likely read the entire menu for 15 minutes and still order chicken tenders or wings?",
-      "Who would most likely put Old Bay on something that definitely does NOT need Old Bay?",
-      "Who would most likely ask for extra mumbo sauce and still complain it's not enough?",
-      "Who would most likely drop their phone straight onto their face while scrolling in bed?",
-      "Who would most likely give the best unsolicited life advice at 2:00 AM?",
-      "Who would most likely start cleaning the whole house the moment company says they're outside?",
-      "Who would most likely pretend they didn't hear their name called so they don't have to get up?",
-      "Who would most likely bring a whole suitcase of snacks to the movie theater?",
-      "Who would most likely win an Oscar for the most dramatic retelling of a minor inconvenience?",
-      "Who would most likely buy a gym membership in January and only visit the smoothie bar?",
-      "Who would most likely answer \"I'm good\" when everybody can clearly tell they are NOT good?",
-      "Who would most likely keep a plastic bag stuffed full of other plastic bags under the sink?",
-      "Who would most likely be the unofficial family detective who finds out everything in 5 minutes?",
-      "Who would most likely accidentally fall in love with a fictional character?",
-      "Who would most likely double-check the oven, the front door, AND the iron before leaving?",
-      "Who would most likely turn a quick 10-minute errand into a 3-hour adventure?",
-      "Who would most likely host the next DMV Family Game Night—and demand a rematch?"
-    ];
+    const CULTURE_DMV_QUESTIONS = [{"diff": "easy", "svg": "<svg viewBox=\"0 0 180 120\" class=\"w-44 h-28 mx-auto\"><rect width=\"180\" height=\"120\" rx=\"22\" fill=\"#FFF7ED\" stroke=\"#FDBA74\" stroke-width=\"3\"/><ellipse cx=\"90\" cy=\"84\" rx=\"56\" ry=\"18\" fill=\"#FFFFFF\" stroke=\"#E6D8C3\" stroke-width=\"3\"/><ellipse cx=\"72\" cy=\"68\" rx=\"22\" ry=\"13\" transform=\"rotate(-18 72 68)\" fill=\"#D97706\" stroke=\"#92400E\" stroke-width=\"2\"/><ellipse cx=\"108\" cy=\"68\" rx=\"22\" ry=\"13\" transform=\"rotate(18 108 68)\" fill=\"#B45309\" stroke=\"#78350F\" stroke-width=\"2\"/><path d=\"M62 64 Q80 54 98 66 Q112 72 120 62\" stroke=\"#EF4444\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "q": "Which classic D.C. carryout sauce—sweet, tangy, and slightly spicy—is famously drizzled over fried chicken wings and fries?", "opts": ["Yum Yum Sauce", "Comeback Sauce", "Mumbo Sauce", "Duck Sauce"], "ans": 2, "fact": "A staple across D.C. carryouts and Prince George's County for decades!"}, {"diff": "easy", "svg": "<svg viewBox=\"0 0 180 120\" class=\"w-44 h-28 mx-auto\"><rect width=\"180\" height=\"120\" rx=\"22\" fill=\"#FFF7ED\" stroke=\"#FDBA74\" stroke-width=\"3\"/><ellipse cx=\"90\" cy=\"68\" rx=\"34\" ry=\"22\" fill=\"#EA580C\"/><circle cx=\"76\" cy=\"52\" r=\"5\" fill=\"#1E1B18\"/><circle cx=\"104\" cy=\"52\" r=\"5\" fill=\"#1E1B18\"/><path d=\"M58 60 C35 45, 34 25, 52 28 C44 38, 52 44, 62 48\" fill=\"#DC2626\"/><path d=\"M122 60 C145 45, 146 25, 128 28 C136 38, 128 44, 118 48\" fill=\"#DC2626\"/><path d=\"M58 72 L38 82 M60 80 L44 95 M122 72 L142 82 M120 80 L136 95\" stroke=\"#EA580C\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>", "q": "What iconic Baltimore-born seasoning blend is a must-have across Maryland for steamed blue crabs and fries?", "opts": ["Lawry's", "Slap Ya Mama", "Tajin", "Old Bay"], "ans": 3, "fact": "Created in Baltimore in 1939 and named after the Old Bay Line steamships."}, {"diff": "easy", "q": "Which historic U Street landmark in Washington, D.C. is world-famous for its chili half-smokes?", "opts": ["Eastern Market", "Ben's Chili Bowl", "Horace & Dickie's", "Florida Avenue Grill"], "ans": 1, "fact": "Opened in 1958 by Ben and Virginia Ali, it survived the 1968 riots and remains an icon!"}, {"diff": "easy", "q": "Which legendary D.C. musician is widely celebrated as the \"Godfather of Go-Go\"?", "opts": ["Chuck Brown", "Marvin Gaye", "Donny Hathaway", "Babyface"], "ans": 0, "fact": "Chuck Brown blended funk, jazz, and Latin percussion to birth D.C.'s official music genre."}, {"diff": "easy", "q": "Which historic HBCU in Northwest Washington, D.C. is affectionately nicknamed \"The Mecca\"?", "opts": ["Bowie State University", "Howard University", "Morgan State University", "Hampton University"], "ans": 1, "fact": "Founded in 1867, Howard University is one of the nation's most storied HBCUs."}, {"diff": "easy", "svg": "<svg viewBox=\"0 0 180 120\" class=\"w-44 h-28 mx-auto\"><rect width=\"180\" height=\"120\" rx=\"22\" fill=\"#EFF6FF\" stroke=\"#93C5FD\" stroke-width=\"3\"/><circle cx=\"90\" cy=\"54\" r=\"36\" fill=\"none\" stroke=\"#FF5A5F\" stroke-width=\"5\"/><line x1=\"90\" y1=\"18\" x2=\"90\" y2=\"90\" stroke=\"#94A3B8\" stroke-width=\"2\"/><line x1=\"54\" y1=\"54\" x2=\"126\" y2=\"54\" stroke=\"#94A3B8\" stroke-width=\"2\"/><line x1=\"65\" y1=\"29\" x2=\"115\" y2=\"79\" stroke=\"#94A3B8\" stroke-width=\"2\"/><line x1=\"115\" y1=\"29\" x2=\"65\" y2=\"79\" stroke=\"#94A3B8\" stroke-width=\"2\"/><polygon points=\"90,54 70,104 110,104\" fill=\"none\" stroke=\"#1E1B18\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"90\" cy=\"54\" r=\"6\" fill=\"#F59E0B\"/></svg>", "q": "Which 180-foot-tall National Harbor attraction overlooks the Potomac River in Prince George's County?", "opts": ["The Capital Wheel", "The Tidal Basin Tower", "The Wharf Spire", "Potomac Eye"], "ans": 0, "fact": "It features 42 climate-controlled gondolas and lights up the harbor every night."}, {"diff": "easy", "q": "In The Fresh Prince of Bel-Air, which hometown did Will leave behind to move in with Uncle Phil and Aunt Viv?", "opts": ["Baltimore", "Washington, D.C.", "Newark", "West Philadelphia"], "ans": 3, "fact": "Born and raised there—on the playground is where he spent most of his days!"}, {"diff": "easy", "q": "Which burger-and-fries chain started in Arlington, Virginia in 1986 and cooks its fries in peanut oil?", "opts": ["Five Guys", "Shake Shack", "Cook Out", "Zaxby's"], "ans": 0, "fact": "Founded by the Murrell family in Arlington before expanding worldwide."}, {"diff": "easy", "q": "Which popular Southern chicken-and-biscuit chain across the DMV is famous for \"Bo-Berry Biscuits\"?", "opts": ["Church's", "Zaxby's", "Raising Cane's", "Bojangles"], "ans": 3, "fact": "Founded in Charlotte in 1977 with a huge following across Maryland, D.C., and Virginia."}, {"diff": "easy", "svg": "<svg viewBox=\"0 0 180 120\" class=\"w-44 h-28 mx-auto\"><rect width=\"180\" height=\"120\" rx=\"22\" fill=\"#FFF1F2\" stroke=\"#FDA4AF\" stroke-width=\"3\"/><path d=\"M36 78 C36 60, 56 42, 76 42 L94 56 C112 58, 136 62, 146 76 L146 88 L36 88 Z\" fill=\"#FF5A5F\"/><rect x=\"34\" y=\"84\" width=\"114\" height=\"10\" rx=\"5\" fill=\"#1E1B18\"/><path d=\"M74 52 L88 52 M78 60 L92 60\" stroke=\"#FFFFFF\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>", "q": "Which iconic sneaker debuting in 1985 was famously \"banned\" by the NBA for breaking uniform color rules?", "opts": ["Air Jordan 1", "Air Force 1", "Air Max 90", "Foamposite"], "ans": 0, "fact": "Nike happily paid the $5,000-per-game fine and turned it into sneaker history!"}, {"diff": "medium", "q": "On the classic 90s sitcom Martin, what were the call letters of the fictional Detroit radio station where he worked?", "opts": ["WDJY", "KISS-FM", "WZUP", "WPGC"], "ans": 2, "fact": "WZUP 103.5! \"You so crazy!\""}, {"diff": "medium", "q": "Which 90s streetwear brand co-founded by Daymond John stood for \"For Us By Us\"?", "opts": ["Phat Farm", "Sean John", "FUBU", "Karl Kani"], "ans": 2, "fact": "Launched in Hollis, Queens in 1992 and reshaped hip-hop fashion forever."}, {"diff": "medium", "q": "In Coming to America, what was the name of the fast-food burger joint that had \"Golden Arcs\" instead of arches?", "opts": ["Burger Kingz", "McDowell's", "Big Prince", "Zamunda Grill"], "ans": 1, "fact": "\"They got the Big Mac, I got the Big Mick!\""}, {"diff": "medium", "q": "Which D.C. neighborhood—once nicknamed \"Black Broadway\"—was home to Duke Ellington and historic jazz theaters?", "opts": ["Georgetown", "Adams Morgan", "Foggy Bottom", "U Street Corridor"], "ans": 3, "fact": "U Street was the vibrant center of Black culture and nightlife in D.C."}, {"diff": "medium", "q": "Which 90s sitcom starred Queen Latifah, Kim Coles, Kim Fields, and Erika Alexander sharing a Brooklyn brownstone?", "opts": ["Girlfriends", "Living Single", "A Different World", "Half & Half"], "ans": 1, "fact": "Premiered in 1993 and became a blueprint for ensemble sitcoms."}, {"diff": "medium", "q": "Which DMV area famously adopted the Nike Air Foamposite One as an unofficial local uniform?", "opts": ["Richmond", "Washington, D.C. & PG County", "Ocean City", "Frederick"], "ans": 1, "fact": "The DMV embraced Foamposites like nowhere else on Earth!"}, {"diff": "medium", "q": "Which Virginia coastal region is famous for its Chesapeake Bay oysters, beaches, and naval base?", "opts": ["Roanoke Valley", "Shenandoah", "Hampton Roads", "Blue Ridge"], "ans": 2, "fact": "Home to Norfolk, Virginia Beach, Hampton, and Newport News."}, {"diff": "medium", "q": "Which long-running D.C. urban radio station broadcasts on 95.5 FM?", "opts": ["WPGC", "WKYS", "WHUR", "WMZQ"], "ans": 0, "fact": "WPGC 95.5 has been a staple of DMV car rides for generations."}, {"diff": "medium", "q": "Which annual springtime festival brings thousands of visitors to D.C.'s Tidal Basin?", "opts": ["Dogwood Festival", "National Cherry Blossom Festival", "Azalea Parade", "Potomac Bloom"], "ans": 1, "fact": "Celebrates the 1912 gift of 3,000 cherry trees from Tokyo to Washington, D.C."}, {"diff": "hard", "q": "What surprising medieval activity was adopted as Maryland's official individual state sport in 1962?", "opts": ["Jousting", "Archery", "Fencing", "Polo"], "ans": 0, "fact": "Maryland named jousting its state sport decades before lacrosse became the official team sport!"}, {"diff": "hard", "q": "In what year did Washington, D.C. officially declare Go-Go as the District's official music?", "opts": ["2010", "2015", "2020", "2005"], "ans": 2, "fact": "Mayor Muriel Bowser signed the bill making Go-Go D.C.'s official music in February 2020."}, {"diff": "hard", "q": "Which historic D.C. theater on U Street, opened in 1922, hosted Ella Fitzgerald and Louis Armstrong?", "opts": ["Warner Theatre", "Lincoln Theatre", "Ford's Theatre", "National Theatre"], "ans": 1, "fact": "The Lincoln Theatre was a crown jewel of Black Broadway."}, {"diff": "hard", "q": "Which Maryland county is home to both Six Flags America and National Harbor?", "opts": ["Montgomery County", "Anne Arundel County", "Prince George's County", "Howard County"], "ans": 2, "fact": "PG County is one of the largest and most culturally rich counties in the DMV!"}, {"diff": "hard", "q": "What is the name of the famous open-air public market in Capitol Hill that has operated since 1873?", "opts": ["Union Market", "Eastern Market", "Western Market", "Georgetown Market"], "ans": 1, "fact": "Famous for its weekend flea market and blueberry buckwheat pancakes."}, {"diff": "hard", "q": "Which famous D.C. street divides the Northwest and Northeast quadrants of the city?", "opts": ["Georgia Avenue", "North Capitol Street", "16th Street", "Connecticut Avenue"], "ans": 1, "fact": "North, South, and East Capitol Streets plus the National Mall form D.C.'s four quadrants."}, {"diff": "hard", "q": "Which iconic Baltimore harbor landmark was originally built in 1856 and now serves as a waterfront museum?", "opts": ["USS Constellation", "Fort McHenry", "B&O Roundhouse", "Domino Sugar Sign"], "ans": 0, "fact": "The USS Constellation is the last Civil War-era vessel still afloat."}];
+    const MUSIC_QUESTIONS = [{"diff": "easy", "svg": "<svg viewBox=\"0 0 180 120\" class=\"w-44 h-28 mx-auto\"><rect width=\"180\" height=\"120\" rx=\"22\" fill=\"#F5F3FF\" stroke=\"#C4B5FD\" stroke-width=\"3\"/><circle cx=\"90\" cy=\"60\" r=\"44\" fill=\"#1E1B18\"/><circle cx=\"90\" cy=\"60\" r=\"34\" fill=\"none\" stroke=\"#4A433D\" stroke-width=\"1.5\"/><circle cx=\"90\" cy=\"60\" r=\"24\" fill=\"none\" stroke=\"#4A433D\" stroke-width=\"1.5\"/><circle cx=\"90\" cy=\"60\" r=\"15\" fill=\"#FF5A5F\"/><circle cx=\"90\" cy=\"60\" r=\"4\" fill=\"#FAF6F0\"/></svg>", "q": "Which Frankie Beverly & Maze anthem makes every family rush straight to the Electric Slide?", "opts": ["Before I Let Go", "Joy and Pain", "Happy Feelin's", "Can't Get Over You"], "ans": 0, "fact": "When \"Before I Let Go\" drops at the cookout, nobody stays seated!"}, {"diff": "easy", "svg": "<svg viewBox=\"0 0 180 120\" class=\"w-44 h-28 mx-auto\"><rect width=\"180\" height=\"120\" rx=\"22\" fill=\"#FFF1F2\" stroke=\"#FDA4AF\" stroke-width=\"3\"/><rect x=\"74\" y=\"18\" width=\"32\" height=\"48\" rx=\"16\" fill=\"#4A433D\"/><line x1=\"78\" y1=\"32\" x2=\"102\" y2=\"32\" stroke=\"#E6D8C3\" stroke-width=\"2.5\"/><line x1=\"78\" y1=\"42\" x2=\"102\" y2=\"42\" stroke=\"#E6D8C3\" stroke-width=\"2.5\"/><line x1=\"78\" y1=\"52\" x2=\"102\" y2=\"52\" stroke=\"#E6D8C3\" stroke-width=\"2.5\"/><path d=\"M62 52 A28 28 0 0 0 118 52\" fill=\"none\" stroke=\"#FF5A5F\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"90\" y1=\"80\" x2=\"90\" y2=\"100\" stroke=\"#1E1B18\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"70\" y1=\"100\" x2=\"110\" y2=\"100\" stroke=\"#1E1B18\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>", "q": "Which iconic 1992 Whitney Houston ballad from The Bodyguard spent 14 weeks at #1 on the Billboard Hot 100?", "opts": ["I Wanna Dance with Somebody", "I Will Always Love You", "Exhale (Shoop Shoop)", "Saving All My Love for You"], "ans": 1, "fact": "Originally written by Dolly Parton, Whitney's version became one of the best-selling singles ever."}, {"diff": "easy", "q": "Which classic Luther Vandross song instantly fills the dance floor at nearly every family reunion?", "opts": ["Purple Rain", "Rock With You", "Never Too Much", "Juicy"], "ans": 2, "fact": "Released in 1981, \"Never Too Much\" instantly lifts the whole room's energy."}, {"diff": "easy", "q": "Which superstar dropped a surprise self-titled visual album in December 2013, changing Friday music releases forever?", "opts": ["Rihanna", "Alicia Keys", "Mary J. Blige", "Beyonce"], "ans": 3, "fact": "That surprise drop helped push the entire industry to adopt Global Release Day on Fridays."}, {"diff": "easy", "svg": "<svg viewBox=\"0 0 180 120\" class=\"w-44 h-28 mx-auto\"><rect width=\"180\" height=\"120\" rx=\"22\" fill=\"#FEF3C7\" stroke=\"#FCD34D\" stroke-width=\"3\"/><path d=\"M58 38 L58 24 L122 24 L122 38\" fill=\"none\" stroke=\"#1E1B18\" stroke-width=\"5\" stroke-linejoin=\"round\"/><rect x=\"30\" y=\"38\" width=\"120\" height=\"62\" rx=\"12\" fill=\"#1E1B18\"/><circle cx=\"58\" cy=\"70\" r=\"19\" fill=\"#4A433D\" stroke=\"#F59E0B\" stroke-width=\"3\"/><circle cx=\"58\" cy=\"70\" r=\"7\" fill=\"#1E1B18\"/><circle cx=\"122\" cy=\"70\" r=\"19\" fill=\"#4A433D\" stroke=\"#F59E0B\" stroke-width=\"3\"/><circle cx=\"122\" cy=\"70\" r=\"7\" fill=\"#1E1B18\"/><rect x=\"81\" y=\"54\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#14B8A6\"/><rect x=\"81\" y=\"74\" width=\"18\" height=\"12\" rx=\"3\" fill=\"#FF5A5F\"/></svg>", "q": "Finish this 2000s Usher chorus: \"Just when I thought I said all I can say, my chick on the side said...\"", "opts": ["She got one on the way", "She's moving away", "I'm leaving today", "Meet me on Saturday"], "ans": 0, "fact": "\"Confessions Part II\" had the entire country singing along in 2004!"}, {"diff": "easy", "q": "Which R&B singer teamed up with rapper Ja Rule on the massive 2002 hit \"Always on Time\"?", "opts": ["Mary J. Blige", "Ashanti", "Keyshia Cole", "Monica"], "ans": 1, "fact": "It topped the Billboard Hot 100 in early 2002 and ruled the radio all year."}, {"diff": "easy", "q": "Which King of Pop album—released in 1982—remains the best-selling album in music history?", "opts": ["Bad", "Off the Wall", "Thriller", "Dangerous"], "ans": 2, "fact": "Featuring \"Billie Jean\", \"Beat It\", and the iconic title track!"}, {"diff": "easy", "q": "Which Motown legend sang \"Superstition\", \"Signed, Sealed, Delivered\", and \"Isn't She Lovely\"?", "opts": ["Marvin Gaye", "Stevie Wonder", "Smokey Robinson", "Lionel Richie"], "ans": 1, "fact": "Stevie Wonder has won an astonishing 25 Grammy Awards!"}, {"diff": "medium", "q": "Which D.C. go-go band scored a Billboard #1 R&B hit and appeared in Spike Lee's School Daze with \"Da Butt\"?", "opts": ["Rare Essence", "Junkyard Band", "TCB", "EU (Experience Unlimited)"], "ans": 3, "fact": "Sugar Bear and EU brought D.C. go-go straight to the big screen in 1988!"}, {"diff": "medium", "q": "Which legendary D.C. go-go band is famous for the smash hit \"Overnight Scenario\"?", "opts": ["Trouble Funk", "EU (Experience Unlimited)", "Rare Essence", "Backyard Band"], "ans": 2, "fact": "Rare Essence is one of the longest-running and most beloved go-go bands in DMV history."}, {"diff": "medium", "q": "Which D.C.-raised rapper released Ambition and The Album About Nothing, constantly repping the DMV?", "opts": ["Wale", "Logic", "GoldLink", "Shy Glizzy"], "ans": 0, "fact": "Wale put DMV go-go drums on mainstream hip-hop records like \"Pretty Girls\" and \"Chillin\"."}, {"diff": "medium", "q": "Which Virginia Beach super-producer duo created hits for Clipse, Britney Spears, Snoop Dogg, and Nelly?", "opts": ["Timbaland & Magoo", "The Neptunes", "Jimmy Jam & Terry Lewis", "Trackmasters"], "ans": 1, "fact": "Pharrell Williams and Chad Hugo hail from Virginia Beach—the 757!"}, {"diff": "medium", "q": "Which iconic 1998 album became the first hip-hop record to win Grammy Album of the Year?", "opts": ["The Score", "Baduizm", "The Miseducation of Lauryn Hill", "Supa Dupa Fly"], "ans": 2, "fact": "Lauryn Hill took home 5 Grammys in 1999 for this timeless masterpiece."}, {"diff": "medium", "q": "Which Washington, D.C. R&B star signed with J. Cole's Dreamville and released Shea Butter Baby?", "opts": ["Ari Lennox", "Summer Walker", "SZA", "H.E.R."], "ans": 0, "fact": "Ari Lennox grew up right in D.C. and brings classic soul energy to modern R&B!"}, {"diff": "medium", "q": "Which Norfolk, Virginia super-producer crafted Missy Elliott's \"Get Ur Freak On\" and Aaliyah's \"One in a Million\"?", "opts": ["Timbaland", "Swizz Beatz", "Just Blaze", "Jermaine Dupri"], "ans": 0, "fact": "Timbaland's futuristic drum patterns defined late-90s and 2000s R&B and hip-hop."}, {"diff": "medium", "q": "Which trio of DMV artists teamed up on the massive 2017 anthem \"Crew\"?", "opts": ["Wale, Chris Brown & Shy Glizzy", "GoldLink, Brent Faiyaz & Shy Glizzy", "Logic, Big Sean & Ari Lennox", "Rico Nasty, Cordae & Wale"], "ans": 1, "fact": "\"Crew\" brought D.C., Maryland, and Virginia talent together on a Grammy-nominated hit!"}, {"diff": "medium", "q": "Which 1988 New Edition slow jam produced by Jimmy Jam and Terry Lewis asks about stormy weather in its chorus?", "opts": ["Candy Girl", "Cool It Now", "Can You Stand the Rain", "If It Isn't Love"], "ans": 2, "fact": "A permanent fixture on every 80s and 90s R&B playlist."}, {"diff": "hard", "q": "Which 1978 Chic disco classic provided the unmistakable bassline sampled in Sugarhill Gang's \"Rapper's Delight\"?", "opts": ["Le Freak", "Everybody Dance", "I Want Your Love", "Good Times"], "ans": 3, "fact": "Nile Rodgers and Bernard Edwards created one of the most influential basslines ever recorded."}, {"diff": "hard", "q": "Which 1984 Chuck Brown & The Soul Searchers go-go anthem gets crowds chanting about needing cash?", "opts": ["Bustin' Loose", "We Need Some Money", "Run Joe", "Go-Go Swing"], "ans": 1, "fact": "A guaranteed party-starter across the DMV for over 40 years!"}, {"diff": "hard", "q": "Which Columbia, Maryland-born R&B singer is behind the hit tracks \"Clouded\" and \"Wasting Time\"?", "opts": ["Lucky Daye", "Giveon", "Daniel Caesar", "Brent Faiyaz"], "ans": 3, "fact": "Brent Faiyaz grew up in Columbia, Maryland before rising to global R&B stardom."}, {"diff": "hard", "q": "Which soul icon born in Washington, D.C. recorded the landmark 1971 protest album What's Going On?", "opts": ["Otis Redding", "Marvin Gaye", "Al Green", "Bill Withers"], "ans": 1, "fact": "Marvin Gaye attended Cardozo High School right in Northwest D.C.!"}, {"diff": "hard", "q": "Which 1995 TLC album—featuring \"Waterfalls\" and \"Creep\"—became the first girl-group album certified Diamond?", "opts": ["Ooooooohhh... On the TLC Tip", "CrazySexyCool", "FanMail", "3D"], "ans": 1, "fact": "CrazySexyCool sold over 11 million copies in the U.S. alone."}, {"diff": "hard", "q": "Which legendary jazz pianist, composer, and bandleader was born on Ward Place in Washington, D.C. in 1899?", "opts": ["Count Basie", "Thelonious Monk", "Duke Ellington", "Miles Davis"], "ans": 2, "fact": "Duke Ellington's name graces D.C.'s famed School of the Arts and a bridge over Rock Creek."}, {"diff": "hard", "q": "Which 1996 Maxwell debut album helped launch the neo-soul movement with \"Ascension (Don't Ever Wonder)\"?", "opts": ["Embrya", "Maxwell's Urban Hang Suite", "Now", "BLACKsummers'night"], "ans": 1, "fact": "A smooth, timeless concept album celebrating love from start to finish."}];
+    const LOGO_QUESTIONS = [{"diff": "easy", "q": "Name this iconic global fast-food chain from its stylized symbol:", "opts": ["Burger King", "McDonald's", "Wendy's", "Sonic"], "ans": 1, "fact": "The Golden Arches debuted in 1953 and are one of the most recognized symbols on Earth.", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#da291c\"/><path d=\"M35 112 C35 40, 78 40, 90 95 C102 40, 145 40, 145 112\" fill=\"none\" stroke=\"#ffc72c\" stroke-width=\"18\" stroke-linecap=\"round\"/></svg>"}, {"diff": "easy", "q": "Name this athletic footwear & apparel powerhouse:", "opts": ["Adidas", "Puma", "Nike", "New Balance"], "ans": 2, "fact": "Graphic designer Carolyn Davidson created the Swoosh in 1971 for just $35!", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#111827\"/><path d=\"M38 66 C26 88, 36 105, 62 96 C92 86, 130 62, 152 46 C115 62, 74 78, 56 76 C45 75, 44 68, 48 61 Z\" fill=\"#f8fafc\"/></svg>"}, {"diff": "easy", "q": "Name this retail store famous for its red bullseye:", "opts": ["Walmart", "Macy's", "Costco", "Target"], "ans": 3, "fact": "Launched in 1962—the store where you walk in for paper towels and leave with $120 of stuff.", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"4\"/><circle cx=\"90\" cy=\"70\" r=\"46\" fill=\"#cc0000\"/><circle cx=\"90\" cy=\"70\" r=\"30\" fill=\"#f8fafc\"/><circle cx=\"90\" cy=\"70\" r=\"15\" fill=\"#cc0000\"/></svg>"}, {"diff": "easy", "q": "Name this video-streaming giant represented by the play-button badge:", "opts": ["Vimeo", "Twitch", "YouTube", "Hulu"], "ans": 2, "fact": "YouTube launched on Valentine's Day in 2005.", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#0f172a\"/><rect x=\"34\" y=\"36\" width=\"112\" height=\"68\" rx=\"18\" fill=\"#ef4444\"/><polygon points=\"78,52 78,88 112,70\" fill=\"#ffffff\"/></svg>"}, {"diff": "easy", "q": "Name this social media app recognizable by its rounded camera gradient:", "opts": ["Snapchat", "TikTok", "Pinterest", "Instagram"], "ans": 3, "fact": "Instagram launched in 2010 and reached 1 million users in just two months.", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><defs><linearGradient id=\"igGrad\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#f59e0b\"/><stop offset=\"50%\" stop-color=\"#ec4899\"/><stop offset=\"100%\" stop-color=\"#8b5cf6\"/></linearGradient></defs><rect x=\"35\" y=\"15\" width=\"110\" height=\"110\" rx=\"30\" fill=\"url(#igGrad)\"/><rect x=\"53\" y=\"33\" width=\"74\" height=\"74\" rx=\"20\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\"/><circle cx=\"90\" cy=\"70\" r=\"18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\"/><circle cx=\"113\" cy=\"48\" r=\"5\" fill=\"#fff\"/></svg>"}, {"diff": "easy", "q": "Name this streaming music app with three curved sound waves:", "opts": ["Spotify", "Apple Music", "Tidal", "Pandora"], "ans": 0, "fact": "Spotify launched in Sweden in 2008 and is famous for Spotify Wrapped every December.", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#0f172a\"/><circle cx=\"90\" cy=\"70\" r=\"46\" fill=\"#1db954\"/><path d=\"M62 56 Q90 46 118 59\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M66 72 Q90 64 114 75\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M70 88 Q90 82 110 90\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>"}, {"diff": "medium", "q": "Name this German luxury automaker with four interlocking rings:", "opts": ["Audi", "BMW", "Volkswagen", "Lexus"], "ans": 0, "fact": "The four rings represent the 1932 merger of four independent car makers.", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#1e293b\"/><g fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"7\"><circle cx=\"48\" cy=\"70\" r=\"22\"/><circle cx=\"76\" cy=\"70\" r=\"22\"/><circle cx=\"104\" cy=\"70\" r=\"22\"/><circle cx=\"132\" cy=\"70\" r=\"22\"/></g></svg>"}, {"diff": "medium", "q": "Name this luxury car brand symbolized by a three-pointed star:", "opts": ["Porsche", "Mercedes-Benz", "Cadillac", "Jaguar"], "ans": 1, "fact": "The three points symbolize domination on land, sea, and air!", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#0f172a\"/><circle cx=\"90\" cy=\"70\" r=\"44\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"7\"/><path d=\"M90 26 L90 70 M90 70 L52 93 M90 70 L128 93\" stroke=\"#e2e8f0\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg>"}, {"diff": "medium", "q": "Name this coffee powerhouse with a famous green & white circular badge:", "opts": ["Starbucks", "Dunkin'", "Panera", "Peet's Coffee"], "ans": 0, "fact": "Founded in Seattle's Pike Place Market in 1971.", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#f1f5f9\"/><circle cx=\"90\" cy=\"70\" r=\"46\" fill=\"#00704a\"/><circle cx=\"90\" cy=\"70\" r=\"34\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-dasharray=\"4 4\"/><path d=\"M72 78 Q90 42 108 78 Z\" fill=\"#ffffff\"/><polygon points=\"90,34 94,45 105,45 96,52 99,62 90,56 81,62 84,52 75,45 86,45\" fill=\"#ffffff\"/></svg>"}, {"diff": "medium", "q": "Name this sportswear brand famous for three diagonal bars:", "opts": ["Reebok", "Adidas", "Under Armour", "Fila"], "ans": 1, "fact": "Adidas was founded in Germany in 1949 by Adolf Dassler.", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"4\"/><g fill=\"#0f172a\"><polygon points=\"40,104 60,104 52,82 32,82\"/><polygon points=\"72,104 94,104 78,56 56,56\"/><polygon points=\"106,104 130,104 106,32 82,32\"/></g></svg>"}, {"diff": "medium", "q": "Name this Maryland-born athletic brand with interlocking curved arcs:", "opts": ["Champion", "Brooks", "Under Armour", "Mizuno"], "ans": 2, "fact": "Kevin Plank founded it in 1996 in his grandmother's D.C. basement before moving to Baltimore!", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#0f172a\"/><path d=\"M46 42 Q90 88 134 42\" fill=\"none\" stroke=\"#f8fafc\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M46 98 Q90 52 134 98\" fill=\"none\" stroke=\"#f8fafc\" stroke-width=\"14\" stroke-linecap=\"round\"/></svg>"}, {"diff": "medium", "q": "Name this unmistakable DMV kitchen tin staple (yellow, blue & red!):", "opts": ["J.O. Spice", "Lawry's Seasoned Salt", "Chef Paul Magic", "Old Bay Seasoning"], "ans": 3, "fact": "If you don't have this yellow-lid tin in the pantry, are you even from the DMV?", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#1e293b\"/><rect x=\"52\" y=\"22\" width=\"76\" height=\"14\" rx=\"4\" fill=\"#ef4444\"/><rect x=\"54\" y=\"36\" width=\"72\" height=\"82\" rx=\"6\" fill=\"#facc15\"/><rect x=\"54\" y=\"54\" width=\"72\" height=\"36\" fill=\"#1d4ed8\"/><rect x=\"66\" y=\"66\" width=\"48\" height=\"10\" rx=\"4\" fill=\"#ffffff\" opacity=\"0.85\"/><rect x=\"54\" y=\"96\" width=\"72\" height=\"12\" fill=\"#ef4444\"/></svg>"}, {"diff": "medium", "q": "Name this classic pizza chain with the red & blue game tile:", "opts": ["Pizza Hut", "Papa John's", "Domino's", "Little Caesars"], "ans": 2, "fact": "The original three dots stood for the chain's first three store locations.", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#0f172a\"/><g transform=\"translate(90,70) rotate(-45)\"><rect x=\"-46\" y=\"-26\" width=\"46\" height=\"52\" rx=\"6\" fill=\"#006491\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"0\" y=\"-26\" width=\"46\" height=\"52\" rx=\"6\" fill=\"#e31837\" stroke=\"#fff\" stroke-width=\"4\"/><circle cx=\"-23\" cy=\"0\" r=\"7\" fill=\"#fff\"/><circle cx=\"15\" cy=\"-10\" r=\"6\" fill=\"#fff\"/><circle cx=\"31\" cy=\"10\" r=\"6\" fill=\"#fff\"/></g></svg>"}, {"diff": "hard", "q": "Name this global energy brand symbolized by a red-and-yellow scallop:", "opts": ["Chevron", "Shell", "Exxon", "BP"], "ans": 1, "fact": "The company originally started in 1833 selling actual seashells in London!", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"4\"/><path d=\"M90 108 L46 92 C36 62, 58 28, 90 28 C122 28, 144 62, 134 92 Z\" fill=\"#fbcf00\" stroke=\"#dd1d21\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M90 106 L90 36 M90 106 L65 44 M90 106 L115 44\" stroke=\"#dd1d21\" stroke-width=\"5\"/></svg>"}, {"diff": "hard", "q": "Name this German automaker symbolized by a blue-and-white quartered circle:", "opts": ["Volkswagen", "BMW", "Porsche", "Mercedes-Benz"], "ans": 1, "fact": "The blue and white colors honor the flag of Bavaria!", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#0f172a\"/><circle cx=\"90\" cy=\"70\" r=\"46\" fill=\"#1e293b\" stroke=\"#e2e8f0\" stroke-width=\"5\"/><circle cx=\"90\" cy=\"70\" r=\"32\" fill=\"#ffffff\"/><path d=\"M90 70 L90 38 A32 32 0 0 0 58 70 Z\" fill=\"#2563eb\"/><path d=\"M90 70 L122 70 A32 32 0 0 1 90 102 Z\" fill=\"#2563eb\"/></svg>"}, {"diff": "hard", "q": "Name this streaming service known for its bold red ribbon lettermark:", "opts": ["Hulu", "HBO Max", "Netflix", "Peacock"], "ans": 2, "fact": "Originally launched in 1997 as a DVD-by-mail rental service!", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#0f172a\"/><rect x=\"56\" y=\"24\" width=\"18\" height=\"92\" fill=\"#b91c1c\"/><rect x=\"106\" y=\"24\" width=\"18\" height=\"92\" fill=\"#b91c1c\"/><polygon points=\"56,24 74,24 124,116 106,116\" fill=\"#ef4444\"/></svg>"}, {"diff": "hard", "q": "Name this payment network known for overlapping red and golden circles:", "opts": ["Visa", "Mastercard", "Discover", "Amex"], "ans": 1, "fact": "Those overlapping red and yellow circles have been iconic since 1968.", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#1e293b\"/><circle cx=\"72\" cy=\"70\" r=\"34\" fill=\"#ef4444\"/><circle cx=\"108\" cy=\"70\" r=\"34\" fill=\"#f59e0b\" opacity=\"0.88\"/></svg>"}, {"diff": "hard", "q": "Name this electric-car company symbolized by a stylized silver T-shaped crest:", "opts": ["Rivian", "Lucid", "Tesla", "Polestar"], "ans": 2, "fact": "The emblem actually represents a cross-section of an electric motor!", "svg": "<svg viewBox=\"0 0 180 140\" class=\"w-40 h-32 mx-auto\"><rect width=\"180\" height=\"140\" rx=\"24\" fill=\"#0f172a\"/><path d=\"M46 38 Q90 26 134 38 L128 48 Q90 38 52 48 Z\" fill=\"#ef4444\"/><path d=\"M56 50 Q90 42 124 50 L100 62 L90 112 L80 62 Z\" fill=\"#ef4444\"/></svg>"}];
+    const BLITZ_QUESTIONS = [{"diff": "easy", "svg": "<svg viewBox=\"0 0 180 120\" class=\"w-44 h-28 mx-auto\"><rect width=\"180\" height=\"120\" rx=\"22\" fill=\"#FAF6F0\" stroke=\"#E6D8C3\" stroke-width=\"3\"/><rect x=\"56\" y=\"14\" width=\"68\" height=\"92\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#1E1B18\" stroke-width=\"3\"/><path d=\"M90 36 C70 58, 70 72, 82 72 C86 72, 88 70, 90 67 C92 70, 94 72, 98 72 C110 72, 110 58, 90 36 Z\" fill=\"#1E1B18\"/><polygon points=\"90,66 83,82 97,82\" fill=\"#1E1B18\"/></svg>", "q": "Which classic trick-taking card game is practically mandatory at every Black family cookout?", "opts": ["Bridge", "Go Fish", "Old Maid", "Spades"], "ans": 3, "fact": "Just make sure nobody reneges or talks across the board!"}, {"diff": "easy", "q": "Which classic cereal mascot is famous for roaring \"They're Gr-r-reat!\"?", "opts": ["Toucan Sam", "Tony the Tiger", "Chester Cheetah", "Sonny the Cuckoo Bird"], "ans": 1, "fact": "Tony has been the face of Frosted Flakes since 1952."}, {"diff": "easy", "q": "How many U.S. states directly border Washington, D.C.?", "opts": ["One", "Three", "Two", "Four"], "ans": 2, "fact": "Maryland and Virginia wrap right around the District."}, {"diff": "easy", "q": "Which fast-food chain uses the deep-voiced slogan \"We Have the Meats\"?", "opts": ["Wendy's", "Arby's", "Hardee's", "Popeyes"], "ans": 1, "fact": "Voiced by legendary actor Ving Rhames!"}, {"diff": "easy", "svg": "<svg viewBox=\"0 0 180 120\" class=\"w-44 h-28 mx-auto\"><rect width=\"180\" height=\"120\" rx=\"22\" fill=\"#EFF6FF\" stroke=\"#93C5FD\" stroke-width=\"3\"/><circle cx=\"140\" cy=\"30\" r=\"14\" fill=\"#FBBF24\"/><polygon points=\"90,14 82,102 98,102\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"2\"/><polygon points=\"90,14 84,28 96,28\" fill=\"#CBD5E1\"/><rect x=\"20\" y=\"98\" width=\"140\" height=\"10\" rx=\"5\" fill=\"#3B82F6\" opacity=\"0.45\"/><path d=\"M22 102 Q90 92 158 102\" stroke=\"#10B981\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "q": "Which D.C. obelisk stands 555 feet tall on the National Mall?", "opts": ["Washington Monument", "Lincoln Memorial", "Jefferson Memorial", "MLK Jr. Memorial"], "ans": 0, "fact": "It stands 555 feet 5-1/8 inches tall—the tallest stone obelisk in the world!"}, {"diff": "easy", "q": "What is the status of Washington, D.C. within the United States?", "opts": ["Part of Maryland", "A federal district", "Part of Virginia", "A U.S. island territory"], "ans": 1, "fact": "Created in 1790 on land ceded by Maryland and Virginia (Virginia took its portion back in 1846)."}, {"diff": "easy", "q": "Which planet is famous for its massive, icy ring system?", "opts": ["Mars", "Venus", "Saturn", "Mercury"], "ans": 2, "fact": "Saturn's rings span up to 175,000 miles wide but are often less than 30 feet thick!"}, {"diff": "easy", "q": "Which ocean borders the East Coast of Maryland and Virginia?", "opts": ["Pacific Ocean", "Indian Ocean", "Atlantic Ocean", "Arctic Ocean"], "ans": 2, "fact": "Home to Ocean City, MD and Virginia Beach, VA!"}, {"diff": "medium", "svg": "<svg viewBox=\"0 0 180 120\" class=\"w-44 h-28 mx-auto\"><rect width=\"180\" height=\"120\" rx=\"22\" fill=\"#F0FDFA\" stroke=\"#5EEAD4\" stroke-width=\"3\"/><rect x=\"68\" y=\"14\" width=\"44\" height=\"92\" rx=\"12\" fill=\"#1E1B18\"/><circle cx=\"90\" cy=\"34\" r=\"10\" fill=\"#EF4444\"/><circle cx=\"90\" cy=\"60\" r=\"10\" fill=\"#FBBF24\"/><circle cx=\"90\" cy=\"86\" r=\"10\" fill=\"#10B981\"/></svg>", "q": "Which Black inventor created the three-position traffic light with a yellow caution signal?", "opts": ["Garrett Morgan", "George Washington Carver", "Granville Woods", "Lewis Latimer"], "ans": 0, "fact": "Garrett Morgan patented his three-position traffic signal in 1923—and also invented the gas mask!"}, {"diff": "medium", "svg": "<svg viewBox=\"0 0 180 120\" class=\"w-44 h-28 mx-auto\"><rect width=\"180\" height=\"120\" rx=\"22\" fill=\"#FFFBEB\" stroke=\"#FCD34D\" stroke-width=\"3\"/><rect x=\"44\" y=\"42\" width=\"92\" height=\"54\" rx=\"8\" fill=\"#FDE68A\" stroke=\"#78350F\" stroke-width=\"2.5\"/><line x1=\"44\" y1=\"54\" x2=\"136\" y2=\"54\" stroke=\"#78350F\" stroke-width=\"4\"/><line x1=\"44\" y1=\"66\" x2=\"136\" y2=\"66\" stroke=\"#78350F\" stroke-width=\"4\"/><line x1=\"44\" y1=\"78\" x2=\"136\" y2=\"78\" stroke=\"#78350F\" stroke-width=\"4\"/><path d=\"M42 44 Q60 32 90 36 Q120 32 138 44 Z\" fill=\"#78350F\"/><circle cx=\"90\" cy=\"28\" r=\"7\" fill=\"#EF4444\"/></svg>", "q": "What multi-layered treat is the official state dessert of Maryland?", "opts": ["Crab Cake", "Sweet Potato Pie", "Smith Island Cake", "Peach Cobbler"], "ans": 2, "fact": "Traditional Smith Island Cake has 8 to 10 thin yellow layers frosted with rich chocolate fudge!"}, {"diff": "medium", "q": "Who was the first Black woman elected to the U.S. Congress?", "opts": ["Barbara Jordan", "Maxine Waters", "Shirley Chisholm", "Carol Moseley Braun"], "ans": 2, "fact": "\"Unbought and Unbossed\"—she also ran for President in 1972!"}, {"diff": "medium", "q": "Which everyday fruit is technically classified as a berry by botanists?", "opts": ["Strawberry", "Raspberry", "Blackberry", "Banana"], "ans": 3, "fact": "Botanically, bananas and avocados are berries, while strawberries are NOT!"}, {"diff": "medium", "q": "In what year did the Smithsonian National Museum of African American History and Culture open in D.C.?", "opts": ["2016", "2008", "2012", "2020"], "ans": 0, "fact": "It opened in September 2016 right on the National Mall!"}, {"diff": "medium", "q": "Which iconic sneaker giant originally launched under the name \"Blue Ribbon Sports\"?", "opts": ["Reebok", "Nike", "Converse", "Saucony"], "ans": 1, "fact": "Phil Knight and Bill Bowerman changed the name in 1971."}, {"diff": "medium", "svg": "<svg viewBox=\"0 0 180 120\" class=\"w-44 h-28 mx-auto\"><rect width=\"180\" height=\"120\" rx=\"22\" fill=\"#EFF6FF\" stroke=\"#93C5FD\" stroke-width=\"3\"/><path d=\"M90 18 C74 36, 72 66, 74 84 L106 84 C108 66, 106 36, 90 18 Z\" fill=\"#FFFFFF\" stroke=\"#1E1B18\" stroke-width=\"3\"/><circle cx=\"90\" cy=\"52\" r=\"10\" fill=\"#38BDF8\" stroke=\"#1E1B18\" stroke-width=\"2.5\"/><polygon points=\"74,70 58,88 74,84\" fill=\"#FF5A5F\"/><polygon points=\"106,70 122,88 106,84\" fill=\"#FF5A5F\"/><polygon points=\"82,84 90,104 98,84\" fill=\"#F59E0B\"/></svg>", "q": "Who became the first Black woman to travel into space aboard the Shuttle Endeavour in 1992?", "opts": ["Katherine Johnson", "Mae Jemison", "Dorothy Vaughan", "Mary Jackson"], "ans": 1, "fact": "Dr. Mae Jemison is an engineer, physician, and former NASA astronaut!"}, {"diff": "medium", "q": "About how many miles long is the Capital Beltway (I-495) loop around D.C.?", "opts": ["About 64 miles", "About 28 miles", "About 112 miles", "About 40 miles"], "ans": 0, "fact": "64 miles of pure DMV traffic memories—especially near the Wilson Bridge!"}, {"diff": "hard", "q": "Which brave 15-year-old refused to give up her Montgomery bus seat nine months before Rosa Parks?", "opts": ["Fannie Lou Hamer", "Shirley Chisholm", "Ida B. Wells", "Claudette Colvin"], "ans": 3, "fact": "Claudette Colvin's courage helped lay the legal groundwork for Browder v. Gayle!"}, {"diff": "hard", "q": "Which NASA engineer accidentally invented the iconic \"Super Soaker\" water blaster while working on a heat pump?", "opts": ["Mark Dean", "Neil deGrasse Tyson", "Mae Jemison", "Lonnie Johnson"], "ans": 3, "fact": "Lonnie Johnson holds over 100 patents and turned his prototype into one of the best-selling toys ever!"}, {"diff": "hard", "q": "Translated from Italian, what is the official state motto of Maryland?", "opts": ["Thus Always to Tyrants", "Justice for All", "Strong Deeds, Gentle Words", "Forward Together"], "ans": 2, "fact": "\"Fatti maschii, parole femine\"—the only U.S. state motto written in Italian!"}, {"diff": "hard", "q": "Which African American mathematician's orbital calculations were crucial to the 1962 Friendship 7 mission?", "opts": ["Katherine Johnson", "Gladys West", "Marie Maynard Daly", "Patricia Bath"], "ans": 0, "fact": "John Glenn famously asked for Katherine Johnson to personally verify the computer's numbers before launch!"}, {"diff": "hard", "q": "Which Black inventor perfected the carbon filament that made incandescent light bulbs last much longer?", "opts": ["Granville Woods", "Lewis Latimer", "Elijah McCoy", "Garrett Morgan"], "ans": 1, "fact": "Lewis Latimer worked alongside both Alexander Graham Bell and Thomas Edison."}, {"diff": "hard", "q": "How many hearts does an octopus have?", "opts": ["One", "Two", "Three", "Four"], "ans": 2, "fact": "Two pump blood to the gills, and one pumps blood to the rest of the body!"}, {"diff": "hard", "q": "Which Virginia-born mathematician's work on satellite geodesy helped create modern GPS?", "opts": ["Gladys West", "Katherine Johnson", "Annie Easley", "Valerie Thomas"], "ans": 0, "fact": "Dr. Gladys West was inducted into the U.S. Air Force Space and Missile Pioneers Hall of Fame in 2018!"}];
+    const MAJORITY_QUESTIONS = [{"q": "Best cookout mac & cheese style?", "opts": ["Baked with crispy edges", "Stovetop extra creamy", "Baked with breadcrumbs", "Loaded with 5 cheeses"]}, {"q": "Ultimate DMV flavor combo?", "opts": ["Wings & Mumbo Sauce", "Steamed Crabs & Old Bay", "Half-Smoke with Chili", "Crab Cake Sandwich"]}, {"q": "Best family game night classic?", "opts": ["Spades", "Uno", "Taboo", "Dominoes"]}, {"q": "When someone says \"I'm 5 minutes away\", how far are they really?", "opts": ["Still in the shower", "Just put their shoes on", "Actually 15-20 mins away", "Pulling up right now"]}, {"q": "Best road trip snack?", "opts": ["Hot Chips / Takis", "Candy & Gummies", "Trail Mix / Fruit", "Fast Food Drive-Thru"]}, {"q": "Ideal thermostat temperature in the house?", "opts": ["Freezing (65-67°F)", "Crisp (68-70°F)", "Cozy (71-73°F)", "Don't touch it at all!"]}, {"q": "Best breakfast side?", "opts": ["Crispy Bacon", "Grits (cheesy or buttered)", "Hash Browns", "Sausage Links"]}, {"q": "When the DJ plays \"Before I Let Go\", where are you?", "opts": ["First one on the floor", "Clapping from my seat", "Recording everybody else", "Heading to get another plate"]}, {"q": "Best pizza topping?", "opts": ["Classic Pepperoni", "Extra Cheese Only", "Meat Lovers", "Supreme / Veggies"]}, {"q": "Best vacation vibe?", "opts": ["All-Inclusive Beach Resort", "Cruise Ship", "Big City Adventure", "Cozy Mountain Cabin"]}, {"q": "What's the best way to eat chicken wings?", "opts": ["Flats only", "Drums only", "Both equally", "Boneless"]}, {"q": "How early do you get to the airport?", "opts": ["3+ hours early", "2 hours early", "Cutting it super close", "Sprinting to the gate"]}, {"q": "Best movie theater treat?", "opts": ["Buttered Popcorn", "Nachos with Cheese", "Candy Box", "Sneaking in outside snacks"]}, {"q": "Best time of day?", "opts": ["Early Morning", "Mid-Afternoon", "Evening Chill", "Late Night Owl"]}, {"q": "Which superpower would you pick?", "opts": ["Teleportation", "Invisibility", "Super Speed", "Reading Minds"]}, {"q": "Best holiday side dish?", "opts": ["Mac & Cheese", "Candied Yams", "Collard Greens", "Potato Salad"]}];
+    const MOST_LIKELY_QUESTIONS = ["Who would most likely get kicked out of a restaurant or bar?", "Who would most likely show up an hour late holding an iced coffee like nothing happened?", "Who would most likely start an intense debate at the cookout over who makes the best mac & cheese?", "Who would most likely accidentally send a screenshot to the exact person they were talking about?", "Who would most likely hog the aux cord and play nothing but throwbacks all night?", "Who would most likely fall asleep first during family movie night and swear they were \"just resting their eyes\"?", "Who would most likely pack 12 outfits for a 2-day weekend trip?", "Who would most likely become a viral TikTok star by complete accident?", "Who would most likely lose their phone while actively holding it in their hand?", "Who would most likely get pulled over and somehow charm their way out of a ticket?", "Who would most likely survive the longest in a scary movie because they run straight to the car?", "Who would most likely sneak an extra plate to-go before everybody else even finishes eating?", "Who would most likely spend $80 at Target when they only went in for toothpaste?", "Who would most likely be the first person on the dance floor when \"Before I Let Go\" drops?", "Who would most likely argue with the GPS and still think they know a better shortcut?", "Who would most likely adopt a stray animal on a random Tuesday without telling anyone?", "Who would most likely win a reality TV show just by staying calm and reading everybody else?", "Who would most likely forget what they walked into the kitchen for—three times in a row?", "Who would most likely take 25 photos of the exact same pose just to get \"one good one\"?", "Who would most likely order the most complicated coffee drink in line?", "Who would most likely cry during a heartwarming commercial?", "Who would most likely try to fix something themselves and make it twice as broken?", "Who would most likely text back \"on my way\" while still sitting on the bed in a towel?", "Who would most likely laugh so hard at their own joke that they never finish telling it?", "Who would most likely become a billionaire from a totally random side hustle?", "Who would most likely accidentally hit \"Reply All\" on a dramatic family group chat message?", "Who would most likely touch the thermostat FIRST after everyone agreed not to touch it?", "Who would most likely get caught dancing in the car at a red light?", "Who would most likely challenge someone to Spades and immediately accuse them of reneging?", "Who would most likely say \"I'm never doing that again\" and do it again the next weekend?", "Who would most likely show up to the airport 4 hours early just in case?", "Who would most likely sprint through the airport gate right as the doors are closing?", "Who would most likely get lost inside a mall they've been to fifty times?", "Who would most likely read the entire menu for 15 minutes and still order chicken tenders or wings?", "Who would most likely put Old Bay on something that definitely does NOT need Old Bay?", "Who would most likely ask for extra mumbo sauce and still complain it's not enough?", "Who would most likely drop their phone straight onto their face while scrolling in bed?", "Who would most likely give the best unsolicited life advice at 2:00 AM?", "Who would most likely start cleaning the whole house the moment company says they're outside?", "Who would most likely pretend they didn't hear their name called so they don't have to get up?", "Who would most likely bring a whole suitcase of snacks to the movie theater?", "Who would most likely win an Oscar for the most dramatic retelling of a minor inconvenience?", "Who would most likely buy a gym membership in January and only visit the smoothie bar?", "Who would most likely answer \"I'm good\" when everybody can clearly tell they are NOT good?", "Who would most likely keep a plastic bag stuffed full of other plastic bags under the sink?", "Who would most likely be the unofficial family detective who finds out everything in 5 minutes?", "Who would most likely accidentally fall in love with a fictional character?", "Who would most likely double-check the oven, the front door, AND the iron before leaving?", "Who would most likely turn a quick 10-minute errand into a 3-hour adventure?", "Who would most likely host the next DMV Family Game Night—and demand a rematch?", "Who would most likely start singing full karaoke in the grocery store aisle?", "Who would most likely buy something \"on sale\" that they didn't even need?", "Who would most likely leave a voicemail that lasts five full minutes?", "Who would most likely forget where they parked the car at the mall?", "Who would most likely win a dance battle at a wedding reception?", "Who would most likely order food for delivery from a restaurant two blocks away?", "Who would most likely have 147 unread text messages and still answer a meme instantly?", "Who would most likely turn a friendly board game into a championship playoff?", "Who would most likely insist they \"aren't hungry\" and then eat half of your fries?", "Who would most likely fall down a 3-hour YouTube rabbit hole at midnight?"];
 
-    const CULTURE_DMV_QUESTIONS = [
-      { q: "Which iconic Washington, D.C. landmark on U Street is world-famous for its chili half-smokes and survived the 1968 riots?", opts: ["Eastern Market", "Ben's Chili Bowl", "Horace & Dickie's", "Florida Avenue Grill"], ans: 1, fact: "Opened in 1958 by Ben and Virginia Ali, Ben's Chili Bowl is a U Street institution!" },
-      { q: "What classic DMV condiment—sweet, tangy, and slightly spicy—is famously drizzled over fried chicken wings and fries?", opts: ["Yum Yum Sauce", "Comeback Sauce", "Mumbo Sauce", "Sriracha Mayo"], ans: 2, fact: "Mumbo sauce is a staple across D.C. carryouts and Prince George's County!" },
-      { q: "Which legendary D.C. musician is widely celebrated as the \"Godfather of Go-Go\"?", opts: ["Chuck Brown", "Marvin Gaye", "Donny Hathaway", "Babyface"], ans: 0, fact: "Chuck Brown blended funk, jazz, and Latin percussion to birth D.C.'s official music genre." },
-      { q: "What seasoning blend is practically a religion across Maryland for steamed blue crabs, fries, and even popcorn?", opts: ["Lawry's", "Slap Ya Mama", "Tajín", "Old Bay"], ans: 3, fact: "Old Bay was created in Baltimore in 1939 and named after the Old Bay Line steamships." },
-      { q: "Which historic HBCU in Northwest D.C. is known as \"The Mecca\"?", opts: ["Bowie State University", "Howard University", "Morgan State University", "Hampton University"], ans: 1, fact: "Founded in 1867, Howard University is one of the nation's most storied HBCUs." },
-      { q: "On the classic 90s sitcom Martin, what was the name of the fictional radio station where Martin Payne worked?", opts: ["WDJY", "KISS-FM", "WZUP", "WPGC"], ans: 2, fact: "WZUP 103.5! \"You so crazy!\"" },
-      { q: "Which National Harbor attraction in Prince George's County stands 180 feet tall overlooking the Potomac River?", opts: ["The Capital Wheel", "The Tidal Basin Tower", "The Wharf Spire", "Potomac Eye"], ans: 0, fact: "The Capital Wheel has 42 climate-controlled gondolas and lights up the harbor nightly." },
-      { q: "In The Fresh Prince of Bel-Air, which city did Will Smith get sent away from to live with Aunt Viv and Uncle Phil?", opts: ["Baltimore", "Washington, D.C.", "Newark", "West Philadelphia"], ans: 3, fact: "In West Philadelphia born and raised, on the playground is where I spent most of my days." },
-      { q: "Which wildly popular burger-and-fries chain was founded in Arlington, Virginia in 1986 and serves fries cooked in peanut oil?", opts: ["Five Guys", "Shake Shack", "Cook Out", "Zaxby's"], ans: 0, fact: "Five Guys started right in Arlington, VA before exploding nationwide!" },
-      { q: "Which clothing brand founded by Daymond John became a 90s hip-hop staple standing for \"For Us By Us\"?", opts: ["Phat Farm", "Sean John", "FUBU", "Karl Kani"], ans: 2, fact: "FUBU launched in Hollis, Queens in 1992 and reshaped streetwear forever." },
-      { q: "In the movie Coming to America, what was the name of the fast-food restaurant owned by Cleo McDowell?", opts: ["Burger Kingz", "McDowell's", "Big Prince", "Zamunda Grill"], ans: 1, fact: "\"They got the Golden Arches, mine is the Golden Arcs!\"" },
-      { q: "Which D.C. neighborhood—once called \"Black Broadway\"—was home to Duke Ellington and historic jazz clubs?", opts: ["Georgetown", "Adams Morgan", "Foggy Bottom", "U Street Corridor"], ans: 3, fact: "U Street was the heart of Black culture and nightlife in Washington, D.C." },
-      { q: "In Maryland, what individual state sport was officially adopted in 1962—years before lacrosse became the state team sport?", opts: ["Jousting", "Sailing", "Crab Picking", "Horse Racing"], ans: 0, fact: "Yep—Maryland's official individual state sport is jousting!" },
-      { q: "Which 90s sitcom featured four close friends—Khadijah, Synclaire, Regine, and Max—sharing a brownstone in Brooklyn?", opts: ["Girlfriends", "Living Single", "A Different World", "Half & Half"], ans: 1, fact: "Living Single premiered in 1993 and starred Queen Latifah, Kim Coles, Kim Fields, and Erika Alexander." },
-      { q: "What staple Virginia coastal metro area is known worldwide for its Hampton Roads crabs, oysters, and beaches?", opts: ["Roanoke", "Charlottesville", "Norfolk / Virginia Beach", "Lynchburg"], ans: 2, fact: "Virginia is also famous for Smithfield ham and Chesapeake Bay oysters!" },
-      { q: "Which fast-food biscuit and chicken brand across the South and DMV is famous for \"Bo-Berry Biscuits\"?", opts: ["Church's", "Zaxby's", "Raising Cane's", "Bojangles"], ans: 3, fact: "Bojangles started in Charlotte in 1977 and has loyal fans across the DMV." },
-      { q: "Which iconic sneaker line created with Michael Jordan debuted in 1985 and was famously \"banned\" by the NBA?", opts: ["Air Jordan 1", "Air Force 1", "Air Max 90", "Foamposite"], ans: 0, fact: "Nike happily paid the $5,000-per-game fine—turning it into sneaker history!" },
-      { q: "Which DMV region turned the Nike Air Foamposite One into a legendary cultural uniform?", opts: ["Richmond", "Washington, D.C. & PG County", "Ocean City", "Frederick"], ans: 1, fact: "The DMV embraced Foamposites like nowhere else on Earth—earning them iconic local status." }
-    ];
+    const DIFFICULTY_MODES = {
+      easy:   { id: 'easy',   label: 'Chill',   icon: '🟢', timeDelta: 5,  mult: 1.0, desc: 'More Easy & Medium Qs • +5s extra time' },
+      medium: { id: 'medium', label: 'Classic', icon: '🟡', timeDelta: 0,  mult: 1.0, desc: 'Balanced Easy, Medium & Hard Qs' },
+      hard:   { id: 'hard',   label: 'Pro',     icon: '🔴', timeDelta: -4, mult: 1.5, desc: 'Medium & Hard Qs • Faster timers • 1.5x pts!' }
+    };
 
-    const MUSIC_QUESTIONS = [
-      { q: "Which iconic D.C. go-go classic by Chuck Brown includes the unforgettable call-and-response \"We need some money\"?", opts: ["Bustin' Loose", "We Need Some Money", "Run Joe", "Go-Go Swing"], ans: 1, fact: "\"We Need Some Money\" (1984) by Chuck Brown & The Soul Searchers gets the whole room chanting!" },
-      { q: "Which Frankie Beverly & Maze anthem makes every family rush straight to the Electric Slide?", opts: ["Before I Let Go", "Joy and Pain", "Happy Feelin's", "Can't Get Over You"], ans: 0, fact: "When \"Before I Let Go\" drops at the cookout, you automatically get up!" },
-      { q: "Which legendary D.C. go-go band is known for the smash hit \"Overnight Scenario\"?", opts: ["Trouble Funk", "EU (Experience Unlimited)", "Rare Essence", "Backyard Band"], ans: 2, fact: "Rare Essence is one of the longest-running and most beloved go-go bands in DMV history." },
-      { q: "Which go-go band scored a Billboard #1 R&B hit and appeared in Spike Lee's School Daze with \"Da Butt\"?", opts: ["Rare Essence", "Junkyard Band", "TCB", "EU (Experience Unlimited)"], ans: 3, fact: "Sugar Bear and EU brought D.C. go-go straight to the big screen in 1988!" },
-      { q: "Which D.C.-raised rapper released Ambition and The Album About Nothing, constantly repping the DMV?", opts: ["Wale", "Logic", "GoldLink", "Shy Glizzy"], ans: 0, fact: "Wale put DMV go-go drums on mainstream hip-hop records like \"Pretty Girls\" and \"Chillin\"." },
-      { q: "Which Virginia Beach super-producer duo created hits for Clipse, Britney Spears, Snoop Dogg, and Nelly?", opts: ["Timbaland & Magoo", "The Neptunes", "Jimmy Jam & Terry Lewis", "Trackmasters"], ans: 1, fact: "Pharrell Williams and Chad Hugo hail from Virginia Beach—the 757!" },
-      { q: "Which iconic 1998 Lauryn Hill album became the first hip-hop album to win Grammy Album of the Year?", opts: ["The Score", "Baduizm", "The Miseducation of Lauryn Hill", "Supa Dupa Fly"], ans: 2, fact: "It won 5 Grammys in 1999 and remains a masterpiece." },
-      { q: "What classic 1978 Chic song provides the unmistakable bassline sampled in Sugarhill Gang's \"Rapper's Delight\"?", opts: ["Le Freak", "Everybody Dance", "I Want Your Love", "Good Times"], ans: 3, fact: "Nile Rodgers and Bernard Edwards created one of the most influential basslines ever recorded." },
-      { q: "Which DMV-connected R&B star from Washington, D.C. released the acclaimed album Shea Butter Baby?", opts: ["Ari Lennox", "Summer Walker", "SZA", "H.E.R."], ans: 0, fact: "Ari Lennox grew up right in D.C. and signed with J. Cole's Dreamville!" },
-      { q: "Who sings the 2002 slow-jam anthem \"Always on Time\" alongside rapper Ja Rule?", opts: ["Mary J. Blige", "Ashanti", "Keyshia Cole", "Monica"], ans: 1, fact: "\"Always on Time\" topped the Billboard Hot 100 in early 2002." },
-      { q: "Which classic Luther Vandross song instantly fills the dance floor at nearly every family reunion and wedding?", opts: ["Purple Rain", "Rock With You", "Never Too Much", "Juicy"], ans: 2, fact: "Released in 1981, \"Never Too Much\" instantly lifts the whole room's energy." },
-      { q: "Which Maryland-born singer from Columbia is behind R&B hits like \"Clouded\" and \"Wasting Time\"?", opts: ["Lucky Daye", "Giveon", "Daniel Caesar", "Brent Faiyaz"], ans: 3, fact: "Brent Faiyaz grew up in Columbia, Maryland!" },
-      { q: "Which Virginia legend produced Missy Elliott's \"Get Ur Freak On\" and Aaliyah's \"One in a Million\"?", opts: ["Timbaland", "Swizz Beatz", "Just Blaze", "Jermaine Dupri"], ans: 0, fact: "Timbaland hails from Norfolk, Virginia." },
-      { q: "Which iconic 1992 Whitney Houston ballad from The Bodyguard spent 14 weeks at #1 on the Billboard Hot 100?", opts: ["I Wanna Dance with Somebody", "I Will Always Love You", "Exhale (Shoop Shoop)", "Saving All My Love for You"], ans: 1, fact: "Originally written by Dolly Parton, Whitney's version became one of the best-selling singles ever." },
-      { q: "What classic song by New Edition includes the unforgettable chorus: \"Can you stand the rain?\"?", opts: ["Candy Girl", "Cool It Now", "Can You Stand the Rain", "If It Isn't Love"], ans: 2, fact: "Written and produced by Jimmy Jam and Terry Lewis in 1988!" },
-      { q: "Which hit Beyoncé album dropped by surprise in December 2013, changing Friday music releases forever?", opts: ["Lemonade", "4", "Renaissance", "Beyoncé (Self-Titled)"], ans: 3, fact: "Its surprise drop helped push the industry to adopt Global Release Day on Fridays." },
-      { q: "Finish this iconic 2000s Usher confession: \"Just when I thought I said all I can say, my chick on the side said...\"", opts: ["She got one on the way", "She's moving away", "I'm leaving today", "Meet me on Saturday"], ans: 0, fact: "\"Confessions Part II\" had the entire country singing along in 2004!" },
-      { q: "Which trio of DMV artists teamed up on the massive 2017 anthem \"Crew\"?", opts: ["Wale, Chris Brown & Shy Glizzy", "GoldLink, Brent Faiyaz & Shy Glizzy", "Logic, Big Sean & Ari Lennox", "Rico Nasty, Cordae & Wale"], ans: 1, fact: "\"Crew\" brought together D.C., MD, and VA talent on one huge hit!" }
-    ];
-
-    const LOGO_QUESTIONS = [
-      { q: "Name this iconic global fast-food chain from its stylized symbol:", opts: ["Burger King", "McDonald's", "Wendy's", "Sonic"], ans: 1, fact: "The Golden Arches debuted in 1953 and are one of the most recognized symbols on Earth.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#da291c"/><path d="M35 112 C35 40, 78 40, 90 95 C102 40, 145 40, 145 112" fill="none" stroke="#ffc72c" stroke-width="18" stroke-linecap="round"/></svg>` },
-      { q: "Name this athletic footwear & apparel powerhouse:", opts: ["Adidas", "Puma", "Nike", "New Balance"], ans: 2, fact: "Graphic designer Carolyn Davidson created the Swoosh in 1971 for just $35!", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#111827"/><path d="M38 66 C26 88, 36 105, 62 96 C92 86, 130 62, 152 46 C115 62, 74 78, 56 76 C45 75, 44 68, 48 61 Z" fill="#f8fafc"/></svg>` },
-      { q: "Name this German luxury automaker with four interlocking rings:", opts: ["Audi", "BMW", "Volkswagen", "Lexus"], ans: 0, fact: "The four rings represent the 1932 merger of four independent car makers.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#1e293b"/><g fill="none" stroke="#e2e8f0" stroke-width="7"><circle cx="48" cy="70" r="22"/><circle cx="76" cy="70" r="22"/><circle cx="104" cy="70" r="22"/><circle cx="132" cy="70" r="22"/></g></svg>` },
-      { q: "Name this iconic retail store known for its red bullseye:", opts: ["Walmart", "Macy's", "Costco", "Target"], ans: 3, fact: "Target launched in 1962—the one store where you go in for paper towels and leave with $120 of stuff.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#f8fafc" stroke="#e2e8f0" stroke-width="4"/><circle cx="90" cy="70" r="46" fill="#cc0000"/><circle cx="90" cy="70" r="30" fill="#f8fafc"/><circle cx="90" cy="70" r="15" fill="#cc0000"/></svg>` },
-      { q: "Name this luxury car brand symbolized by a three-pointed star:", opts: ["Porsche", "Mercedes-Benz", "Cadillac", "Jaguar"], ans: 1, fact: "The three points symbolize domination on land, sea, and air!", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#0f172a"/><circle cx="90" cy="70" r="44" fill="none" stroke="#cbd5e1" stroke-width="7"/><path d="M90 26 L90 70 M90 70 L52 93 M90 70 L128 93" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/></svg>` },
-      { q: "Name this video-streaming giant represented by the play-button badge:", opts: ["Vimeo", "Twitch", "YouTube", "Hulu"], ans: 2, fact: "YouTube launched on Valentine's Day in 2005.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#0f172a"/><rect x="34" y="36" width="112" height="68" rx="18" fill="#ef4444"/><polygon points="78,52 78,88 112,70" fill="#ffffff"/></svg>` },
-      { q: "Name this coffee powerhouse with a famous green & white badge:", opts: ["Starbucks", "Dunkin'", "Panera", "Peet's Coffee"], ans: 0, fact: "Founded in Seattle's Pike Place Market in 1971.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#f1f5f9"/><circle cx="90" cy="70" r="46" fill="#00704a"/><circle cx="90" cy="70" r="34" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="4 4"/><path d="M72 78 Q90 42 108 78 Z" fill="#ffffff"/><polygon points="90,34 94,45 105,45 96,52 99,62 90,56 81,62 84,52 75,45 86,45" fill="#ffffff"/></svg>` },
-      { q: "Name this social media app recognizable by its rounded camera gradient:", opts: ["Snapchat", "TikTok", "Pinterest", "Instagram"], ans: 3, fact: "Instagram launched in 2010 and reached 1 million users in just two months.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#ec4899"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><rect x="35" y="15" width="110" height="110" rx="30" fill="url(#igGrad)"/><rect x="53" y="33" width="74" height="74" rx="20" fill="none" stroke="#fff" stroke-width="7"/><circle cx="90" cy="70" r="18" fill="none" stroke="#fff" stroke-width="7"/><circle cx="113" cy="48" r="5" fill="#fff"/></svg>` },
-      { q: "Name this sportswear brand famous for three diagonal bars:", opts: ["Reebok", "Adidas", "Under Armour", "Fila"], ans: 1, fact: "Maryland's own Under Armour is headquartered up in Baltimore, while Adidas hails from Germany!", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#f8fafc" stroke="#e2e8f0" stroke-width="4"/><g fill="#0f172a"><polygon points="40,104 60,104 52,82 32,82"/><polygon points="72,104 94,104 78,56 56,56"/><polygon points="106,104 130,104 106,32 82,32"/></g></svg>` },
-      { q: "Name this Maryland-born athletic brand with interlocking curved arcs:", opts: ["Champion", "Brooks", "Under Armour", "Mizuno"], ans: 2, fact: "Kevin Plank founded Under Armour in 1996 in his grandmother's basement in Washington, D.C. before moving to Baltimore!", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#0f172a"/><path d="M46 42 Q90 88 134 42" fill="none" stroke="#f8fafc" stroke-width="14" stroke-linecap="round"/><path d="M46 98 Q90 52 134 98" fill="none" stroke="#f8fafc" stroke-width="14" stroke-linecap="round"/></svg>` },
-      { q: "Name this streaming music app with three curved sound waves:", opts: ["Spotify", "Apple Music", "Tidal", "Pandora"], ans: 0, fact: "Spotify launched in Sweden in 2008 and is famous for Spotify Wrapped every December.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#0f172a"/><circle cx="90" cy="70" r="46" fill="#1db954"/><path d="M62 56 Q90 46 118 59" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/><path d="M66 72 Q90 64 114 75" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><path d="M70 88 Q90 82 110 90" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/></svg>` },
-      { q: "Name this unmistakable DMV kitchen tin staple (blue, yellow & red!):", opts: ["J.O. Spice", "Lawry's Seasoned Salt", "Chef Paul Magic", "Old Bay Seasoning"], ans: 3, fact: "If you don't have a yellow-lid can in the pantry, are you even from the DMV?", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#1e293b"/><rect x="52" y="22" width="76" height="14" rx="4" fill="#ef4444"/><rect x="54" y="36" width="72" height="82" rx="6" fill="#facc15"/><rect x="54" y="54" width="72" height="36" fill="#1d4ed8"/><text x="90" y="77" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14">BAY</text><rect x="54" y="96" width="72" height="12" fill="#ef4444"/></svg>` },
-      { q: "Name this gas & oil giant symbolized by a red-and-yellow scallop shell:", opts: ["Chevron", "Shell", "Exxon", "BP"], ans: 1, fact: "The company originally started in 1833 selling actual seashells in London!", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#ffffff" stroke="#e2e8f0" stroke-width="4"/><path d="M90 108 L46 92 C36 62, 58 28, 90 28 C122 28, 144 62, 134 92 Z" fill="#fbcf00" stroke="#dd1d21" stroke-width="8" stroke-linejoin="round"/><path d="M90 106 L90 36 M90 106 L65 44 M90 106 L115 44" stroke="#dd1d21" stroke-width="5"/></svg>` },
-      { q: "Name this classic pizza chain with the red & blue domino tile:", opts: ["Pizza Hut", "Papa John's", "Domino's", "Little Caesars"], ans: 2, fact: "The original three dots stood for the first three Domino's store locations.", svg: `<svg viewBox="0 0 180 140" class="w-40 h-32 mx-auto"><rect width="180" height="140" rx="24" fill="#0f172a"/><g transform="translate(90,70) rotate(-45)"><rect x="-46" y="-26" width="46" height="52" rx="6" fill="#006491" stroke="#fff" stroke-width="4"/><rect x="0" y="-26" width="46" height="52" rx="6" fill="#e31837" stroke="#fff" stroke-width="4"/><circle cx="-23" cy="0" r="7" fill="#fff"/><circle cx="15" cy="-10" r="6" fill="#fff"/><circle cx="31" cy="10" r="6" fill="#fff"/></g></svg>` }
-    ];
-
-    const BLITZ_QUESTIONS = [
-      { q: "True or False: Washington, D.C. is part of Maryland or Virginia.", opts: ["True — part of Maryland", "False — it's a federal district", "True — part of Virginia", "True — split equally"], ans: 1, fact: "D.C. became the nation's capital in 1790 on land ceded by both Maryland and Virginia (Virginia took its part back in 1846)." },
-      { q: "Which inventor created the three-position traffic light with a yellow \"caution\" signal and the gas mask?", opts: ["Garrett Morgan", "George Washington Carver", "Granville Woods", "Lewis Latimer"], ans: 0, fact: "Garrett Morgan patented his three-position traffic signal in 1923!" },
-      { q: "What is the official state dessert of Maryland?", opts: ["Crab Cake", "Sweet Potato Pie", "Smith Island Cake", "Peach Cobbler"], ans: 2, fact: "Traditional Smith Island Cake has 8 to 10 thin layers frosted with fudge!" },
-      { q: "Which brave teenager refused to give up her bus seat 9 months before Rosa Parks?", opts: ["Fannie Lou Hamer", "Shirley Chisholm", "Ida B. Wells", "Claudette Colvin"], ans: 3, fact: "Claudette Colvin was only 15 years old in Montgomery, Alabama!" },
-      { q: "About how many miles long is the Capital Beltway (I-495) surrounding Washington, D.C.?", opts: ["About 64 miles", "About 28 miles", "About 112 miles", "About 40 miles"], ans: 0, fact: "64 miles of pure DMV traffic memories—especially near the Wilson Bridge!" },
-      { q: "Which classic cereal mascot says \"They're Gr-r-reat!\"?", opts: ["Toucan Sam", "Tony the Tiger", "Chester Cheetah", "Sonny the Cuckoo Bird"], ans: 1, fact: "Tony has been the face of Frosted Flakes since 1952." },
-      { q: "Who was the first Black woman elected to the U.S. Congress?", opts: ["Barbara Jordan", "Maxine Waters", "Shirley Chisholm", "Carol Moseley Braun"], ans: 2, fact: "\"Unbought and Unbossed\"—she also ran for President in 1972!" },
-      { q: "Which fruit is technically a berry—even though most people think it isn't?", opts: ["Strawberry", "Raspberry", "Blackberry", "Banana"], ans: 3, fact: "Botanically, bananas and avocados are berries, while strawberries are NOT!" },
-      { q: "In what year did the Smithsonian National Museum of African American History and Culture open in D.C.?", opts: ["2016", "2008", "2012", "2020"], ans: 0, fact: "It opened in September 2016 right on the National Mall!" },
-      { q: "Which classic fast-food brand uses the slogan \"We Have the Meats\"?", opts: ["Wendy's", "Arby's", "Hardee's", "Popeyes"], ans: 1, fact: "Voiced by actor Ving Rhames!" },
-      { q: "What is the official motto of Maryland?", opts: ["Thus Always to Tyrants", "Justice for All", "Strong Deeds, Gentle Words", "Forward Together"], ans: 2, fact: "In Italian: \"Fatti maschii, parole femine\" — the only state motto in Italian!" },
-      { q: "Who invented the iconic \"Super Soaker\" water gun?", opts: ["Mark Dean", "Neil deGrasse Tyson", "Mae Jemison", "Lonnie Johnson"], ans: 3, fact: "NASA engineer Lonnie Johnson invented it while working on a heat pump!" },
-      { q: "Which D.C. landmark stands 555 feet tall as the tallest stone obelisk in the world?", opts: ["Washington Monument", "Lincoln Memorial", "Jefferson Memorial", "Martin Luther King Jr. Memorial"], ans: 0, fact: "It stands 555 feet 5⅛ inches tall!" },
-      { q: "Which iconic sneaker brand started out as \"Blue Ribbon Sports\"?", opts: ["Reebok", "Nike", "Converse", "Saucony"], ans: 1, fact: "Phil Knight and Bill Bowerman changed the name to Nike in 1971." },
-      { q: "How many states border Washington, D.C.?", opts: ["One (MD only)", "Three (MD, VA, DE)", "Two (MD and VA)", "Four"], ans: 2, fact: "Maryland and Virginia wrap right around the District." },
-      { q: "What classic card game is practically mandatory at every Black family cookout?", opts: ["Bridge", "Go Fish", "Old Maid", "Spades"], ans: 3, fact: "Just make sure nobody reneges or talks across the board!" }
-    ];
+    const QUESTION_DIFF_META = {
+      easy:   { label: 'Easy',   badge: 'bg-emerald-100 text-emerald-800 border-emerald-300', baseTime: 25, basePts: 100, speedMax: 100 },
+      medium: { label: 'Medium', badge: 'bg-amber-100 text-amber-800 border-amber-300',       baseTime: 20, basePts: 150, speedMax: 150 },
+      hard:   { label: 'Hard',   badge: 'bg-rose-100 text-rose-800 border-rose-300',          baseTime: 15, basePts: 200, speedMax: 200 }
+    };
 
     const GAME_MODES = [
-      { id: "whos_most_likely", title: "Who's Most Likely To...", tag: "CROWD FAVORITE", icon: "👑", color: "#FF5A5F", bg: "#FFF1F2", timerSec: 30, countLabel: "50 Prompts • Live Players", desc: "Vote secretly from your phone for who fits the prompt best—most votes wins the crown!" },
-      { id: "culture_dmv", title: "Culture & DMV Trivia", tag: "DMV CLASSIC", icon: "🦀", color: "#F59E0B", bg: "#FFFBEB", timerSec: 25, countLabel: "18 Questions", desc: "Mumbo sauce, half-smokes, Old Bay, U Street, Howard, Martin & classic culture." },
-      { id: "music_round", title: "Music Round", tag: "TURN IT UP", icon: "🎤", color: "#7C3AED", bg: "#F5F3FF", timerSec: 25, countLabel: "18 Questions", desc: "Chuck Brown, Rare Essence, cookout anthems, samples & DMV legends." },
-      { id: "logo_round", title: "Name That Symbol", tag: "VISUAL ROUND", icon: "🎯", color: "#0D9488", bg: "#F0FDFA", timerSec: 20, countLabel: "14 Vector Clues", desc: "Recognizable cars, apps, fast food, sportswear & DMV pantry icons." },
-      { id: "fun_facts", title: "Fun Facts Blitz", tag: "SPEED ROUND", icon: "⚡", color: "#EA580C", bg: "#FFF7ED", timerSec: 15, countLabel: "16 Fast Questions", desc: "Rapid-fire Black history, pop culture, food trivia & DMV fun facts." }
+      { id: "whos_most_likely", kind: "ml",       title: "Who's Most Likely To...", tag: "CROWD FAVORITE", icon: "👑", color: "#FF5A5F", bg: "#FFF1F2", timerSec: 30, countLabel: "60 Prompts • Live Players", desc: "Vote secretly from your phone for who fits the prompt best—most votes wins the crown!" },
+      { id: "culture_dmv",      kind: "trivia",   title: "Culture & DMV Trivia",    tag: "DMV CLASSIC",    icon: "🦀", color: "#F59E0B", bg: "#FFFBEB", timerSec: 22, countLabel: "26 Questions • Pictures",  desc: "Mumbo sauce, half-smokes, Old Bay, U Street, Howard, Martin & classic culture." },
+      { id: "music_round",      kind: "trivia",   title: "Music Round",             tag: "TURN IT UP",     icon: "🎤", color: "#7C3AED", bg: "#F5F3FF", timerSec: 22, countLabel: "24 Questions • Pictures",  desc: "Chuck Brown, Rare Essence, cookout anthems, samples & DMV legends." },
+      { id: "logo_round",       kind: "trivia",   title: "Name That Symbol",        tag: "VISUAL ROUND",   icon: "🎯", color: "#0D9488", bg: "#F0FDFA", timerSec: 20, countLabel: "18 Illustrated Clues",     desc: "Recognizable cars, apps, fast food, sportswear & DMV pantry icons." },
+      { id: "fun_facts",        kind: "trivia",   title: "Fun Facts Blitz",         tag: "SPEED ROUND",    icon: "⚡", color: "#EA580C", bg: "#FFF7ED", timerSec: 16, countLabel: "23 Fast Questions",        desc: "Rapid-fire Black history, pop culture, science & DMV fun facts." },
+      { id: "majority_rules",   kind: "majority", title: "Majority Rules",          tag: "NEW PARTY MODE", icon: "⚖️", color: "#3B82F6", bg: "#EFF6FF", timerSec: 20, countLabel: "16 Family Debates",        desc: "No right or wrong answer! Pick what you think the majority of the room will choose to score." }
     ];
 
     // =========================================================================
@@ -526,26 +359,59 @@
     };
 
     // =========================================================================
-    // 3. STATE & STORAGE (CLEAN, NO PRE-FILLED NAMES)
+    // 3. STATE & STORAGE (CLEAN, NO PRE-FILLED NAMES, HOST-CAN-PLAY SUPPORT)
     // =========================================================================
-    const STORAGE_KEY = 'dmv_family_night_v4';
+    const STORAGE_KEY = 'dmv_family_night_v5';
+    const HOST_PLAYER_ID = '__host__';
+    const EMOTE_COOLDOWN_MS = 4000;
+
     const state = {
-      role: 'none',          // 'none' | 'host' | 'player'
-      screen: 'home',        // 'home' | 'host_pick' | 'host_lobby' | 'host_game' | 'host_summary' | 'player_join' | 'player_lobby' | 'player_game'
+      role: 'none',
+      screen: 'home',
       muted: false,
       customQrUrl: '',
-      extraNames: [],        // Optional extra names for anyone without a phone (empty by default)
+      extraNames: [],
       mostLikelyWins: {},
 
       roomCode: '',
       hostName: 'Host',
+      hostAvatar: '👑',
+      hostPlays: true,        // Host can play right from the Host screen!
       gameId: null,
-      roomStatus: 'closed',  // 'closed' | 'lobby' | 'playing' | 'finished'
-      players: {},           // { id: { id, name, avatar, color, score, online, isBot } }
+      difficulty: 'medium',   // 'easy' | 'medium' | 'hard'
+      roundLength: 10,        // number of questions/prompts for this round
+      roomStatus: 'closed',   // 'closed' | 'lobby' | 'playing' | 'finished'
+      players: {},            // { id: { id, name, avatar, color, score, streak, online, isBot, isHost } }
 
-      trivia: { index: 0, total: 0, revealed: false, timerLeft: 25, timerMax: 25, timerRunning: false, answers: {} },
-      ml: { questionCount: 10, shuffle: true, deck: [], index: 0, revealed: false, timerLeft: 30, timerMax: 30, timerRunning: false, votes: {}, voterMap: {} },
+      // Active Trivia / Majority state
+      trivia: {
+        deck: [],
+        index: 0,
+        revealed: false,
+        timerLeft: 20,
+        timerMax: 20,
+        timerRunning: false,
+        questionStartMs: 0,
+        answers: {},          // { pid: { opt, elapsedMs, timeLeft } }
+        lastFastest: null,    // { name, avatar, sec }
+        hostEliminated: [],   // 50/50 eliminated indices for playing host
+        hostUsed5050: false
+      },
 
+      // Active Most Likely state
+      ml: {
+        shuffle: true,
+        deck: [],
+        index: 0,
+        revealed: false,
+        timerLeft: 30,
+        timerMax: 30,
+        timerRunning: false,
+        votes: {},
+        voterMap: {}
+      },
+
+      // Player Client Local State
       player: {
         id: '',
         name: '',
@@ -553,18 +419,25 @@
         color: PLAYER_COLORS[0],
         roomInput: '',
         preferredServer: 0,
-        status: 'idle',      // 'idle' | 'connecting' | 'connected' | 'error'
+        status: 'idle',
         statusDetail: '',
         errorMsg: '',
         snapshot: null,
         submitted: null,
-        lastFeedback: null
+        lastFeedback: null,
+        used5050: false,
+        eliminatedOpts: []
       }
     };
 
     let timerInterval = null;
     let countdownInterval = null;
     let modalTab = 'players';
+
+    // Emote Cooldown & Anti-Spam Tracking
+    let localEmoteUntil = 0;
+    let localEmoteInterval = null;
+    const hostEmoteTracker = {}; // { senderKey: lastTimestampMs }
 
     function loadSaved() {
       try {
@@ -576,13 +449,14 @@
           if (Array.isArray(d.extraNames)) state.extraNames = d.extraNames;
           if (d.mostLikelyWins && typeof d.mostLikelyWins === 'object') state.mostLikelyWins = d.mostLikelyWins;
           if (typeof d.hostName === 'string' && d.hostName.trim()) state.hostName = d.hostName;
+          if (typeof d.hostAvatar === 'string') state.hostAvatar = d.hostAvatar;
         }
-        let pid = localStorage.getItem('dmv_pid_v4');
-        if (!pid) { pid = 'p_' + Math.random().toString(36).slice(2, 9); localStorage.setItem('dmv_pid_v4', pid); }
+        let pid = localStorage.getItem('dmv_pid_v5');
+        if (!pid) { pid = 'p_' + Math.random().toString(36).slice(2, 9); localStorage.setItem('dmv_pid_v5', pid); }
         state.player.id = pid;
-        state.player.name = localStorage.getItem('dmv_pname_v4') || '';
-        state.player.avatar = localStorage.getItem('dmv_pavatar_v4') || AVATARS[Math.floor(Math.random() * AVATARS.length)];
-        state.player.color = localStorage.getItem('dmv_pcolor_v4') || PLAYER_COLORS[Math.floor(Math.random() * PLAYER_COLORS.length)];
+        state.player.name = localStorage.getItem('dmv_pname_v5') || '';
+        state.player.avatar = localStorage.getItem('dmv_pavatar_v5') || AVATARS[Math.floor(Math.random() * AVATARS.length)];
+        state.player.color = localStorage.getItem('dmv_pcolor_v5') || PLAYER_COLORS[Math.floor(Math.random() * PLAYER_COLORS.length)];
       } catch (e) {}
     }
 
@@ -593,9 +467,30 @@
           customQrUrl: state.customQrUrl,
           extraNames: state.extraNames,
           mostLikelyWins: state.mostLikelyWins,
-          hostName: state.hostName
+          hostName: state.hostName,
+          hostAvatar: state.hostAvatar
         }));
       } catch (e) {}
+    }
+
+    function syncHostPlayerEntry() {
+      if (state.role !== 'host') return;
+      if (state.hostPlays) {
+        const prev = state.players[HOST_PLAYER_ID];
+        state.players[HOST_PLAYER_ID] = {
+          id: HOST_PLAYER_ID,
+          name: (state.hostName || 'Host').trim().slice(0, 18) || 'Host',
+          avatar: state.hostAvatar || '👑',
+          color: '#FF5A5F',
+          score: prev ? prev.score : 0,
+          streak: prev ? prev.streak : 0,
+          online: true,
+          isBot: false,
+          isHost: true
+        };
+      } else {
+        delete state.players[HOST_PLAYER_ID];
+      }
     }
 
     function getMlCandidates() {
@@ -623,18 +518,18 @@
 
     let mqttClient = null;
     let activeBrokerIdx = 0;
-    let netStatus = 'idle'; // 'idle' | 'connecting' | 'ready' | 'error'
+    let netStatus = 'idle';
     let netLabel = '';
     let brokerAttemptTimer = null;
     let hostHeartbeatTimer = null;
     let joinRetryTimer = null;
     let joinFailoverTimer = null;
     let bc = null;
-    try { if ('BroadcastChannel' in window) bc = new BroadcastChannel('dmv_jackbox_v4'); } catch (e) {}
+    try { if ('BroadcastChannel' in window) bc = new BroadcastChannel('dmv_jackbox_v5'); } catch (e) {}
 
-    function tState(code)  { return `dmv-fgn-v4/${String(code).toUpperCase()}/s`; } // retained room state
-    function tEvents(code) { return `dmv-fgn-v4/${String(code).toUpperCase()}/e`; } // host -> player events
-    function tPlayer(code) { return `dmv-fgn-v4/${String(code).toUpperCase()}/p`; } // player -> host messages
+    function tState(code)  { return `dmv-fgn-v5/${String(code).toUpperCase()}/s`; }
+    function tEvents(code) { return `dmv-fgn-v5/${String(code).toUpperCase()}/e`; }
+    function tPlayer(code) { return `dmv-fgn-v5/${String(code).toUpperCase()}/p`; }
 
     function ensureMqttLoaded(cb) {
       if (typeof mqtt !== 'undefined' && mqtt.connect) { cb(true); return; }
@@ -658,17 +553,19 @@
         roomCode: state.roomCode,
         hostName: state.hostName,
         gameId: state.gameId,
+        gameKind: meta ? meta.kind : 'trivia',
         gameTitle: meta ? meta.title : '',
         gameIcon: meta ? meta.icon : '🎲',
+        difficulty: state.difficulty,
         roomStatus: state.roomStatus,
         candidates: getMlCandidates(),
         ts: Date.now(),
         players: Object.values(state.players).map(p => ({
-          id: p.id, name: p.name, avatar: p.avatar, color: p.color, score: p.score, online: p.online, isBot: !!p.isBot
+          id: p.id, name: p.name, avatar: p.avatar, color: p.color, score: p.score, streak: p.streak || 0, online: p.online, isBot: !!p.isBot, isHost: !!p.isHost
         }))
       };
       if (state.roomStatus === 'playing') {
-        if (state.gameId === 'whos_most_likely') {
+        if (meta && meta.kind === 'ml') {
           const deck = state.ml.deck;
           const { leaders, maxVotes, totalVotes, sorted } = getMlResults();
           snap.ml = {
@@ -685,21 +582,26 @@
             sorted: state.ml.revealed ? sorted : []
           };
         } else {
-          const qs = getQuestions(state.gameId);
-          const qObj = qs[state.trivia.index] || qs[0];
-          snap.trivia = {
-            index: state.trivia.index,
-            total: qs.length,
-            q: qObj.q,
-            opts: qObj.opts,
-            svg: qObj.svg || null,
-            revealed: state.trivia.revealed,
-            ans: state.trivia.revealed ? qObj.ans : null,
-            fact: state.trivia.revealed ? qObj.fact : '',
-            timerLeft: state.trivia.timerLeft,
-            timerMax: state.trivia.timerMax,
-            lockedIds: Object.keys(state.trivia.answers)
-          };
+          const qObj = state.trivia.deck[state.trivia.index];
+          if (qObj) {
+            const isFinal = state.trivia.index === state.trivia.deck.length - 1;
+            snap.trivia = {
+              index: state.trivia.index,
+              total: state.trivia.deck.length,
+              q: qObj.q,
+              opts: qObj.opts,
+              diff: qObj.diff || 'medium',
+              svg: qObj.svg || null,
+              isFinal,
+              revealed: state.trivia.revealed,
+              ans: state.trivia.revealed ? qObj.ans : null,
+              majorityWinners: state.trivia.revealed ? (qObj.majorityWinners || []) : [],
+              fact: state.trivia.revealed ? (qObj.fact || '') : '',
+              timerLeft: state.trivia.timerLeft,
+              timerMax: state.trivia.timerMax,
+              lockedIds: Object.keys(state.trivia.answers)
+            };
+          }
         }
       }
       return snap;
@@ -710,10 +612,7 @@
       if (hostHeartbeatTimer) { clearInterval(hostHeartbeatTimer); hostHeartbeatTimer = null; }
       if (joinRetryTimer) { clearInterval(joinRetryTimer); joinRetryTimer = null; }
       if (joinFailoverTimer) { clearTimeout(joinFailoverTimer); joinFailoverTimer = null; }
-      if (mqttClient) {
-        try { mqttClient.end(true); } catch (e) {}
-        mqttClient = null;
-      }
+      if (mqttClient) { try { mqttClient.end(true); } catch (e) {} mqttClient = null; }
       netStatus = 'idle';
       netLabel = '';
     }
@@ -744,13 +643,12 @@
           if (onAllFailed) onAllFailed();
           return;
         }
-
         let settled = false;
         const client = mqtt.connect(broker.url, {
           clientId: 'dmv_' + Math.random().toString(16).slice(2, 10) + '_' + Date.now().toString(36).slice(-3),
           clean: true,
           connectTimeout: 4500,
-          reconnectPeriod: 0, // we manage failover ourselves during initial connect
+          reconnectPeriod: 0,
           keepalive: 30
         });
         mqttClient = client;
@@ -767,7 +665,6 @@
           if (settled) return;
           settled = true;
           clearTimeout(brokerAttemptTimer); brokerAttemptTimer = null;
-          // Once connected, enable automatic reconnect on the working broker
           client.options.reconnectPeriod = 2500;
           netStatus = 'ready';
           netLabel = `Live Online (${broker.name})`;
@@ -810,12 +707,11 @@
       openMqttBroker(0, (client) => {
         client.subscribe(tPlayer(code), { qos: 0 }, () => {
           publishHostState();
-          // Keep retained state fresh every 15 seconds so joining players always know room is live
           if (hostHeartbeatTimer) clearInterval(hostHeartbeatTimer);
           hostHeartbeatTimer = setInterval(() => {
             if (state.role === 'host' && state.roomCode === code) publishHostState();
           }, 15000);
-          render(); // Refresh QR code with active server index
+          render();
         });
       }, () => {
         showToast('Online servers unreachable — local same-device sync only.');
@@ -873,8 +769,10 @@
           avatar: msg.avatar || (state.players[pid]?.avatar || AVATARS[0]),
           color: msg.color || (state.players[pid]?.color || PLAYER_COLORS[Object.keys(state.players).length % PLAYER_COLORS.length]),
           score: state.players[pid] ? state.players[pid].score : 0,
+          streak: state.players[pid] ? (state.players[pid].streak || 0) : 0,
           online: true,
-          isBot: false
+          isBot: false,
+          isHost: false
         };
         if (isNew) {
           sfx.join();
@@ -893,7 +791,8 @@
       } else if (msg.type === 'SUBMIT_TRIVIA') {
         if (state.roomStatus !== 'playing' || state.trivia.revealed) return;
         if (msg.qIndex !== state.trivia.index) return;
-        state.trivia.answers[msg.playerId] = { opt: Number(msg.opt), timeLeft: state.trivia.timerLeft };
+        const elapsedMs = Math.max(150, Date.now() - state.trivia.questionStartMs);
+        state.trivia.answers[msg.playerId] = { opt: Number(msg.opt), elapsedMs, timeLeft: state.trivia.timerLeft };
         sfx.pop();
         render();
         publishHostState();
@@ -908,8 +807,15 @@
         render();
         publishHostState();
       } else if (msg.type === 'REACTION' && msg.emoji) {
-        spawnEmoji(msg.emoji, 5, msg.name || '');
-        publishHostEvent({ type: 'REACTION', emoji: msg.emoji, name: msg.name || '' });
+        // Server/Host-side anti-spam cooldown per sender!
+        const key = String(msg.playerId || msg.name || 'anon');
+        const now = Date.now();
+        if (hostEmoteTracker[key] && (now - hostEmoteTracker[key] < EMOTE_COOLDOWN_MS - 300)) {
+          return; // Throttled!
+        }
+        hostEmoteTracker[key] = now;
+        spawnEmoji(msg.emoji, 4, msg.name || '');
+        publishHostEvent({ type: 'REACTION', emoji: msg.emoji, name: msg.name || '', senderKey: key });
       }
     }
 
@@ -921,10 +827,11 @@
         return;
       }
       if (msg.type === 'COUNTDOWN') {
-        runCountdown(msg.seconds || 3, msg.badge || 'GET READY!', msg.subtitle || 'Game starting...', null);
+        runCountdown(msg.seconds || 3, msg.badge || 'GET READY!', msg.subtitle || 'Next up...', null);
         return;
       }
       if (msg.type === 'REACTION' && msg.emoji) {
+        if (msg.senderKey && msg.senderKey === state.player.id) return; // already spawned locally
         spawnEmoji(msg.emoji, 4, msg.name || '');
         return;
       }
@@ -936,14 +843,9 @@
       }
       if (msg.type === 'SYNC' && msg.snapshot) {
         const next = msg.snapshot;
-        // Ignore stale retained messages older than 2 minutes if we aren't listed yet
         const iAmInList = (next.players || []).some(p => p.id === state.player.id);
-        if (isRetainedState && !iAmInList && next.ts && (Date.now() - next.ts > 120000)) {
-          return;
-        }
-        // Only mark fully connected once the host has acknowledged us OR room is live & fresh
+        if (isRetainedState && !iAmInList && next.ts && (Date.now() - next.ts > 120000)) return;
         if (state.player.status === 'connecting' && !iAmInList) {
-          // Room exists! Immediately re-send JOIN so the host adds us right away
           sendToHost({
             type: 'JOIN',
             playerId: state.player.id,
@@ -955,7 +857,6 @@
           render();
           return;
         }
-
         if (joinRetryTimer) { clearInterval(joinRetryTimer); joinRetryTimer = null; }
         if (joinFailoverTimer) { clearTimeout(joinFailoverTimer); joinFailoverTimer = null; }
 
@@ -967,11 +868,16 @@
           state.player.statusDetail = '';
           sfx.join();
         }
+        // Reset 50/50 lifeline when a brand new game starts
+        if (prev?.roomStatus === 'lobby' && next.roomStatus === 'playing') {
+          state.player.used5050 = false;
+        }
         const prevKey = prev ? `${prev.roomStatus}:${prev.trivia?.index ?? prev.ml?.index ?? ''}` : '';
         const nextKey = `${next.roomStatus}:${next.trivia?.index ?? next.ml?.index ?? ''}`;
         if (prevKey !== nextKey) {
           state.player.submitted = null;
           state.player.lastFeedback = null;
+          state.player.eliminatedOpts = [];
         }
         if (next.roomStatus === 'lobby') state.screen = 'player_lobby';
         else if (next.roomStatus === 'playing' || next.roomStatus === 'finished') state.screen = 'player_game';
@@ -979,7 +885,6 @@
       }
     }
 
-    // Same-browser multi-tab BroadcastChannel support
     if (bc) {
       bc.onmessage = (ev) => {
         const d = ev.data;
@@ -1002,7 +907,6 @@
         render();
         return;
       }
-
       const bIdx = brokerOrder[pos];
       state.player.statusDetail = pos === 0 ? `Connecting to Room ${code}...` : `Checking backup server (${BROKERS[bIdx].name})...`;
       render();
@@ -1042,7 +946,6 @@
         state.player.errorMsg = 'Please enter your name first!';
         render(); return;
       }
-
       teardownNetwork();
       state.role = 'player';
       state.player.roomInput = code;
@@ -1051,9 +954,9 @@
       state.player.statusDetail = `Connecting to Room ${code}...`;
       state.player.errorMsg = '';
       try {
-        localStorage.setItem('dmv_pname_v4', name);
-        localStorage.setItem('dmv_pavatar_v4', state.player.avatar);
-        localStorage.setItem('dmv_pcolor_v4', state.player.color);
+        localStorage.setItem('dmv_pname_v5', name);
+        localStorage.setItem('dmv_pavatar_v5', state.player.avatar);
+        localStorage.setItem('dmv_pcolor_v5', state.player.color);
       } catch (e) {}
       render();
 
@@ -1064,13 +967,9 @@
         avatar: state.player.avatar,
         color: state.player.color
       };
-
-      // Instant same-browser tab check
       if (bc) {
         try { bc.postMessage({ roomCode: code, from: 'player', payload: joinPayload }); } catch (e) {}
       }
-
-      // Build broker search order (prioritize ?s= from QR code if present)
       const pref = Number.isInteger(state.player.preferredServer) ? state.player.preferredServer : 0;
       const order = [pref, ...BROKERS.map((_, i) => i).filter(i => i !== pref)];
       attemptPlayerJoinOnBroker(code, joinPayload, order, 0);
@@ -1091,7 +990,6 @@
       render();
     }
 
-    // Re-sync cleanly when a mobile user unlocks their phone or switches back to the browser
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState !== 'visible') return;
       if (state.role === 'host' && state.roomCode) {
@@ -1109,16 +1007,65 @@
     });
 
     // =========================================================================
-    // 5. HELPERS (QR, TIMERS, CONFETTI, REACTIONS)
+    // 5. HELPERS (EMOTE COOLDOWN, DECK BUILDER, TIMERS, QR, CONFETTI)
     // =========================================================================
     function getMode(id) { return GAME_MODES.find(m => m.id === id) || null; }
-    function getQuestions(id) {
+    function getRawPool(id) {
       if (id === 'culture_dmv') return CULTURE_DMV_QUESTIONS;
       if (id === 'music_round') return MUSIC_QUESTIONS;
       if (id === 'logo_round') return LOGO_QUESTIONS;
       if (id === 'fun_facts') return BLITZ_QUESTIONS;
+      if (id === 'majority_rules') return MAJORITY_QUESTIONS;
       return [];
     }
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function buildGameDeck(gameId, difficulty, length) {
+      const pool = getRawPool(gameId);
+      const mode = getMode(gameId);
+      if (mode.kind === 'majority') {
+        return shuffleArray(pool).slice(0, Math.min(length, pool.length)).map(x => ({ ...x }));
+      }
+      // Filter/prioritize by difficulty mode
+      let primary = [];
+      let secondary = [];
+      if (difficulty === 'easy') {
+        primary = shuffleArray(pool.filter(q => q.diff === 'easy' || q.diff === 'medium'));
+        secondary = shuffleArray(pool.filter(q => q.diff === 'hard'));
+      } else if (difficulty === 'hard') {
+        primary = shuffleArray(pool.filter(q => q.diff === 'hard' || q.diff === 'medium'));
+        secondary = shuffleArray(pool.filter(q => q.diff === 'easy'));
+      } else {
+        // Balanced mix: shuffle within each tier and interleave
+        const e = shuffleArray(pool.filter(q => q.diff === 'easy'));
+        const m = shuffleArray(pool.filter(q => q.diff === 'medium'));
+        const h = shuffleArray(pool.filter(q => q.diff === 'hard'));
+        const maxLen = Math.max(e.length, m.length, h.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (e[i]) primary.push(e[i]);
+          if (m[i]) primary.push(m[i]);
+          if (h[i]) primary.push(h[i]);
+        }
+      }
+      const combined = [...primary, ...secondary];
+      const count = length === 999 ? combined.length : Math.min(length, combined.length);
+      return combined.slice(0, count).map(q => ({ ...q }));
+    }
+
+    function getTimeForQuestion(qObj, mode, difficulty) {
+      if (mode.kind === 'majority') return Math.max(12, mode.timerSec + DIFFICULTY_MODES[difficulty].timeDelta);
+      const qMeta = QUESTION_DIFF_META[qObj.diff || 'medium'] || QUESTION_DIFF_META.medium;
+      const blitzAdjust = mode.id === 'fun_facts' ? -4 : 0;
+      const diffDelta = DIFFICULTY_MODES[difficulty]?.timeDelta || 0;
+      return Math.max(10, qMeta.baseTime + blitzAdjust + diffDelta);
+    }
+
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     }
@@ -1174,31 +1121,61 @@
     function fireConfetti(level = 1) {
       if (typeof confetti !== 'function') return;
       const colors = ['#FF5A5F', '#F59E0B', '#0D9488', '#7C3AED', '#FBBF24'];
-      if (level === 1) {
-        confetti({ particleCount: 65, spread: 72, origin: { y: 0.65 }, colors });
-      } else {
+      if (level === 1) confetti({ particleCount: 65, spread: 72, origin: { y: 0.65 }, colors });
+      else {
         confetti({ particleCount: 95, angle: 60, spread: 65, origin: { x: 0.08, y: 0.7 }, colors });
         confetti({ particleCount: 95, angle: 120, spread: 65, origin: { x: 0.92, y: 0.7 }, colors });
       }
     }
 
-    function spawnEmoji(emoji, count = 5, sender = '') {
+    // Emote Cooldown & Anti-Spam Manager
+    function updateEmoteCooldownUI() {
+      const label = document.getElementById('reactLabel');
+      const btns = document.querySelectorAll('.reaction-btn');
+      const remMs = Math.max(0, localEmoteUntil - Date.now());
+      if (remMs > 0) {
+        const sec = Math.ceil(remMs / 1000);
+        if (label) {
+          label.textContent = `⏳ ${sec}s`;
+          label.className = 'text-[11px] font-extrabold uppercase tracking-wider text-coral-500 pl-2 min-w-[54px] tabular-nums';
+        }
+        btns.forEach(b => b.disabled = true);
+      } else {
+        if (label) {
+          label.textContent = 'React';
+          label.className = 'text-[11px] font-extrabold uppercase tracking-wider text-ink-500 pl-2 min-w-[54px]';
+        }
+        btns.forEach(b => b.disabled = false);
+        if (localEmoteInterval) { clearInterval(localEmoteInterval); localEmoteInterval = null; }
+      }
+    }
+
+    function startEmoteCooldown() {
+      localEmoteUntil = Date.now() + EMOTE_COOLDOWN_MS;
+      updateEmoteCooldownUI();
+      if (localEmoteInterval) clearInterval(localEmoteInterval);
+      localEmoteInterval = setInterval(updateEmoteCooldownUI, 250);
+    }
+
+    function spawnEmoji(emoji, count = 4, sender = '') {
       const layer = document.getElementById('reactionLayer');
       if (!layer) return;
+      // Cap total active floating emojis on screen so it never gets overwhelming
+      while (layer.children.length > 24) layer.removeChild(layer.firstChild);
       sfx.react();
       for (let i = 0; i < count; i++) {
         const el = document.createElement('span');
         el.className = 'floating-emoji';
         el.innerHTML = (sender && i === 0) ? `${emoji}<span class="reaction-tag">${escapeHtml(sender)}</span>` : emoji;
         el.style.left = (10 + Math.random() * 80) + '%';
-        el.style.fontSize = (2 + Math.random() * 1.4) + 'rem';
-        el.style.animationDelay = (i * 0.07) + 's';
-        el.style.setProperty('--dur', (2.2 + Math.random() * 0.9) + 's');
+        el.style.fontSize = (2 + Math.random() * 1.2) + 'rem';
+        el.style.animationDelay = (i * 0.08) + 's';
+        el.style.setProperty('--dur', (2.1 + Math.random() * 0.8) + 's');
         el.style.setProperty('--dx1', (Math.random() * 60 - 30) + 'px');
         el.style.setProperty('--dx2', (Math.random() * 90 - 45) + 'px');
         el.style.setProperty('--dx3', (Math.random() * 60 - 30) + 'px');
         layer.appendChild(el);
-        setTimeout(() => el.remove(), 3300);
+        setTimeout(() => el.remove(), 3100);
       }
     }
 
@@ -1213,7 +1190,7 @@
       const step = (val) => {
         num.textContent = val;
         num.style.animation = 'none'; void num.offsetHeight;
-        num.style.animation = 'popBounce 0.75s cubic-bezier(0.18, 1.45, 0.32, 1) both';
+        num.style.animation = 'popBounce 0.72s cubic-bezier(0.18, 1.45, 0.32, 1) both';
         if (val === 'GO!') sfx.reveal(); else sfx.tick(val <= 1);
       };
       step(left);
@@ -1306,12 +1283,10 @@
       state.roomCode = generateRoomCode();
       state.roomStatus = 'lobby';
       state.players = {};
+      state.difficulty = 'medium';
+      state.roundLength = mode.kind === 'ml' ? 10 : 12;
       state.screen = 'host_lobby';
-      if (gameId === 'whos_most_likely') {
-        state.ml = { questionCount: 10, shuffle: true, deck: [], index: 0, revealed: false, timerLeft: mode.timerSec, timerMax: mode.timerSec, timerRunning: false, votes: {}, voterMap: {} };
-      } else {
-        state.trivia = { index: 0, total: getQuestions(gameId).length, revealed: false, timerLeft: mode.timerSec, timerMax: mode.timerSec, timerRunning: false, answers: {} };
-      }
+      syncHostPlayerEntry();
       startHostNetwork(state.roomCode);
       render();
     }
@@ -1325,8 +1300,10 @@
         avatar: AVATARS[(n + 1) % AVATARS.length],
         color: PLAYER_COLORS[(n - 1) % PLAYER_COLORS.length],
         score: 0,
+        streak: 0,
         online: true,
-        isBot: true
+        isBot: true,
+        isHost: false
       };
       sfx.join();
       render();
@@ -1336,59 +1313,80 @@
     function simulateBotSubmissions() {
       const bots = Object.values(state.players).filter(p => p.isBot);
       if (!bots.length) return;
+      const mode = getMode(state.gameId);
       bots.forEach((bot, i) => {
         setTimeout(() => {
           if (state.roomStatus !== 'playing') return;
-          if (state.gameId === 'whos_most_likely' && !state.ml.revealed) {
+          if (mode.kind === 'ml' && !state.ml.revealed) {
             const cands = getMlCandidates();
             if (!cands.length) return;
             const pick = cands[Math.floor(Math.random() * cands.length)];
             handleHostReceive({ type: 'SUBMIT_ML', playerId: bot.id, qIndex: state.ml.index, target: pick });
-          } else if (state.gameId !== 'whos_most_likely' && !state.trivia.revealed) {
-            const qs = getQuestions(state.gameId);
-            const qObj = qs[state.trivia.index];
-            const pick = Math.random() < 0.65 ? qObj.ans : Math.floor(Math.random() * 4);
+          } else if (mode.kind !== 'ml' && !state.trivia.revealed) {
+            const qObj = state.trivia.deck[state.trivia.index];
+            if (!qObj) return;
+            const pick = mode.kind === 'majority'
+              ? Math.floor(Math.random() * qObj.opts.length)
+              : (Math.random() < 0.62 ? qObj.ans : Math.floor(Math.random() * qObj.opts.length));
             handleHostReceive({ type: 'SUBMIT_TRIVIA', playerId: bot.id, qIndex: state.trivia.index, opt: pick });
           }
-        }, 1200 + i * 700);
+        }, 1400 + i * 900);
       });
     }
 
-    function startHostedGame() {
+    function launchQuestionWithCooldown(isFirst = false) {
       const mode = getMode(state.gameId);
-      sfx.pop();
-      publishHostEvent({ type: 'COUNTDOWN', seconds: 3, badge: `${mode.icon} ${mode.title}`, subtitle: 'Phones ready — game starting!' });
-      runCountdown(3, `${mode.icon} ${mode.title}`, 'Phones ready — game starting!', () => {
+      stopTimer();
+      const idx = mode.kind === 'ml' ? state.ml.index : state.trivia.index;
+      const total = mode.kind === 'ml' ? state.ml.deck.length : state.trivia.deck.length;
+      const isFinal = (idx === total - 1) && mode.kind === 'trivia';
+      const badge = isFinal ? '🔥 FINAL QUESTION • 2X POINTS!' : (isFirst ? `${mode.icon} ${mode.title}` : `NEXT UP • ${idx + 1} / ${total}`);
+      const subtitle = isFinal ? 'Double points on the line!' : (isFirst ? 'Phones ready — get set!' : 'Get ready for the next one!');
+
+      publishHostEvent({ type: 'COUNTDOWN', seconds: 3, badge, subtitle });
+      runCountdown(3, badge, subtitle, () => {
         state.roomStatus = 'playing';
         state.screen = 'host_game';
-        if (state.gameId === 'whos_most_likely') {
-          let pool = [...MOST_LIKELY_QUESTIONS];
-          if (state.ml.shuffle) {
-            for (let i = pool.length - 1; i > 0; i--) {
-              const j = Math.floor(Math.random() * (i + 1));
-              [pool[i], pool[j]] = [pool[j], pool[i]];
-            }
-          }
-          state.ml.deck = pool.slice(0, state.ml.questionCount);
-          state.ml.index = 0;
+        if (mode.kind === 'ml') {
           state.ml.votes = {};
           state.ml.voterMap = {};
           state.ml.revealed = false;
-          state.ml.timerLeft = mode.timerSec;
-          state.ml.timerMax = mode.timerSec;
+          state.ml.timerMax = Math.max(15, mode.timerSec + (DIFFICULTY_MODES[state.difficulty]?.timeDelta || 0));
+          state.ml.timerLeft = state.ml.timerMax;
           startTimer('ml');
         } else {
-          state.trivia.index = 0;
+          const qObj = state.trivia.deck[state.trivia.index];
           state.trivia.revealed = false;
           state.trivia.answers = {};
-          state.trivia.timerLeft = mode.timerSec;
-          state.trivia.timerMax = mode.timerSec;
+          state.trivia.lastFastest = null;
+          state.trivia.hostEliminated = [];
+          state.trivia.timerMax = getTimeForQuestion(qObj, mode, state.difficulty);
+          state.trivia.timerLeft = state.trivia.timerMax;
+          state.trivia.questionStartMs = Date.now();
           startTimer('trivia');
         }
         render();
         publishHostState();
         simulateBotSubmissions();
       });
+    }
+
+    function startHostedGame() {
+      const mode = getMode(state.gameId);
+      sfx.pop();
+      // Reset per-game streaks & host 50/50
+      Object.values(state.players).forEach(p => { p.streak = 0; });
+      state.trivia.hostUsed5050 = false;
+
+      if (mode.kind === 'ml') {
+        let pool = state.ml.shuffle ? shuffleArray(MOST_LIKELY_QUESTIONS) : [...MOST_LIKELY_QUESTIONS];
+        state.ml.deck = pool.slice(0, Math.min(state.roundLength, pool.length));
+        state.ml.index = 0;
+      } else {
+        state.trivia.deck = buildGameDeck(state.gameId, state.difficulty, state.roundLength);
+        state.trivia.index = 0;
+      }
+      launchQuestionWithCooldown(true);
     }
 
     function stopGameToLobby() {
@@ -1421,21 +1419,72 @@
       if (state.trivia.revealed) return;
       stopTimer();
       state.trivia.revealed = true;
-      const qs = getQuestions(state.gameId);
-      const qObj = qs[state.trivia.index];
+      const mode = getMode(state.gameId);
+      const qObj = state.trivia.deck[state.trivia.index];
+      const isFinal = state.trivia.index === state.trivia.deck.length - 1;
 
-      Object.entries(state.trivia.answers).forEach(([pid, ansObj]) => {
-        const p = state.players[pid];
-        if (!p) return;
-        const correct = ansObj.opt === qObj.ans;
-        const speedBonus = correct ? Math.round((ansObj.timeLeft / state.trivia.timerMax) * 50) : 0;
-        const delta = correct ? (100 + speedBonus) : 0;
-        p.score += delta;
+      if (mode.kind === 'majority') {
+        // Count votes per option
+        const counts = qObj.opts.map(() => 0);
+        Object.values(state.trivia.answers).forEach(a => { if (counts[a.opt] !== undefined) counts[a.opt]++; });
+        const maxCount = Math.max(...counts);
+        const winners = maxCount > 0 ? counts.map((c, i) => c === maxCount ? i : -1).filter(i => i >= 0) : [];
+        qObj.majorityWinners = winners;
 
-        if (!p.isBot) {
-          publishHostEvent({ type: 'FEEDBACK', targetPlayerId: pid, correct, delta, correctText: qObj.opts[qObj.ans] });
-        }
-      });
+        Object.entries(state.trivia.answers).forEach(([pid, ansObj]) => {
+          const p = state.players[pid];
+          if (!p) return;
+          const matched = winners.includes(ansObj.opt);
+          const speedRatio = Math.max(0, Math.min(1, 1 - (ansObj.elapsedMs / (state.trivia.timerMax * 1000))));
+          const delta = matched ? Math.round(120 + speedRatio * 80) : 0;
+          if (matched) { p.score += delta; p.streak = (p.streak || 0) + 1; } else { p.streak = 0; }
+          if (!p.isBot && !p.isHost) {
+            publishHostEvent({ type: 'FEEDBACK', targetPlayerId: pid, correct: matched, delta, streak: p.streak, correctText: winners.map(w => qObj.opts[w]).join(' / ') || 'No votes' });
+          }
+        });
+      } else {
+        const qMeta = QUESTION_DIFF_META[qObj.diff || 'medium'] || QUESTION_DIFF_META.medium;
+        const diffMult = DIFFICULTY_MODES[state.difficulty]?.mult || 1.0;
+        const finalMult = isFinal ? 2.0 : 1.0;
+        let fastest = null;
+
+        Object.values(state.players).forEach(p => {
+          const ansObj = state.trivia.answers[p.id];
+          if (!ansObj) { p.streak = 0; return; }
+          const correct = ansObj.opt === qObj.ans;
+          if (correct) {
+            p.streak = (p.streak || 0) + 1;
+            const totalMs = state.trivia.timerMax * 1000;
+            const speedRatio = Math.max(0, Math.min(1, 1 - (ansObj.elapsedMs / totalMs)));
+            const speedBonus = Math.round(qMeta.speedMax * speedRatio);
+            const streakBonus = p.streak >= 2 ? (p.streak - 1) * 25 : 0;
+            const delta = Math.round((qMeta.basePts + speedBonus + streakBonus) * diffMult * finalMult);
+            p.score += delta;
+
+            if (!fastest || ansObj.elapsedMs < fastest.elapsedMs) {
+              fastest = { name: p.name, avatar: p.avatar, elapsedMs: ansObj.elapsedMs, sec: (ansObj.elapsedMs / 1000).toFixed(1) };
+            }
+            if (!p.isBot && !p.isHost) {
+              publishHostEvent({
+                type: 'FEEDBACK',
+                targetPlayerId: p.id,
+                correct: true,
+                delta,
+                speedBonus: Math.round(speedBonus * diffMult * finalMult),
+                streak: p.streak,
+                sec: (ansObj.elapsedMs / 1000).toFixed(1),
+                correctText: qObj.opts[qObj.ans]
+              });
+            }
+          } else {
+            p.streak = 0;
+            if (!p.isBot && !p.isHost) {
+              publishHostEvent({ type: 'FEEDBACK', targetPlayerId: p.id, correct: false, delta: 0, streak: 0, correctText: qObj.opts[qObj.ans] });
+            }
+          }
+        });
+        state.trivia.lastFastest = fastest;
+      }
 
       sfx.reveal();
       fireConfetti(2);
@@ -1444,10 +1493,9 @@
     }
 
     function nextTriviaQuestion() {
-      const qs = getQuestions(state.gameId);
       sfx.pop();
       stopTimer();
-      if (state.trivia.index >= qs.length - 1) {
+      if (state.trivia.index >= state.trivia.deck.length - 1) {
         state.roomStatus = 'finished';
         state.screen = 'host_summary';
         sfx.win();
@@ -1457,13 +1505,8 @@
         return;
       }
       state.trivia.index++;
-      state.trivia.revealed = false;
-      state.trivia.answers = {};
-      state.trivia.timerLeft = state.trivia.timerMax;
-      startTimer('trivia');
-      render();
-      publishHostState();
-      simulateBotSubmissions();
+      // 3-second cooldown before the next question!
+      launchQuestionWithCooldown(false);
     }
 
     function getMlResults() {
@@ -1504,14 +1547,8 @@
         return;
       }
       state.ml.index++;
-      state.ml.votes = {};
-      state.ml.voterMap = {};
-      state.ml.revealed = false;
-      state.ml.timerLeft = state.ml.timerMax;
-      startTimer('ml');
-      render();
-      publishHostState();
-      simulateBotSubmissions();
+      // 3-second cooldown before the next prompt!
+      launchQuestionWithCooldown(false);
     }
 
     function updateNetworkBadge() {
@@ -1548,6 +1585,7 @@
         codeEl.textContent = state.role === 'host' ? state.roomCode : state.player.roomInput;
         sub.textContent = state.role === 'host' ? `Hosting • ${getMode(state.gameId)?.title || ''}` : `Playing as ${state.player.name}`;
         reactBar.classList.remove('hidden');
+        updateEmoteCooldownUI();
       } else {
         pill.classList.add('hidden'); pill.classList.remove('flex');
         sub.textContent = 'Online Party Hub';
@@ -1562,7 +1600,10 @@
       if (state.screen === 'home') root.innerHTML = renderHome();
       else if (state.screen === 'host_pick') root.innerHTML = renderHostPick();
       else if (state.screen === 'host_lobby') { root.innerHTML = renderHostLobby(); updateNetworkBadge(); }
-      else if (state.screen === 'host_game') root.innerHTML = state.gameId === 'whos_most_likely' ? renderHostMostLikely() : renderHostTrivia();
+      else if (state.screen === 'host_game') {
+        const mode = getMode(state.gameId);
+        root.innerHTML = mode.kind === 'ml' ? renderHostMostLikely() : renderHostTrivia();
+      }
       else if (state.screen === 'host_summary') root.innerHTML = renderHostSummary();
       else if (state.screen === 'player_join') root.innerHTML = renderPlayerJoin();
       else if (state.screen === 'player_lobby') root.innerHTML = renderPlayerLobby();
@@ -1570,7 +1611,6 @@
       bindEvents();
     }
 
-    // --- SCREEN 1: CLEAN START SCREEN (NO QR CODE, NO ROOM CODE) ---
     function renderHome() {
       return `
         <div class="max-w-4xl mx-auto py-4 sm:py-8 stage-in space-y-8">
@@ -1582,7 +1622,7 @@
               Grab your phones.<br/>Let's play <span class="text-coral-500">together!</span>
             </h1>
             <p class="text-ink-700 text-base sm:text-lg font-medium leading-relaxed">
-              Put the Host screen up on the TV or laptop, create a lobby for any game mode, and let anyone join from wherever they are with a 4-letter code.
+              Host a live online lobby from any device—even play along as the Host! Friends and family join from anywhere with a 4-letter code.
             </p>
           </div>
 
@@ -1594,7 +1634,7 @@
                 </div>
                 <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink-900 mb-2">Host a Game</h2>
                 <p class="text-sm text-ink-700 font-medium leading-relaxed">
-                  Pick a game mode to open a live online lobby with a Room Code & QR code for the big screen.
+                  Pick a mode & difficulty to open a live online lobby with a Room Code & QR code. You can play too!
                 </p>
               </div>
               <div class="inline-flex items-center gap-2 font-extrabold text-coral-500 text-sm">
@@ -1621,7 +1661,7 @@
           </div>
 
           <div class="party-card-soft rounded-3xl p-5 sm:p-6">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-ink-500 mb-3 text-center">5 Built-In Game Modes</div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-ink-500 mb-3 text-center">6 Built-In Party Game Modes</div>
             <div class="flex flex-wrap justify-center gap-2.5">
               ${GAME_MODES.map(m => `
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl border-2 border-cream-200 bg-white text-xs sm:text-sm font-bold text-ink-900">
@@ -1634,7 +1674,6 @@
       `;
     }
 
-    // --- SCREEN 2: HOST PICKS GAME MODE ---
     function renderHostPick() {
       return `
         <div class="space-y-6 stage-in">
@@ -1674,12 +1713,11 @@
       `;
     }
 
-    // --- SCREEN 3: ACTIVE HOST LOBBY ---
     function renderHostLobby() {
       const mode = getMode(state.gameId);
       const playerList = Object.values(state.players);
-      const isMl = state.gameId === 'whos_most_likely';
-      const counts = [5, 10, 15, 20, 30, 50];
+      const isMl = mode.kind === 'ml';
+      const lengths = isMl ? [5, 10, 15, 25, 40, 60] : [8, 12, 16, 999];
 
       return `
         <div class="space-y-6 stage-in">
@@ -1689,6 +1727,7 @@
           </div>
 
           <div class="grid lg:grid-cols-12 gap-6 items-start">
+            <!-- Left: Room Code + QR -->
             <div class="lg:col-span-5 party-card rounded-3xl p-6 text-center space-y-4">
               <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold" style="background:${mode.bg}; color:${mode.color}">
                 <span>${mode.icon}</span> ${escapeHtml(mode.title)}
@@ -1710,58 +1749,92 @@
               </div>
             </div>
 
+            <!-- Right: Players + Host-Can-Play + Difficulty + Round Length -->
             <div class="lg:col-span-7 space-y-5">
-              <div class="party-card rounded-3xl p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <div>
-                    <h2 class="font-display text-2xl font-bold text-ink-900">Players in Lobby (${playerList.length})</h2>
-                    <p class="text-xs font-semibold text-ink-500">Players pop up here live from anywhere as soon as they join!</p>
-                  </div>
-                  <button id="addBotBtn" class="btn-3d btn-white px-3.5 py-2 rounded-xl text-xs font-extrabold text-tealpop-600">+ Add Demo Bot</button>
+              <div class="party-card rounded-3xl p-6 space-y-5">
+                <!-- Host Plays Too Bar -->
+                <div class="p-3.5 rounded-2xl bg-cream-100 border-2 border-cream-200 flex flex-wrap items-center justify-between gap-3">
+                  <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input id="hostPlaysToggle" type="checkbox" class="accent-coral-500 w-5 h-5" ${state.hostPlays ? 'checked' : ''} />
+                    <div>
+                      <div class="text-sm font-extrabold text-ink-900">Play as Host too!</div>
+                      <div class="text-[11px] font-semibold text-ink-500">Answer privately on this screen while still controlling Next/Reveal</div>
+                    </div>
+                  </label>
+                  ${state.hostPlays ? `
+                    <div class="flex items-center gap-2">
+                      <button id="cycleHostAvatarBtn" class="w-9 h-9 rounded-xl bg-white border-2 border-cream-300 text-lg hover:scale-105 transition" title="Change Host Avatar">${state.hostAvatar}</button>
+                      <input id="lobbyHostNameInp" type="text" maxlength="18" value="${escapeHtml(state.hostName)}" class="w-28 px-2.5 py-1.5 rounded-xl bg-white border-2 border-cream-300 font-bold text-xs text-ink-900 outline-none focus:border-coral-500" />
+                    </div>
+                  ` : ''}
                 </div>
 
-                ${playerList.length === 0 ? `
-                  <div class="rounded-2xl border-2 border-dashed border-cream-300 bg-cream-50 p-8 text-center">
-                    <div class="text-4xl mb-2">👋</div>
-                    <div class="font-display font-bold text-lg text-ink-900 mb-1">Waiting for players to join...</div>
-                    <p class="text-xs text-ink-500 max-w-sm mx-auto">Scan the QR code or share the Join Link so anyone can join with code <strong>${escapeHtml(state.roomCode)}</strong> — or tap <strong>+ Add Demo Bot</strong> to test solo!</p>
+                <!-- Players Grid -->
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h2 class="font-display text-2xl font-bold text-ink-900">Players in Lobby (${playerList.length})</h2>
+                    <button id="addBotBtn" class="btn-3d btn-white px-3 py-1.5 rounded-xl text-xs font-extrabold text-tealpop-600">+ Add Demo Bot</button>
                   </div>
-                ` : `
-                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    ${playerList.map((p, idx) => `
-                      <div class="pop-bounce rounded-2xl p-3 border-2 bg-cream-50 flex items-center gap-2.5" style="border-color:${p.color}55; animation-delay:${idx * 40}ms">
-                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 text-white shadow-sm" style="background:${p.color}">${p.avatar}</div>
-                        <div class="min-w-0 flex-1">
-                          <div class="font-extrabold text-sm text-ink-900 truncate">${escapeHtml(p.name)}</div>
-                          <div class="text-[10px] font-bold text-tealpop-600">${p.isBot ? '🤖 Demo Bot' : '● Ready'}</div>
+
+                  ${playerList.length === 0 ? `
+                    <div class="rounded-2xl border-2 border-dashed border-cream-300 bg-cream-50 p-6 text-center">
+                      <div class="text-3xl mb-1">👋</div>
+                      <div class="font-display font-bold text-base text-ink-900">Waiting for players to join...</div>
+                      <p class="text-xs text-ink-500 mt-1">Share code <strong>${escapeHtml(state.roomCode)}</strong> or enable <strong>Play as Host too</strong>!</p>
+                    </div>
+                  ` : `
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                      ${playerList.map((p, idx) => `
+                        <div class="pop-bounce rounded-2xl p-2.5 border-2 bg-cream-50 flex items-center gap-2.5" style="border-color:${p.color}55; animation-delay:${idx * 40}ms">
+                          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 text-white shadow-sm" style="background:${p.color}">${p.avatar}</div>
+                          <div class="min-w-0 flex-1">
+                            <div class="font-extrabold text-sm text-ink-900 truncate">${escapeHtml(p.name)}</div>
+                            <div class="text-[10px] font-bold text-tealpop-600">${p.isHost ? '⭐ Host' : p.isBot ? '🤖 Bot' : '● Ready'}</div>
+                          </div>
                         </div>
-                      </div>
+                      `).join('')}
+                    </div>
+                  `}
+                </div>
+
+                <!-- Game Mode Difficulty Picker -->
+                <div class="pt-4 border-t-2 border-cream-200">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-ink-500 mb-2">Game Difficulty</div>
+                  <div class="grid grid-cols-3 gap-2">
+                    ${Object.values(DIFFICULTY_MODES).map(d => `
+                      <button data-set-diff="${d.id}" class="btn-3d p-2.5 rounded-2xl border-2 text-left transition ${state.difficulty === d.id ? 'bg-ink-900 text-white border-ink-900' : 'bg-cream-50 text-ink-900 border-cream-300'}">
+                        <div class="font-display font-bold text-sm">${d.icon} ${d.label}</div>
+                        <div class="text-[10px] font-semibold mt-0.5 ${state.difficulty === d.id ? 'text-cream-200' : 'text-ink-500'}">${d.desc}</div>
+                      </button>
                     `).join('')}
                   </div>
-                `}
+                </div>
 
-                ${isMl ? `
-                  <div class="mt-5 pt-5 border-t-2 border-cream-200">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                      <span class="text-xs font-extrabold uppercase tracking-wider text-ink-500">Number of Prompts</span>
+                <!-- Round Length Picker -->
+                <div class="pt-4 border-t-2 border-cream-200">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-ink-500">${isMl ? 'Number of Prompts' : 'Questions This Round'}</span>
+                    ${isMl ? `
                       <label class="flex items-center gap-1.5 text-xs font-bold text-ink-700 cursor-pointer">
                         <input id="mlShuffleCheck" type="checkbox" class="accent-coral-500 w-4 h-4" ${state.ml.shuffle ? 'checked' : ''} />
                         Shuffle prompts
                       </label>
-                    </div>
-                    <div class="grid grid-cols-6 gap-2">
-                      ${counts.map(c => `
-                        <button data-ml-cnt="${c}" class="btn-3d py-2 rounded-xl font-display font-bold text-sm border-2 ${state.ml.questionCount === c ? 'bg-coral-500 text-white border-coral-600' : 'bg-cream-100 text-ink-900 border-cream-300'}">${c}</button>
-                      `).join('')}
-                    </div>
+                    ` : `<span class="text-[11px] font-bold text-coral-500">🔥 Final Q = 2× Points!</span>`}
                   </div>
-                ` : ''}
+                  <div class="grid ${isMl ? 'grid-cols-6' : 'grid-cols-4'} gap-2">
+                    ${lengths.map(c => `
+                      <button data-round-len="${c}" class="btn-3d py-2 rounded-xl font-display font-bold text-sm border-2 ${state.roundLength === c ? 'bg-coral-500 text-white border-coral-600' : 'bg-cream-100 text-ink-900 border-cream-300'}">
+                        ${c === 999 ? 'All' : c}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
 
-                <div class="mt-6 pt-5 border-t-2 border-cream-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="pt-4 border-t-2 border-cream-200 flex flex-wrap items-center justify-between gap-3">
                   <div class="text-xs font-bold text-ink-500">
-                    ${playerList.length === 0 ? 'Need at least 1 player (or Demo Bot) to start' : `${playerList.length} player${playerList.length === 1 ? '' : 's'} ready to roll!`}
+                    ${playerList.length === 0 ? 'Add at least 1 player to start' : `${playerList.length} player${playerList.length === 1 ? '' : 's'} ready!`}
                   </div>
-                  <button id="startHostedGameBtn" class="btn-3d btn-coral px-8 py-4 rounded-2xl font-display font-bold text-lg disabled:opacity-45 disabled:cursor-not-allowed" ${playerList.length === 0 ? 'disabled' : ''}>
+                  <button id="startHostedGameBtn" class="btn-3d btn-coral px-8 py-4 rounded-2xl font-display font-bold text-lg disabled:opacity-45" ${playerList.length === 0 ? 'disabled' : ''}>
                     🚀 Start Game
                   </button>
                 </div>
@@ -1772,28 +1845,34 @@
       `;
     }
 
-    // --- SCREEN 4A: HOST TRIVIA GAME ---
     function renderHostTrivia() {
       const mode = getMode(state.gameId);
-      const qs = getQuestions(state.gameId);
-      const qObj = qs[state.trivia.index];
+      const qObj = state.trivia.deck[state.trivia.index];
       const letters = ['A', 'B', 'C', 'D'];
       const playerList = Object.values(state.players);
       const answeredCount = Object.keys(state.trivia.answers).length;
+      const isFinal = state.trivia.index === state.trivia.deck.length - 1;
+      const qDiffMeta = QUESTION_DIFF_META[qObj.diff || 'medium'] || QUESTION_DIFF_META.medium;
+      const hostAnswered = state.hostPlays && state.trivia.answers[HOST_PLAYER_ID] !== undefined;
 
       return `
-        <div class="space-y-5 stage-in">
+        <div class="space-y-4 stage-in">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
               <button id="stopToLobbyBtn" class="btn-3d btn-white px-3.5 py-2 rounded-xl text-xs font-extrabold text-coral-600">⏹ Stop</button>
               <div>
-                <div class="text-xs font-extrabold uppercase tracking-wider" style="color:${mode.color}">${mode.icon} ${escapeHtml(mode.title)}</div>
-                <div class="font-display font-bold text-base text-ink-900">Question ${state.trivia.index + 1} of ${qs.length}</div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-extrabold uppercase tracking-wider" style="color:${mode.color}">${mode.icon} ${escapeHtml(mode.title)}</span>
+                  ${mode.kind === 'trivia' ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${qDiffMeta.badge}">${qDiffMeta.label} • ${state.trivia.timerMax}s</span>` : ''}
+                  ${isFinal && mode.kind === 'trivia' ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-coral-500 text-white animate-pulse">🔥 2X FINAL</span>` : ''}
+                </div>
+                <div class="font-display font-bold text-base text-ink-900">Question ${state.trivia.index + 1} of ${state.trivia.deck.length}</div>
               </div>
             </div>
             ${renderTimerWidget(state.trivia.timerLeft, state.trivia.timerMax, state.trivia.timerRunning)}
           </div>
 
+          <!-- Live Player Strip with Streaks -->
           <div class="party-card-soft rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               ${playerList.map(p => {
@@ -1802,6 +1881,7 @@
                   <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-2 text-xs font-extrabold transition ${locked ? 'bg-teal-50 border-tealpop-500 text-teal-800 scale-105' : 'bg-white border-cream-200 text-ink-700'}">
                     <span>${p.avatar}</span>
                     <span>${escapeHtml(p.name)}</span>
+                    ${p.streak >= 2 ? `<span class="text-coral-500">🔥${p.streak}</span>` : ''}
                     ${locked ? '<span>✅</span>' : ''}
                     <span class="text-amber-600 ml-0.5 tabular-nums">${p.score}</span>
                   </span>
@@ -1811,49 +1891,77 @@
             <span class="text-xs font-extrabold text-ink-500">${answeredCount}/${playerList.length} Locked In</span>
           </div>
 
-          <div class="party-card rounded-3xl p-6 sm:p-10">
-            ${qObj.svg ? `<div class="mb-6 flex justify-center pop-bounce">${qObj.svg}</div>` : ''}
-            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink-900 text-center leading-tight mb-8 max-w-4xl mx-auto">
+          <!-- Question Stage -->
+          <div class="party-card rounded-3xl p-6 sm:p-9">
+            ${qObj.svg ? `<div class="mb-5 flex justify-center pop-bounce">${qObj.svg}</div>` : ''}
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink-900 text-center leading-tight mb-6 max-w-4xl mx-auto">
               ${escapeHtml(qObj.q)}
             </h2>
+
+            ${state.hostPlays && !state.trivia.revealed ? `
+              <div class="flex flex-wrap items-center justify-center gap-2 mb-5">
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold ${hostAnswered ? 'bg-teal-50 border-2 border-tealpop-500 text-teal-800' : 'bg-amber-50 border-2 border-amber-300 text-amber-900'}">
+                  ${hostAnswered ? '🔒 Your Host pick is secretly locked in!' : '👆 Tap an answer below to lock in your Host pick (stays hidden on screen!)'}
+                </span>
+                ${mode.kind === 'trivia' && !state.trivia.hostUsed5050 ? `
+                  <button id="host5050Btn" class="btn-3d btn-berry px-3.5 py-1.5 rounded-full text-xs font-extrabold">⚡ Use 50/50</button>
+                ` : ''}
+              </div>
+            ` : ''}
 
             <div class="grid sm:grid-cols-2 gap-4">
               ${qObj.opts.map((opt, i) => {
                 let cls = `opt-${letters[i]}`;
+                const elim = !state.trivia.revealed && state.trivia.hostEliminated.includes(i);
+                const isWinner = state.trivia.revealed && (mode.kind === 'majority' ? (qObj.majorityWinners || []).includes(i) : i === qObj.ans);
                 if (state.trivia.revealed) {
-                  cls = i === qObj.ans ? 'opt-correct' : `${cls} opt-dim`;
+                  cls = isWinner ? 'opt-correct' : `${cls} opt-dim`;
+                } else if (elim) {
+                  cls = `${cls} opt-elim`;
                 }
                 const voters = state.trivia.revealed
                   ? playerList.filter(p => state.trivia.answers[p.id]?.opt === i)
                   : [];
+                const clickable = state.hostPlays && !state.trivia.revealed && !elim;
                 return `
-                  <div class="rounded-2xl border-2 px-5 py-4 flex items-center gap-4 font-bold text-base sm:text-lg transition ${cls}">
-                    <span class="w-10 h-10 rounded-xl flex items-center justify-center font-display font-bold text-lg shrink-0 ${state.trivia.revealed && i === qObj.ans ? 'bg-white text-emerald-700' : 'opt-badge-' + letters[i]}">${letters[i]}</span>
+                  <button ${clickable ? `data-host-pick="${i}"` : 'disabled'} class="w-full text-left rounded-2xl border-2 px-5 py-4 flex items-center gap-4 font-bold text-base sm:text-lg transition ${clickable ? 'btn-3d cursor-pointer' : 'cursor-default'} ${cls}">
+                    <span class="w-10 h-10 rounded-xl flex items-center justify-center font-display font-bold text-lg shrink-0 ${isWinner ? 'bg-white text-emerald-700' : 'opt-badge-' + letters[i]}">${letters[i]}</span>
                     <div class="flex-1 min-w-0">
                       <div>${escapeHtml(opt)}</div>
                       ${voters.length ? `<div class="flex flex-wrap gap-1 mt-1.5">${voters.map(v => `<span class="text-xs px-2 py-0.5 rounded-full bg-black/15 font-extrabold">${v.avatar} ${escapeHtml(v.name)}</span>`).join('')}</div>` : ''}
                     </div>
-                    ${state.trivia.revealed && i === qObj.ans ? '<span class="text-2xl">✓</span>' : ''}
-                  </div>
+                    ${isWinner ? '<span class="text-2xl">✓</span>' : ''}
+                  </button>
                 `;
               }).join('')}
             </div>
 
             ${state.trivia.revealed ? `
-              <div class="mt-6 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-center pop-bounce">
-                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-1">Fun Fact</div>
-                <p class="text-sm sm:text-base font-bold text-ink-900">${escapeHtml(qObj.fact)}</p>
+              <div class="mt-6 space-y-3 pop-bounce">
+                ${state.trivia.lastFastest ? `
+                  <div class="inline-flex mx-auto w-full justify-center">
+                    <span class="px-4 py-1.5 rounded-full bg-amber-100 border-2 border-amberpop-400 text-amber-950 text-xs sm:text-sm font-extrabold">
+                      ⚡ Fastest Correct: ${state.trivia.lastFastest.avatar} ${escapeHtml(state.trivia.lastFastest.name)} (${state.trivia.lastFastest.sec}s)
+                    </span>
+                  </div>
+                ` : ''}
+                ${qObj.fact ? `
+                  <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-center">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-1">Fun Fact</div>
+                    <p class="text-sm sm:text-base font-bold text-ink-900">${escapeHtml(qObj.fact)}</p>
+                  </div>
+                ` : ''}
               </div>
             ` : ''}
 
             <div class="mt-7 pt-5 border-t-2 border-cream-200 flex flex-wrap items-center justify-between gap-3">
-              <div class="text-xs font-bold text-ink-500">Players answer privately on their phones</div>
+              <div class="text-xs font-bold text-ink-500">Speed + difficulty + streaks boost points!</div>
               <div class="flex gap-3">
                 ${!state.trivia.revealed ? `
                   <button id="revealTriviaBtn" class="btn-3d btn-amber px-6 py-3 rounded-2xl font-display font-bold text-base">✨ Reveal Answer</button>
                 ` : `
                   <button id="nextTriviaBtn" class="btn-3d btn-coral px-7 py-3 rounded-2xl font-display font-bold text-base">
-                    ${state.trivia.index >= qs.length - 1 ? '🏆 Finish & Podium' : 'Next Question →'}
+                    ${state.trivia.index >= state.trivia.deck.length - 1 ? '🏆 Finish & Podium' : 'Next Question →'}
                   </button>
                 `}
               </div>
@@ -1863,13 +1971,13 @@
       `;
     }
 
-    // --- SCREEN 4B: HOST MOST LIKELY GAME ---
     function renderHostMostLikely() {
       const prompt = state.ml.deck[state.ml.index] || '';
       const playerList = Object.values(state.players);
       const candidates = getMlCandidates();
       const { leaders, maxVotes, totalVotes, sorted } = getMlResults();
       const votedCount = Object.keys(state.ml.voterMap).length;
+      const hostVoted = state.hostPlays && state.ml.voterMap[HOST_PLAYER_ID];
 
       return `
         <div class="space-y-5 stage-in">
@@ -1895,7 +2003,7 @@
                 `;
               }).join('')}
             </div>
-            <span class="text-xs font-extrabold text-ink-500">${votedCount}/${playerList.length} Phones Voted • ${totalVotes} Total</span>
+            <span class="text-xs font-extrabold text-ink-500">${votedCount}/${playerList.length} Voted • ${totalVotes} Total</span>
           </div>
 
           <div class="party-card rounded-3xl p-6 sm:p-10 text-center">
@@ -1938,21 +2046,17 @@
             <div class="party-card rounded-3xl p-5 sm:p-6">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
-                  <h3 class="font-display text-lg font-bold text-ink-900">Live Voting (Phones + Optional Quick Tap)</h3>
-                  <p class="text-xs text-ink-500 font-semibold">Phones vote privately, or tap any player name below to add a room vote.</p>
+                  <h3 class="font-display text-lg font-bold text-ink-900">${state.hostPlays ? 'Tap a Name to Cast Your Secret Host Vote' : 'Live Voting (Phones + Optional Quick Tap)'}</h3>
+                  <p class="text-xs text-ink-500 font-semibold">${hostVoted ? '🔒 Your Host vote is locked in (tap another name to change).' : 'All votes stay hidden until you click Reveal Winner!'}</p>
                 </div>
                 <button id="revealMlBtn" class="btn-3d btn-amber px-6 py-2.5 rounded-2xl font-display font-bold text-base">👑 Reveal Winner (${totalVotes})</button>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-                ${candidates.map(name => {
-                  const v = state.ml.votes[name] || 0;
-                  return `
-                    <button data-host-ml-vote="${escapeHtml(name)}" class="btn-3d rounded-2xl p-3 border-2 text-center transition ${v > 0 ? 'bg-rose-50 border-coral-500' : 'bg-cream-50 border-cream-200 hover:border-coral-500/50'}">
-                      <div class="font-extrabold text-sm text-ink-900 truncate">${escapeHtml(name)}</div>
-                      <div class="text-xs font-extrabold mt-0.5 ${v > 0 ? 'text-coral-600' : 'text-ink-500'}">${v} vote${v === 1 ? '' : 's'}</div>
-                    </button>
-                  `;
-                }).join('')}
+                ${candidates.map(name => `
+                  <button data-host-ml-vote="${escapeHtml(name)}" class="btn-3d rounded-2xl p-3.5 border-2 text-center transition bg-cream-50 border-cream-200 hover:border-coral-500">
+                    <div class="font-extrabold text-sm text-ink-900 truncate">${escapeHtml(name)}</div>
+                  </button>
+                `).join('')}
               </div>
             </div>
           `}
@@ -1960,9 +2064,9 @@
       `;
     }
 
-    // --- SCREEN 5: HOST SUMMARY PODIUM ---
     function renderHostSummary() {
-      const isMl = state.gameId === 'whos_most_likely';
+      const mode = getMode(state.gameId);
+      const isMl = mode.kind === 'ml';
       const sortedPlayers = Object.values(state.players).sort((a, b) => b.score - a.score);
       const sortedCrowns = Object.entries(state.mostLikelyWins).sort((a, b) => b[1] - a[1]);
 
@@ -2002,7 +2106,6 @@
       `;
     }
 
-    // --- SCREEN 6: PLAYER JOIN SCREEN (CLEAN PLACEHOLDER, NO FAMILY EXAMPLES) ---
     function renderPlayerJoin() {
       const p = state.player;
       return `
@@ -2048,11 +2151,11 @@
       `;
     }
 
-    // --- SCREEN 7: PLAYER WAITING IN LOBBY ---
     function renderPlayerLobby() {
       const p = state.player;
       const snap = p.snapshot;
       const players = snap?.players || [];
+      const diffObj = DIFFICULTY_MODES[snap?.difficulty || 'medium'];
 
       return `
         <div class="max-w-md mx-auto py-2 stage-in space-y-4">
@@ -2062,7 +2165,7 @@
             </div>
             <div class="text-5xl mb-2 crown-wiggle">${snap?.gameIcon || '🎲'}</div>
             <h2 class="font-display text-2xl font-bold text-ink-900">You're In, ${escapeHtml(p.name)}!</h2>
-            <p class="text-xs font-bold text-coral-500 uppercase tracking-wider mt-1">${escapeHtml(snap?.gameTitle || 'Game Night')}</p>
+            <p class="text-xs font-bold text-coral-500 uppercase tracking-wider mt-1">${escapeHtml(snap?.gameTitle || 'Game Night')} • ${diffObj.icon} ${diffObj.label}</p>
             <p class="text-sm text-ink-700 font-medium mt-2">Waiting for <strong>${escapeHtml(snap?.hostName || 'the host')}</strong> to press Start...</p>
 
             <div class="mt-5 p-4 rounded-2xl bg-cream-100 border-2 border-cream-200 text-left space-y-3">
@@ -2095,7 +2198,6 @@
       `;
     }
 
-    // --- SCREEN 8: PLAYER ACTIVE GAME CONTROLLER ---
     function renderPlayerGame() {
       const p = state.player;
       const snap = p.snapshot;
@@ -2103,6 +2205,7 @@
 
       const me = (snap.players || []).find(x => x.id === p.id);
       const myScore = me ? me.score : 0;
+      const myStreak = me ? (me.streak || 0) : 0;
 
       if (snap.roomStatus === 'finished') {
         return `
@@ -2117,7 +2220,7 @@
         `;
       }
 
-      if (snap.gameId === 'whos_most_likely' && snap.ml) {
+      if (snap.gameKind === 'ml' && snap.ml) {
         const m = snap.ml;
         if (m.revealed) {
           return `
@@ -2154,26 +2257,38 @@
       if (snap.trivia) {
         const t = snap.trivia;
         const letters = ['A', 'B', 'C', 'D'];
+        const qDiffMeta = QUESTION_DIFF_META[t.diff || 'medium'] || QUESTION_DIFF_META.medium;
+        const canUse5050 = snap.gameKind === 'trivia' && !p.used5050 && !t.revealed && p.submitted === null;
+
         return `
           <div class="max-w-md mx-auto space-y-4 stage-in">
             <div class="party-card-soft rounded-2xl px-4 py-2.5 flex justify-between items-center text-xs font-extrabold">
-              <span class="text-coral-500">${snap.gameIcon} Q${t.index + 1}/${t.total}</span>
-              <span class="text-tealpop-600">${p.avatar} ${myScore} pts</span>
+              <span class="text-coral-500">${snap.gameIcon} Q${t.index + 1}/${t.total} ${t.isFinal && snap.gameKind === 'trivia' ? '🔥2X' : ''}</span>
+              <span class="text-tealpop-600">${p.avatar} ${myScore} pts ${myStreak >= 2 ? `🔥${myStreak}` : ''}</span>
             </div>
             <div class="party-card rounded-3xl p-5">
-              ${t.svg ? `<div class="mb-4 max-w-[130px] mx-auto">${t.svg}</div>` : ''}
-              <h3 class="font-display text-lg font-bold text-ink-900 text-center mb-5 leading-snug">${escapeHtml(t.q)}</h3>
+              ${snap.gameKind === 'trivia' ? `
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${qDiffMeta.badge}">${qDiffMeta.label}</span>
+                  ${canUse5050 ? `<button id="player5050Btn" class="btn-3d btn-berry px-3 py-1 rounded-full text-[11px] font-extrabold">⚡ 50/50 Lifeline</button>` : ''}
+                </div>
+              ` : ''}
+              ${t.svg ? `<div class="mb-4 max-w-[140px] mx-auto">${t.svg}</div>` : ''}
+              <h3 class="font-display text-lg font-bold text-ink-900 text-center mb-4 leading-snug">${escapeHtml(t.q)}</h3>
               ${p.lastFeedback ? `
                 <div class="mb-4 p-3.5 rounded-2xl text-center font-extrabold text-sm pop-bounce ${p.lastFeedback.correct ? 'bg-emerald-50 border-2 border-emerald-300 text-emerald-800' : 'bg-rose-50 border-2 border-rose-200 text-coral-600'}">
-                  ${p.lastFeedback.correct ? `✅ Correct! +${p.lastFeedback.delta} pts` : `❌ Answer: ${escapeHtml(p.lastFeedback.correctText)}`}
+                  ${p.lastFeedback.correct
+                    ? `✅ +${p.lastFeedback.delta} pts${p.lastFeedback.sec ? ` • ⚡ ${p.lastFeedback.sec}s` : ''}${p.lastFeedback.streak >= 2 ? ` • 🔥 ${p.lastFeedback.streak} Streak` : ''}`
+                    : `❌ Answer: ${escapeHtml(p.lastFeedback.correctText)}`}
                 </div>
               ` : ''}
               <div class="space-y-2.5">
                 ${t.opts.map((opt, i) => {
                   const picked = p.submitted === i;
-                  const isRight = t.revealed && i === t.ans;
+                  const elim = !t.revealed && p.eliminatedOpts.includes(i);
+                  const isRight = t.revealed && (snap.gameKind === 'majority' ? (t.majorityWinners || []).includes(i) : i === t.ans);
                   return `
-                    <button data-p-opt="${i}" class="btn-3d w-full text-left px-4 py-3.5 rounded-2xl border-2 font-extrabold text-sm flex items-center gap-3 ${isRight ? 'opt-correct' : picked ? 'bg-ink-900 text-white border-ink-900' : 'opt-' + letters[i]}" ${t.revealed ? 'disabled' : ''}>
+                    <button data-p-opt="${i}" class="btn-3d w-full text-left px-4 py-3.5 rounded-2xl border-2 font-extrabold text-sm flex items-center gap-3 ${isRight ? 'opt-correct' : elim ? 'opt-elim bg-cream-100 border-cream-200' : picked ? 'bg-ink-900 text-white border-ink-900' : 'opt-' + letters[i]}" ${t.revealed || elim ? 'disabled' : ''}>
                       <span class="w-8 h-8 rounded-lg flex items-center justify-center font-display font-bold shrink-0 ${picked && !isRight ? 'bg-amberpop-400 text-ink-900' : 'opt-badge-' + letters[i]}">${letters[i]}</span>
                       <span class="flex-1">${escapeHtml(opt)}</span>
                       ${picked && !t.revealed ? '<span class="text-xs">🔒</span>' : ''}
@@ -2205,36 +2320,97 @@
         btn.addEventListener('click', () => createHostLobby(btn.dataset.createMode));
       });
 
+      // Host Lobby Controls
+      const hostPlaysTog = document.getElementById('hostPlaysToggle');
+      if (hostPlaysTog) hostPlaysTog.addEventListener('change', () => {
+        sfx.pop();
+        state.hostPlays = hostPlaysTog.checked;
+        syncHostPlayerEntry();
+        render();
+        publishHostState();
+      });
+      bind('cycleHostAvatarBtn', () => {
+        sfx.pop();
+        const nextIdx = (AVATARS.indexOf(state.hostAvatar) + 1) % AVATARS.length;
+        state.hostAvatar = AVATARS[nextIdx];
+        saveLocal();
+        syncHostPlayerEntry();
+        render();
+        publishHostState();
+      });
+      const lobbyHostNameInp = document.getElementById('lobbyHostNameInp');
+      if (lobbyHostNameInp) lobbyHostNameInp.addEventListener('change', () => {
+        state.hostName = lobbyHostNameInp.value.trim() || 'Host';
+        saveLocal();
+        syncHostPlayerEntry();
+        render();
+        publishHostState();
+      });
+
+      document.querySelectorAll('[data-set-diff]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfx.pop();
+          state.difficulty = btn.dataset.setDiff;
+          render();
+          publishHostState();
+        });
+      });
+
+      document.querySelectorAll('[data-round-len]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfx.pop();
+          state.roundLength = Number(btn.dataset.roundLen);
+          render();
+        });
+      });
+
+      const mlShuf = document.getElementById('mlShuffleCheck');
+      if (mlShuf) mlShuf.addEventListener('change', () => { state.ml.shuffle = mlShuf.checked; });
+
       bind('closeRoomBtn', closeHostRoom);
       bind('addBotBtn', addDemoBot);
       bind('startHostedGameBtn', startHostedGame);
       bind('stopToLobbyBtn', stopGameToLobby);
 
-      bind('copyCodeBtn', () => {
-        navigator.clipboard?.writeText(state.roomCode);
-        showToast(`Copied code: ${state.roomCode}`);
-      });
-      bind('copyLinkBtn', () => {
-        navigator.clipboard?.writeText(getJoinUrl(state.roomCode));
-        showToast('Copied join link!');
-      });
+      bind('copyCodeBtn', () => { navigator.clipboard?.writeText(state.roomCode); showToast(`Copied code: ${state.roomCode}`); });
+      bind('copyLinkBtn', () => { navigator.clipboard?.writeText(getJoinUrl(state.roomCode)); showToast('Copied join link!'); });
       bind('openQrEditBtn', () => {
         document.getElementById('customUrlInput').value = state.customQrUrl;
         const m = document.getElementById('qrSettingsModal');
         m.classList.remove('hidden'); m.classList.add('flex');
       });
 
-      document.querySelectorAll('[data-ml-cnt]').forEach(btn => {
-        btn.addEventListener('click', () => { sfx.pop(); state.ml.questionCount = Number(btn.dataset.mlCnt); render(); });
-      });
-      const mlShuf = document.getElementById('mlShuffleCheck');
-      if (mlShuf) mlShuf.addEventListener('change', () => { state.ml.shuffle = mlShuf.checked; });
-
       bind('timerToggleBtn', () => {
-        const kind = state.gameId === 'whos_most_likely' ? 'ml' : 'trivia';
+        const mode = getMode(state.gameId);
+        const kind = mode.kind === 'ml' ? 'ml' : 'trivia';
         const t = kind === 'ml' ? state.ml : state.trivia;
         if (t.timerRunning) { stopTimer(); updateTimerDom(kind); }
         else startTimer(kind);
+      });
+
+      // Host-as-Player Trivia Pick (hidden on screen until Reveal!)
+      document.querySelectorAll('[data-host-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!state.hostPlays || state.trivia.revealed) return;
+          const opt = Number(btn.dataset.hostPick);
+          const elapsedMs = Math.max(150, Date.now() - state.trivia.questionStartMs);
+          state.trivia.answers[HOST_PLAYER_ID] = { opt, elapsedMs, timeLeft: state.trivia.timerLeft };
+          sfx.pop();
+          showToast('🔒 Your Host pick is locked in!');
+          render();
+          publishHostState();
+        });
+      });
+
+      // Host-as-Player 50/50 Lifeline
+      bind('host5050Btn', () => {
+        if (state.trivia.hostUsed5050 || state.trivia.revealed) return;
+        const qObj = state.trivia.deck[state.trivia.index];
+        const wrongs = qObj.opts.map((_, i) => i).filter(i => i !== qObj.ans);
+        state.trivia.hostEliminated = shuffleArray(wrongs).slice(0, 2);
+        state.trivia.hostUsed5050 = true;
+        sfx.pop();
+        render();
       });
 
       bind('revealTriviaBtn', revealTriviaAnswer);
@@ -2242,16 +2418,26 @@
       bind('revealMlBtn', revealMostLikely);
       bind('nextMlBtn', nextMostLikely);
 
+      // Host Most Likely Vote (secret if Host plays, or room tally if not)
       document.querySelectorAll('[data-host-ml-vote]').forEach(btn => {
         btn.addEventListener('click', () => {
           const n = btn.dataset.hostMlVote;
           sfx.pop();
-          state.ml.votes[n] = (state.ml.votes[n] || 0) + 1;
+          if (state.hostPlays) {
+            const prev = state.ml.voterMap[HOST_PLAYER_ID];
+            if (prev && state.ml.votes[prev]) state.ml.votes[prev] = Math.max(0, state.ml.votes[prev] - 1);
+            state.ml.voterMap[HOST_PLAYER_ID] = n;
+            state.ml.votes[n] = (state.ml.votes[n] || 0) + 1;
+            showToast('🔒 Your Host vote is locked in!');
+          } else {
+            state.ml.votes[n] = (state.ml.votes[n] || 0) + 1;
+          }
           render();
           publishHostState();
         });
       });
 
+      // Player Join
       document.querySelectorAll('[data-pick-avatar]').forEach(btn => {
         btn.addEventListener('click', () => {
           sfx.pop();
@@ -2271,7 +2457,7 @@
         const val = (document.getElementById('lobbyEditName')?.value || '').trim().slice(0, 18);
         if (!val) return;
         state.player.name = val;
-        try { localStorage.setItem('dmv_pname_v4', val); } catch (e) {}
+        try { localStorage.setItem('dmv_pname_v5', val); } catch (e) {}
         sendToHost({ type: 'UPDATE_PROFILE', playerId: state.player.id, name: state.player.name, avatar: state.player.avatar, color: state.player.color });
         showToast('Name updated!');
         render();
@@ -2280,12 +2466,28 @@
         btn.addEventListener('click', () => {
           sfx.pop();
           state.player.avatar = btn.dataset.liveAvatar;
-          try { localStorage.setItem('dmv_pavatar_v4', state.player.avatar); } catch (e) {}
+          try { localStorage.setItem('dmv_pavatar_v5', state.player.avatar); } catch (e) {}
           sendToHost({ type: 'UPDATE_PROFILE', playerId: state.player.id, name: state.player.name, avatar: state.player.avatar, color: state.player.color });
           render();
         });
       });
       bind('leaveLobbyBtn', () => leavePlayerRoom(true));
+
+      // Player 50/50 Lifeline
+      bind('player5050Btn', () => {
+        const snap = state.player.snapshot;
+        if (!snap?.trivia || state.player.used5050 || snap.trivia.revealed) return;
+        // Pick 2 random indices that aren't the answer (wait: player snapshot hides ans until reveal, so we request or avoid spoiling —
+        // actually, we can look up the question text in local pools so 50/50 is 100% accurate and instant!)
+        const pool = getRawPool(snap.gameId);
+        const match = pool.find(item => item.q === snap.trivia.q);
+        if (!match) return;
+        const wrongs = match.opts.map((_, i) => i).filter(i => i !== match.ans);
+        state.player.eliminatedOpts = shuffleArray(wrongs).slice(0, 2);
+        state.player.used5050 = true;
+        sfx.pop();
+        render();
+      });
 
       document.querySelectorAll('[data-p-opt]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2326,6 +2528,7 @@
                 <span class="font-display font-bold text-ink-500">#${i + 1}</span>
                 <span class="text-xl">${p.avatar}</span>
                 <span class="font-extrabold text-ink-900">${escapeHtml(p.name)}</span>
+                ${p.streak >= 2 ? `<span class="text-xs font-extrabold text-coral-500">🔥${p.streak}</span>` : ''}
               </div>
               <span class="font-display font-bold text-lg text-tealpop-600">${p.score} pts</span>
             </div>
@@ -2416,7 +2619,7 @@
       document.querySelectorAll('.modal-tab').forEach(b => b.addEventListener('click', () => { sfx.pop(); modalTab = b.dataset.mtab; renderRosterModal(); }));
       document.getElementById('resetAllStatsBtn').addEventListener('click', () => {
         state.mostLikelyWins = {};
-        Object.values(state.players).forEach(p => p.score = 0);
+        Object.values(state.players).forEach(p => { p.score = 0; p.streak = 0; });
         saveLocal(); renderRosterModal(); render(); publishHostState(); showToast('Scores & crowns reset!');
       });
 
@@ -2431,15 +2634,18 @@
         saveLocal(); render(); closeQr(); showToast('QR code updated!');
       });
 
+      // Reaction buttons with 4-second personal cooldown + host rate-limiting
       document.querySelectorAll('.reaction-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (Date.now() < localEmoteUntil) return;
           const emoji = btn.dataset.emoji;
+          startEmoteCooldown();
           if (state.role === 'player') {
             spawnEmoji(emoji, 4, state.player.name);
-            sendToHost({ type: 'REACTION', emoji, name: state.player.name });
+            sendToHost({ type: 'REACTION', playerId: state.player.id, emoji, name: state.player.name });
           } else if (state.role === 'host') {
-            spawnEmoji(emoji, 5, state.hostName);
-            publishHostEvent({ type: 'REACTION', emoji, name: state.hostName });
+            spawnEmoji(emoji, 4, state.hostName);
+            publishHostEvent({ type: 'REACTION', senderKey: HOST_PLAYER_ID, emoji, name: state.hostName });
           }
         });
       });
