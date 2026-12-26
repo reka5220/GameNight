@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -42,7 +42,7 @@
       overflow-x: hidden;
     }
 
-    /* Warm Playful Background Pattern */
+    /* Warm Living-Room Party Background */
     .warm-bg {
       position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
       background:
@@ -68,7 +68,7 @@
       100% { transform: translate(28px, -24px) scale(1.08); }
     }
 
-    /* Tactile Living-Room Party Cards */
+    /* Tactile Cards */
     .party-card {
       background: #FFFFFF;
       border: 2px solid #EAE0D2;
@@ -81,7 +81,7 @@
       box-shadow: 0 10px 28px rgba(30, 27, 24, 0.06);
     }
 
-    /* Tactile 3D Pressable Buttons */
+    /* Pressable 3D Buttons */
     .btn-3d {
       transition: transform 0.15s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.15s ease, filter 0.15s ease;
     }
@@ -106,19 +106,13 @@
     }
     .btn-amber:active:not(:disabled) { box-shadow: 0 2px 0 #C77C06; }
 
-    .btn-berry {
-      background: #7C3AED; color: #FFFFFF;
-      box-shadow: 0 5px 0 #5B21B6, 0 12px 24px rgba(124, 58, 237, 0.25);
-    }
-    .btn-berry:active:not(:disabled) { box-shadow: 0 2px 0 #5B21B6; }
-
     .btn-white {
       background: #FFFFFF; color: #1E1B18; border: 2px solid #E6D8C3;
       box-shadow: 0 4px 0 #E6D8C3;
     }
     .btn-white:active:not(:disabled) { box-shadow: 0 1px 0 #E6D8C3; }
 
-    /* Game Mode Card Hover */
+    /* Mode Card Hover */
     .mode-card {
       transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
     }
@@ -129,7 +123,7 @@
     }
     .mode-card:active { transform: translateY(1px); }
 
-    /* Entrance & Micro Animations */
+    /* Animations */
     .stage-in { animation: stageIn 0.42s cubic-bezier(0.16, 1.15, 0.3, 1) both; }
     @keyframes stageIn {
       from { opacity: 0; transform: translateY(18px) scale(0.97); }
@@ -260,7 +254,7 @@
         </div>
         <div class="leading-tight">
           <div class="font-display font-bold text-lg sm:text-xl text-ink-900 tracking-tight">DMV <span class="text-coral-500">Game Night</span></div>
-          <div id="headerSubStatus" class="text-[11px] font-bold text-ink-500">Living Room Party Hub</div>
+          <div id="headerSubStatus" class="text-[11px] font-bold text-ink-500">Online Party Hub</div>
         </div>
       </button>
 
@@ -272,9 +266,9 @@
 
       <!-- Right Controls -->
       <div class="flex items-center gap-2 shrink-0">
-        <button id="openRosterBtn" class="btn-3d btn-white px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5" title="Family Roster & Standings">
-          <span>👨‍👩‍👧‍👦</span>
-          <span class="hidden sm:inline">Family & Scores</span>
+        <button id="openRosterBtn" class="btn-3d btn-white px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5" title="Scores & Extra Names">
+          <span>🏆</span>
+          <span class="hidden sm:inline">Scores & Names</span>
         </button>
         <button id="muteBtn" class="btn-3d btn-white p-2 rounded-xl text-ink-900" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
           <span id="soundIcon" class="text-base leading-none">🔊</span>
@@ -302,13 +296,13 @@
     </div>
   </div>
 
-  <!-- Family Roster & Scores Modal -->
+  <!-- Scores & Extra Names Modal -->
   <div id="rosterModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-ink-900/50 backdrop-blur-sm">
     <div class="party-card w-full max-w-3xl rounded-3xl p-6 max-h-[88vh] flex flex-col pop-bounce">
       <div class="flex items-center justify-between gap-3 mb-4 shrink-0">
         <div>
-          <div class="text-xs font-extrabold uppercase tracking-wider text-coral-500">Family Night Hub</div>
-          <h2 class="font-display text-2xl font-bold text-ink-900">Scores, Crowns & Family Roster</h2>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-coral-500">Game Night Hub</div>
+          <h2 class="font-display text-2xl font-bold text-ink-900">Scores, Crowns & Extra Names</h2>
         </div>
         <button id="closeRosterBtn" class="btn-3d btn-white w-9 h-9 rounded-xl font-black text-ink-700">✕</button>
       </div>
@@ -316,7 +310,7 @@
       <div class="flex gap-2 mb-4 shrink-0 flex-wrap">
         <button data-mtab="players" class="modal-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-coral-500 text-white">🏆 Live Players</button>
         <button data-mtab="crowns" class="modal-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-cream-200 text-ink-700">👑 Most Likely Crowns</button>
-        <button data-mtab="roster" class="modal-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-cream-200 text-ink-700">👨‍👩‍👧‍👦 22 Family Names</button>
+        <button data-mtab="roster" class="modal-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-cream-200 text-ink-700">➕ Extra Names</button>
       </div>
 
       <div id="rosterModalBody" class="overflow-y-auto flex-1 pr-1"></div>
@@ -328,7 +322,7 @@
     </div>
   </div>
 
-  <!-- URL / QR Settings Modal (Accessible inside active Lobby) -->
+  <!-- URL / QR Settings Modal -->
   <div id="qrSettingsModal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-ink-900/50 backdrop-blur-sm">
     <div class="party-card w-full max-w-lg rounded-3xl p-6 pop-bounce">
       <div class="flex items-center justify-between mb-4">
@@ -336,7 +330,7 @@
         <button id="closeQrSettingsBtn" class="btn-3d btn-white w-8 h-8 rounded-xl font-bold">✕</button>
       </div>
       <p class="text-xs text-ink-700 mb-3 leading-relaxed">
-        When hosted on <strong>GitHub Pages</strong> (or any HTTPS link), the QR code automatically uses your live page URL. If you're testing locally, paste your live GitHub Pages URL below:
+        When hosted on <strong>GitHub Pages</strong> or <strong>Netlify</strong>, the QR code automatically uses your live page URL. Paste a custom URL below if needed:
       </p>
       <input id="customUrlInput" type="url" placeholder="https://yourname.github.io/family-game-night/" class="w-full px-4 py-3 rounded-2xl bg-cream-100 border-2 border-cream-300 text-sm font-semibold text-ink-900 outline-none focus:border-coral-500 mb-3" />
       <div class="flex justify-between items-center gap-2">
@@ -348,14 +342,8 @@
 
   <script>
     // =========================================================================
-    // 1. ALL PRESERVED GAME DATA (EXACT 22 NAMES + 50 MOST LIKELY + ALL TRIVIA)
+    // 1. GAME DATA (ZERO PRE-FILLED NAMES + ALL 5 GAME MODES)
     // =========================================================================
-    const DEFAULT_FAMILY_ROSTER = [
-      "Denise", "Olivia", "DeNina", "Destinie", "Noah", "Kesia", "Milton",
-      "Debora", "Nina", "Rock", "Darlene", "Reka", "Charles", "Kadafy",
-      "Rob", "Toni", "Big Di", "Daniel", "Nada", "Sam", "Jonathan", "Lil Di"
-    ];
-
     const AVATARS = ["😎", "👑", "🎤", "🔥", "🦀", "🦊", "🦁", "🐼", "🦄", "🎧", "🌟", "🍕", "🎯", "🦋", "🏀", "💃"];
     const PLAYER_COLORS = ["#FF5A5F", "#0D9488", "#F59E0B", "#7C3AED", "#3B82F6", "#EC4899", "#10B981", "#EA580C"];
 
@@ -491,7 +479,7 @@
     ];
 
     const GAME_MODES = [
-      { id: "whos_most_likely", title: "Who's Most Likely To...", tag: "CROWD FAVORITE", icon: "👑", color: "#FF5A5F", bg: "#FFF1F2", timerSec: 30, countLabel: "50 Prompts • 22 Family Names", desc: "Vote secretly from your phone for who fits the prompt best—most votes wins the crown!" },
+      { id: "whos_most_likely", title: "Who's Most Likely To...", tag: "CROWD FAVORITE", icon: "👑", color: "#FF5A5F", bg: "#FFF1F2", timerSec: 30, countLabel: "50 Prompts • Live Players", desc: "Vote secretly from your phone for who fits the prompt best—most votes wins the crown!" },
       { id: "culture_dmv", title: "Culture & DMV Trivia", tag: "DMV CLASSIC", icon: "🦀", color: "#F59E0B", bg: "#FFFBEB", timerSec: 25, countLabel: "18 Questions", desc: "Mumbo sauce, half-smokes, Old Bay, U Street, Howard, Martin & classic culture." },
       { id: "music_round", title: "Music Round", tag: "TURN IT UP", icon: "🎤", color: "#7C3AED", bg: "#F5F3FF", timerSec: 25, countLabel: "18 Questions", desc: "Chuck Brown, Rare Essence, cookout anthems, samples & DMV legends." },
       { id: "logo_round", title: "Name That Symbol", tag: "VISUAL ROUND", icon: "🎯", color: "#0D9488", bg: "#F0FDFA", timerSec: 20, countLabel: "14 Vector Clues", desc: "Recognizable cars, apps, fast food, sportswear & DMV pantry icons." },
@@ -538,38 +526,35 @@
     };
 
     // =========================================================================
-    // 3. STATE & STORAGE
+    // 3. STATE & STORAGE (CLEAN, NO PRE-FILLED NAMES)
     // =========================================================================
-    const STORAGE_KEY = 'dmv_family_night_jackbox_v1';
+    const STORAGE_KEY = 'dmv_family_night_v4';
     const state = {
       role: 'none',          // 'none' | 'host' | 'player'
       screen: 'home',        // 'home' | 'host_pick' | 'host_lobby' | 'host_game' | 'host_summary' | 'player_join' | 'player_lobby' | 'player_game'
       muted: false,
       customQrUrl: '',
-      roster: [...DEFAULT_FAMILY_ROSTER],
+      extraNames: [],        // Optional extra names for anyone without a phone (empty by default)
       mostLikelyWins: {},
 
-      // Active Room (Host only creates this when picking a game!)
       roomCode: '',
       hostName: 'Host',
       gameId: null,
       roomStatus: 'closed',  // 'closed' | 'lobby' | 'playing' | 'finished'
-      players: {},           // { id: { id, name, avatar, color, score, online, isBot, peerId } }
+      players: {},           // { id: { id, name, avatar, color, score, online, isBot } }
 
-      // Trivia State
       trivia: { index: 0, total: 0, revealed: false, timerLeft: 25, timerMax: 25, timerRunning: false, answers: {} },
-
-      // Most Likely State
       ml: { questionCount: 10, shuffle: true, deck: [], index: 0, revealed: false, timerLeft: 30, timerMax: 30, timerRunning: false, votes: {}, voterMap: {} },
 
-      // Player Client Local State
       player: {
         id: '',
         name: '',
         avatar: AVATARS[0],
         color: PLAYER_COLORS[0],
         roomInput: '',
+        preferredServer: 0,
         status: 'idle',      // 'idle' | 'connecting' | 'connected' | 'error'
+        statusDetail: '',
         errorMsg: '',
         snapshot: null,
         submitted: null,
@@ -588,16 +573,16 @@
           const d = JSON.parse(raw);
           if (typeof d.muted === 'boolean') state.muted = d.muted;
           if (typeof d.customQrUrl === 'string') state.customQrUrl = d.customQrUrl;
-          if (Array.isArray(d.roster) && d.roster.length >= 2) state.roster = d.roster;
+          if (Array.isArray(d.extraNames)) state.extraNames = d.extraNames;
           if (d.mostLikelyWins && typeof d.mostLikelyWins === 'object') state.mostLikelyWins = d.mostLikelyWins;
           if (typeof d.hostName === 'string' && d.hostName.trim()) state.hostName = d.hostName;
         }
-        let pid = localStorage.getItem('dmv_pid_v1');
-        if (!pid) { pid = 'p_' + Math.random().toString(36).slice(2, 9); localStorage.setItem('dmv_pid_v1', pid); }
+        let pid = localStorage.getItem('dmv_pid_v4');
+        if (!pid) { pid = 'p_' + Math.random().toString(36).slice(2, 9); localStorage.setItem('dmv_pid_v4', pid); }
         state.player.id = pid;
-        state.player.name = localStorage.getItem('dmv_pname_v1') || '';
-        state.player.avatar = localStorage.getItem('dmv_pavatar_v1') || AVATARS[Math.floor(Math.random() * AVATARS.length)];
-        state.player.color = localStorage.getItem('dmv_pcolor_v1') || PLAYER_COLORS[Math.floor(Math.random() * PLAYER_COLORS.length)];
+        state.player.name = localStorage.getItem('dmv_pname_v4') || '';
+        state.player.avatar = localStorage.getItem('dmv_pavatar_v4') || AVATARS[Math.floor(Math.random() * AVATARS.length)];
+        state.player.color = localStorage.getItem('dmv_pcolor_v4') || PLAYER_COLORS[Math.floor(Math.random() * PLAYER_COLORS.length)];
       } catch (e) {}
     }
 
@@ -606,26 +591,58 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           muted: state.muted,
           customQrUrl: state.customQrUrl,
-          roster: state.roster,
+          extraNames: state.extraNames,
           mostLikelyWins: state.mostLikelyWins,
           hostName: state.hostName
         }));
       } catch (e) {}
     }
 
-    // =========================================================================
-    // 4. REAL-TIME MULTIPLAYER ENGINE (PEERJS WEBRTC + BROADCASTCHANNEL)
-    // =========================================================================
-    let hostPeer = null;
-    let hostConns = {};
-    let hostTransportStatus = 'idle'; // 'idle' | 'connecting' | 'ready' | 'fallback'
-    let clientPeer = null;
-    let clientConn = null;
-    let bc = null;
-    try { if ('BroadcastChannel' in window) bc = new BroadcastChannel('dmv_jackbox_rooms_v1'); } catch (e) {}
+    function getMlCandidates() {
+      const names = [];
+      const seen = new Set();
+      Object.values(state.players).forEach(p => {
+        const key = p.name.toLowerCase();
+        if (!seen.has(key)) { seen.add(key); names.push(p.name); }
+      });
+      state.extraNames.forEach(n => {
+        const key = n.toLowerCase();
+        if (!seen.has(key)) { seen.add(key); names.push(n); }
+      });
+      return names;
+    }
 
-    function peerIdFor(code) {
-      return 'dmv-fam-' + String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    // =========================================================================
+    // 4. BULLETPROOF ONLINE MULTIPLAYER ENGINE (MQTT WSS + AUTO-FAILOVER + RETAINED STATE + BROADCASTCHANNEL)
+    // =========================================================================
+    const BROKERS = [
+      { name: 'EMQX Cloud', url: 'wss://broker.emqx.io:8084/mqtt' },
+      { name: 'HiveMQ Cloud', url: 'wss://broker.hivemq.com:8884/mqtt' },
+      { name: 'Mosquitto', url: 'wss://test.mosquitto.org:8081/mqtt' }
+    ];
+
+    let mqttClient = null;
+    let activeBrokerIdx = 0;
+    let netStatus = 'idle'; // 'idle' | 'connecting' | 'ready' | 'error'
+    let netLabel = '';
+    let brokerAttemptTimer = null;
+    let hostHeartbeatTimer = null;
+    let joinRetryTimer = null;
+    let joinFailoverTimer = null;
+    let bc = null;
+    try { if ('BroadcastChannel' in window) bc = new BroadcastChannel('dmv_jackbox_v4'); } catch (e) {}
+
+    function tState(code)  { return `dmv-fgn-v4/${String(code).toUpperCase()}/s`; } // retained room state
+    function tEvents(code) { return `dmv-fgn-v4/${String(code).toUpperCase()}/e`; } // host -> player events
+    function tPlayer(code) { return `dmv-fgn-v4/${String(code).toUpperCase()}/p`; } // player -> host messages
+
+    function ensureMqttLoaded(cb) {
+      if (typeof mqtt !== 'undefined' && mqtt.connect) { cb(true); return; }
+      const s = document.createElement('script');
+      s.src = 'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';
+      s.onload = () => cb(typeof mqtt !== 'undefined' && !!mqtt.connect);
+      s.onerror = () => cb(false);
+      document.head.appendChild(s);
     }
 
     function generateRoomCode() {
@@ -644,7 +661,8 @@
         gameTitle: meta ? meta.title : '',
         gameIcon: meta ? meta.icon : '🎲',
         roomStatus: state.roomStatus,
-        roster: state.roster,
+        candidates: getMlCandidates(),
+        ts: Date.now(),
         players: Object.values(state.players).map(p => ({
           id: p.id, name: p.name, avatar: p.avatar, color: p.color, score: p.score, online: p.online, isBot: !!p.isBot
         }))
@@ -687,78 +705,162 @@
       return snap;
     }
 
-    function broadcastFromHost(payload) {
-      // 1. Send over PeerJS to all remote phones
-      Object.values(hostConns).forEach(conn => {
-        try { if (conn && conn.open) conn.send(payload); } catch (e) {}
+    function teardownNetwork() {
+      if (brokerAttemptTimer) { clearTimeout(brokerAttemptTimer); brokerAttemptTimer = null; }
+      if (hostHeartbeatTimer) { clearInterval(hostHeartbeatTimer); hostHeartbeatTimer = null; }
+      if (joinRetryTimer) { clearInterval(joinRetryTimer); joinRetryTimer = null; }
+      if (joinFailoverTimer) { clearTimeout(joinFailoverTimer); joinFailoverTimer = null; }
+      if (mqttClient) {
+        try { mqttClient.end(true); } catch (e) {}
+        mqttClient = null;
+      }
+      netStatus = 'idle';
+      netLabel = '';
+    }
+
+    function openMqttBroker(brokerIdx, onConnected, onAllFailed) {
+      if (brokerAttemptTimer) { clearTimeout(brokerAttemptTimer); brokerAttemptTimer = null; }
+      if (mqttClient) { try { mqttClient.end(true); } catch (e) {} mqttClient = null; }
+
+      if (brokerIdx >= BROKERS.length) {
+        netStatus = 'error';
+        netLabel = 'Could not reach online servers';
+        updateNetworkBadge();
+        if (onAllFailed) onAllFailed();
+        return;
+      }
+
+      const broker = BROKERS[brokerIdx];
+      activeBrokerIdx = brokerIdx;
+      netStatus = 'connecting';
+      netLabel = `Connecting (${broker.name})...`;
+      updateNetworkBadge();
+
+      ensureMqttLoaded((ok) => {
+        if (!ok) {
+          netStatus = 'error';
+          netLabel = 'Network library blocked';
+          updateNetworkBadge();
+          if (onAllFailed) onAllFailed();
+          return;
+        }
+
+        let settled = false;
+        const client = mqtt.connect(broker.url, {
+          clientId: 'dmv_' + Math.random().toString(16).slice(2, 10) + '_' + Date.now().toString(36).slice(-3),
+          clean: true,
+          connectTimeout: 4500,
+          reconnectPeriod: 0, // we manage failover ourselves during initial connect
+          keepalive: 30
+        });
+        mqttClient = client;
+
+        brokerAttemptTimer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            try { client.end(true); } catch (e) {}
+            openMqttBroker(brokerIdx + 1, onConnected, onAllFailed);
+          }
+        }, 4800);
+
+        client.on('connect', () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(brokerAttemptTimer); brokerAttemptTimer = null;
+          // Once connected, enable automatic reconnect on the working broker
+          client.options.reconnectPeriod = 2500;
+          netStatus = 'ready';
+          netLabel = `Live Online (${broker.name})`;
+          updateNetworkBadge();
+          if (onConnected) onConnected(client, brokerIdx);
+        });
+
+        client.on('reconnect', () => {
+          netStatus = 'connecting';
+          netLabel = 'Reconnecting...';
+          updateNetworkBadge();
+        });
+
+        client.on('error', () => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(brokerAttemptTimer); brokerAttemptTimer = null;
+            try { client.end(true); } catch (e) {}
+            openMqttBroker(brokerIdx + 1, onConnected, onAllFailed);
+          }
+        });
+
+        client.on('message', (topic, message) => {
+          const text = message.toString();
+          if (!text) return;
+          try {
+            const payload = JSON.parse(text);
+            if (state.role === 'host' && topic === tPlayer(state.roomCode)) {
+              handleHostReceive(payload);
+            } else if (state.role === 'player' && (topic === tState(state.player.roomInput) || topic === tEvents(state.player.roomInput))) {
+              handlePlayerReceive(payload, topic === tState(state.player.roomInput));
+            }
+          } catch (e) {}
+        });
       });
-      // 2. Send over BroadcastChannel for same-browser testing tabs
-      if (bc && state.roomCode) {
+    }
+
+    function startHostNetwork(code) {
+      teardownNetwork();
+      openMqttBroker(0, (client) => {
+        client.subscribe(tPlayer(code), { qos: 0 }, () => {
+          publishHostState();
+          // Keep retained state fresh every 15 seconds so joining players always know room is live
+          if (hostHeartbeatTimer) clearInterval(hostHeartbeatTimer);
+          hostHeartbeatTimer = setInterval(() => {
+            if (state.role === 'host' && state.roomCode === code) publishHostState();
+          }, 15000);
+          render(); // Refresh QR code with active server index
+        });
+      }, () => {
+        showToast('Online servers unreachable — local same-device sync only.');
+      });
+    }
+
+    function publishHostState() {
+      if (state.role !== 'host' || !state.roomCode) return;
+      const payload = { type: 'SYNC', snapshot: buildSnapshot() };
+      if (mqttClient && mqttClient.connected) {
+        try { mqttClient.publish(tState(state.roomCode), JSON.stringify(payload), { qos: 0, retain: true }); } catch (e) {}
+      }
+      if (bc) {
         try { bc.postMessage({ roomCode: state.roomCode, from: 'host', payload }); } catch (e) {}
       }
     }
 
-    function syncAllPlayers() {
-      if (state.role !== 'host' || !state.roomCode) return;
-      broadcastFromHost({ type: 'SYNC', snapshot: buildSnapshot() });
+    function publishHostEvent(payload) {
+      if (!state.roomCode) return;
+      if (mqttClient && mqttClient.connected) {
+        try { mqttClient.publish(tEvents(state.roomCode), JSON.stringify(payload), { qos: 0, retain: false }); } catch (e) {}
+      }
+      if (bc) {
+        try { bc.postMessage({ roomCode: state.roomCode, from: 'host', payload }); } catch (e) {}
+      }
+    }
+
+    function clearRetainedRoomState(code) {
+      if (mqttClient && mqttClient.connected && code) {
+        try { mqttClient.publish(tState(code), '', { qos: 0, retain: true }); } catch (e) {}
+      }
     }
 
     function sendToHost(payload) {
-      if (clientConn && clientConn.open) {
-        try { clientConn.send(payload); return; } catch (e) {}
+      const code = state.player.roomInput;
+      if (!code) return;
+      if (mqttClient && mqttClient.connected) {
+        try { mqttClient.publish(tPlayer(code), JSON.stringify(payload), { qos: 0 }); } catch (e) {}
       }
-      if (bc && state.player.roomInput) {
-        try { bc.postMessage({ roomCode: state.player.roomInput, from: 'player', payload }); } catch (e) {}
-      }
-    }
-
-    function startHostNetwork(code) {
-      closeHostNetwork();
-      hostTransportStatus = 'connecting';
-      if (typeof Peer === 'function') {
-        try {
-          hostPeer = new Peer(peerIdFor(code), { debug: 0 });
-          hostPeer.on('open', () => {
-            hostTransportStatus = 'ready';
-            updateNetworkBadge();
-          });
-          hostPeer.on('error', () => {
-            hostTransportStatus = 'fallback';
-            updateNetworkBadge();
-          });
-          hostPeer.on('connection', conn => {
-            conn.on('open', () => {
-              hostConns[conn.peer] = conn;
-              conn.send({ type: 'SYNC', snapshot: buildSnapshot() });
-            });
-            conn.on('data', msg => handleHostReceive(msg, conn.peer));
-            conn.on('close', () => {
-              delete hostConns[conn.peer];
-              Object.values(state.players).forEach(p => { if (p.peerId === conn.peer) p.online = false; });
-              render();
-              syncAllPlayers();
-            });
-          });
-        } catch (e) {
-          hostTransportStatus = 'fallback';
-        }
-      } else {
-        hostTransportStatus = 'fallback';
+      if (bc) {
+        try { bc.postMessage({ roomCode: code, from: 'player', payload }); } catch (e) {}
       }
     }
 
-    function closeHostNetwork() {
-      if (hostPeer) { try { hostPeer.destroy(); } catch (e) {} hostPeer = null; }
-      hostConns = {};
-      hostTransportStatus = 'idle';
-    }
-
-    function closePlayerNetwork() {
-      if (clientPeer) { try { clientPeer.destroy(); } catch (e) {} clientPeer = null; }
-      clientConn = null;
-    }
-
-    function handleHostReceive(msg, peerId = null) {
+    function handleHostReceive(msg) {
       if (!msg || typeof msg !== 'object') return;
       if (msg.type === 'JOIN' || msg.type === 'UPDATE_PROFILE') {
         const pid = msg.playerId;
@@ -772,24 +874,29 @@
           color: msg.color || (state.players[pid]?.color || PLAYER_COLORS[Object.keys(state.players).length % PLAYER_COLORS.length]),
           score: state.players[pid] ? state.players[pid].score : 0,
           online: true,
-          isBot: false,
-          peerId: peerId || state.players[pid]?.peerId || null
+          isBot: false
         };
         if (isNew) {
           sfx.join();
           showToast(`${state.players[pid].avatar} ${cleanName} joined the lobby!`);
-        } else {
+        } else if (msg.type === 'UPDATE_PROFILE') {
           sfx.pop();
         }
         render();
-        syncAllPlayers();
+        publishHostState();
+      } else if (msg.type === 'LEAVE' && msg.playerId) {
+        if (state.players[msg.playerId]) {
+          delete state.players[msg.playerId];
+          render();
+          publishHostState();
+        }
       } else if (msg.type === 'SUBMIT_TRIVIA') {
         if (state.roomStatus !== 'playing' || state.trivia.revealed) return;
         if (msg.qIndex !== state.trivia.index) return;
         state.trivia.answers[msg.playerId] = { opt: Number(msg.opt), timeLeft: state.trivia.timerLeft };
         sfx.pop();
         render();
-        syncAllPlayers();
+        publishHostState();
       } else if (msg.type === 'SUBMIT_ML') {
         if (state.roomStatus !== 'playing' || state.ml.revealed) return;
         if (msg.qIndex !== state.ml.index || !msg.target) return;
@@ -799,18 +906,18 @@
         state.ml.votes[msg.target] = (state.ml.votes[msg.target] || 0) + 1;
         sfx.pop();
         render();
-        syncAllPlayers();
+        publishHostState();
       } else if (msg.type === 'REACTION' && msg.emoji) {
         spawnEmoji(msg.emoji, 5, msg.name || '');
-        broadcastFromHost({ type: 'REACTION', emoji: msg.emoji, name: msg.name || '' });
+        publishHostEvent({ type: 'REACTION', emoji: msg.emoji, name: msg.name || '' });
       }
     }
 
-    function handlePlayerReceive(msg) {
+    function handlePlayerReceive(msg, isRetainedState = false) {
       if (!msg || typeof msg !== 'object') return;
       if (msg.type === 'ROOM_CLOSED') {
         showToast('The host closed the lobby.');
-        leavePlayerRoom();
+        leavePlayerRoom(false);
         return;
       }
       if (msg.type === 'COUNTDOWN') {
@@ -821,19 +928,43 @@
         spawnEmoji(msg.emoji, 4, msg.name || '');
         return;
       }
-      if (msg.type === 'FEEDBACK') {
+      if (msg.type === 'FEEDBACK' && (!msg.targetPlayerId || msg.targetPlayerId === state.player.id)) {
         state.player.lastFeedback = msg;
         if (msg.correct) { sfx.reveal(); fireConfetti(1); } else { sfx.buzzer(); }
         render();
         return;
       }
       if (msg.type === 'SYNC' && msg.snapshot) {
-        const prev = state.player.snapshot;
         const next = msg.snapshot;
+        // Ignore stale retained messages older than 2 minutes if we aren't listed yet
+        const iAmInList = (next.players || []).some(p => p.id === state.player.id);
+        if (isRetainedState && !iAmInList && next.ts && (Date.now() - next.ts > 120000)) {
+          return;
+        }
+        // Only mark fully connected once the host has acknowledged us OR room is live & fresh
+        if (state.player.status === 'connecting' && !iAmInList) {
+          // Room exists! Immediately re-send JOIN so the host adds us right away
+          sendToHost({
+            type: 'JOIN',
+            playerId: state.player.id,
+            name: state.player.name,
+            avatar: state.player.avatar,
+            color: state.player.color
+          });
+          state.player.statusDetail = `Found Room ${next.roomCode}! Joining...`;
+          render();
+          return;
+        }
+
+        if (joinRetryTimer) { clearInterval(joinRetryTimer); joinRetryTimer = null; }
+        if (joinFailoverTimer) { clearTimeout(joinFailoverTimer); joinFailoverTimer = null; }
+
+        const prev = state.player.snapshot;
         state.player.snapshot = next;
         if (state.player.status !== 'connected') {
           state.player.status = 'connected';
           state.player.errorMsg = '';
+          state.player.statusDetail = '';
           sfx.join();
         }
         const prevKey = prev ? `${prev.roomStatus}:${prev.trivia?.index ?? prev.ml?.index ?? ''}` : '';
@@ -848,17 +979,54 @@
       }
     }
 
-    // BroadcastChannel listener for instant same-browser multi-tab support
+    // Same-browser multi-tab BroadcastChannel support
     if (bc) {
       bc.onmessage = (ev) => {
         const d = ev.data;
         if (!d) return;
         if (state.role === 'host' && d.from === 'player' && d.roomCode === state.roomCode) {
-          handleHostReceive(d.payload, null);
+          handleHostReceive(d.payload);
         } else if (state.role === 'player' && d.from === 'host' && d.roomCode === state.player.roomInput) {
-          handlePlayerReceive(d.payload);
+          handlePlayerReceive(d.payload, false);
         }
       };
+    }
+
+    function attemptPlayerJoinOnBroker(code, joinPayload, brokerOrder, pos) {
+      if (state.player.status !== 'connecting') return;
+      if (pos >= brokerOrder.length) {
+        teardownNetwork();
+        state.player.status = 'error';
+        state.player.statusDetail = '';
+        state.player.errorMsg = `No active lobby found for code "${code}". Double-check the 4-letter code on the Host screen and make sure the Host lobby is still open.`;
+        render();
+        return;
+      }
+
+      const bIdx = brokerOrder[pos];
+      state.player.statusDetail = pos === 0 ? `Connecting to Room ${code}...` : `Checking backup server (${BROKERS[bIdx].name})...`;
+      render();
+
+      openMqttBroker(bIdx, (client) => {
+        client.subscribe([tState(code), tEvents(code)], { qos: 0 }, () => {
+          sendToHost(joinPayload);
+          if (joinRetryTimer) clearInterval(joinRetryTimer);
+          joinRetryTimer = setInterval(() => {
+            if (state.player.status === 'connecting') sendToHost(joinPayload);
+            else { clearInterval(joinRetryTimer); joinRetryTimer = null; }
+          }, 1300);
+
+          if (joinFailoverTimer) clearTimeout(joinFailoverTimer);
+          joinFailoverTimer = setTimeout(() => {
+            if (state.player.status === 'connecting') {
+              if (joinRetryTimer) { clearInterval(joinRetryTimer); joinRetryTimer = null; }
+              attemptPlayerJoinOnBroker(code, joinPayload, brokerOrder, pos + 1);
+            }
+          }, 5000);
+        });
+      }, () => {
+        attemptPlayerJoinOnBroker(code, joinPayload, brokerOrder, pos + 1);
+      });
     }
 
     function connectPlayerToRoom(codeInput, nameInput) {
@@ -871,22 +1039,24 @@
       }
       if (!name) {
         state.player.status = 'error';
-        state.player.errorMsg = 'Please enter your display name first!';
+        state.player.errorMsg = 'Please enter your name first!';
         render(); return;
       }
+
+      teardownNetwork();
       state.role = 'player';
       state.player.roomInput = code;
       state.player.name = name;
       state.player.status = 'connecting';
+      state.player.statusDetail = `Connecting to Room ${code}...`;
       state.player.errorMsg = '';
       try {
-        localStorage.setItem('dmv_pname_v1', name);
-        localStorage.setItem('dmv_pavatar_v1', state.player.avatar);
-        localStorage.setItem('dmv_pcolor_v1', state.player.color);
+        localStorage.setItem('dmv_pname_v4', name);
+        localStorage.setItem('dmv_pavatar_v4', state.player.avatar);
+        localStorage.setItem('dmv_pcolor_v4', state.player.color);
       } catch (e) {}
       render();
 
-      closePlayerNetwork();
       const joinPayload = {
         type: 'JOIN',
         playerId: state.player.id,
@@ -895,58 +1065,48 @@
         color: state.player.color
       };
 
-      // Try local BroadcastChannel immediately (for same-browser tabs)
+      // Instant same-browser tab check
       if (bc) {
         try { bc.postMessage({ roomCode: code, from: 'player', payload: joinPayload }); } catch (e) {}
       }
 
-      // Also connect via PeerJS for cross-device phones
-      let timeoutId = setTimeout(() => {
-        if (state.player.status === 'connecting') {
-          state.player.status = 'error';
-          state.player.errorMsg = `No active lobby found for code "${code}". Make sure the Host created the room first!`;
-          render();
-        }
-      }, 7500);
-
-      if (typeof Peer === 'function') {
-        try {
-          clientPeer = new Peer({ debug: 0 });
-          clientPeer.on('open', () => {
-            const conn = clientPeer.connect(peerIdFor(code), { reliable: true });
-            clientConn = conn;
-            conn.on('open', () => {
-              clearTimeout(timeoutId);
-              conn.send(joinPayload);
-            });
-            conn.on('data', msg => {
-              clearTimeout(timeoutId);
-              handlePlayerReceive(msg);
-            });
-            conn.on('close', () => {
-              if (state.role === 'player' && state.player.status === 'connected') {
-                showToast('Disconnected from host.');
-                leavePlayerRoom();
-              }
-            });
-          });
-          clientPeer.on('error', () => {
-            // Wait for timeout in case BroadcastChannel succeeds
-          });
-        } catch (e) {}
-      }
+      // Build broker search order (prioritize ?s= from QR code if present)
+      const pref = Number.isInteger(state.player.preferredServer) ? state.player.preferredServer : 0;
+      const order = [pref, ...BROKERS.map((_, i) => i).filter(i => i !== pref)];
+      attemptPlayerJoinOnBroker(code, joinPayload, order, 0);
     }
 
-    function leavePlayerRoom() {
-      closePlayerNetwork();
+    function leavePlayerRoom(notifyHost = true) {
+      if (notifyHost && state.player.roomInput) {
+        sendToHost({ type: 'LEAVE', playerId: state.player.id });
+      }
+      teardownNetwork();
       state.role = 'none';
       state.screen = 'home';
       state.player.status = 'idle';
+      state.player.statusDetail = '';
       state.player.snapshot = null;
       state.player.submitted = null;
       state.player.lastFeedback = null;
       render();
     }
+
+    // Re-sync cleanly when a mobile user unlocks their phone or switches back to the browser
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      if (state.role === 'host' && state.roomCode) {
+        if (!mqttClient || !mqttClient.connected) startHostNetwork(state.roomCode);
+        else publishHostState();
+      } else if (state.role === 'player' && state.player.status === 'connected' && state.player.roomInput) {
+        sendToHost({
+          type: 'JOIN',
+          playerId: state.player.id,
+          name: state.player.name,
+          avatar: state.player.avatar,
+          color: state.player.color
+        });
+      }
+    });
 
     // =========================================================================
     // 5. HELPERS (QR, TIMERS, CONFETTI, REACTIONS)
@@ -970,6 +1130,8 @@
           const u = new URL(window.location.href);
           if (u.protocol === 'http:' || u.protocol === 'https:') {
             u.searchParams.set('room', code);
+            if (activeBrokerIdx > 0) u.searchParams.set('s', String(activeBrokerIdx));
+            else u.searchParams.delete('s');
             u.hash = '';
             return u.toString();
           }
@@ -979,6 +1141,7 @@
       try {
         const u = new URL(base);
         u.searchParams.set('room', code);
+        if (activeBrokerIdx > 0) u.searchParams.set('s', String(activeBrokerIdx));
         return u.toString();
       } catch (e) {
         return `${base}${base.includes('?') ? '&' : '?'}room=${encodeURIComponent(code)}`;
@@ -1005,7 +1168,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2500);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
     function fireConfetti(level = 1) {
@@ -1151,26 +1314,23 @@
       }
       startHostNetwork(state.roomCode);
       render();
-      syncAllPlayers();
     }
 
     function addDemoBot() {
-      const botNames = ["Reka (Bot)", "Kadafy (Bot)", "Olivia (Bot)", "Noah (Bot)", "Darlene (Bot)", "Rob (Bot)"];
-      const existingCount = Object.keys(state.players).length;
-      const name = botNames[existingCount % botNames.length];
+      const n = Object.keys(state.players).length + 1;
       const id = 'bot_' + Math.random().toString(36).slice(2, 7);
       state.players[id] = {
         id,
-        name,
-        avatar: AVATARS[(existingCount + 2) % AVATARS.length],
-        color: PLAYER_COLORS[existingCount % PLAYER_COLORS.length],
+        name: `Player ${n} (Bot)`,
+        avatar: AVATARS[(n + 1) % AVATARS.length],
+        color: PLAYER_COLORS[(n - 1) % PLAYER_COLORS.length],
         score: 0,
         online: true,
         isBot: true
       };
       sfx.join();
       render();
-      syncAllPlayers();
+      publishHostState();
     }
 
     function simulateBotSubmissions() {
@@ -1180,7 +1340,9 @@
         setTimeout(() => {
           if (state.roomStatus !== 'playing') return;
           if (state.gameId === 'whos_most_likely' && !state.ml.revealed) {
-            const pick = state.roster[Math.floor(Math.random() * state.roster.length)];
+            const cands = getMlCandidates();
+            if (!cands.length) return;
+            const pick = cands[Math.floor(Math.random() * cands.length)];
             handleHostReceive({ type: 'SUBMIT_ML', playerId: bot.id, qIndex: state.ml.index, target: pick });
           } else if (state.gameId !== 'whos_most_likely' && !state.trivia.revealed) {
             const qs = getQuestions(state.gameId);
@@ -1195,7 +1357,7 @@
     function startHostedGame() {
       const mode = getMode(state.gameId);
       sfx.pop();
-      broadcastFromHost({ type: 'COUNTDOWN', seconds: 3, badge: `${mode.icon} ${mode.title}`, subtitle: 'Phones ready — game starting!' });
+      publishHostEvent({ type: 'COUNTDOWN', seconds: 3, badge: `${mode.icon} ${mode.title}`, subtitle: 'Phones ready — game starting!' });
       runCountdown(3, `${mode.icon} ${mode.title}`, 'Phones ready — game starting!', () => {
         state.roomStatus = 'playing';
         state.screen = 'host_game';
@@ -1224,7 +1386,7 @@
           startTimer('trivia');
         }
         render();
-        syncAllPlayers();
+        publishHostState();
         simulateBotSubmissions();
       });
     }
@@ -1235,15 +1397,17 @@
       state.roomStatus = 'lobby';
       state.screen = 'host_lobby';
       render();
-      syncAllPlayers();
+      publishHostState();
       showToast('Game stopped — back in lobby');
     }
 
     function closeHostRoom() {
       sfx.pop();
       stopTimer();
-      broadcastFromHost({ type: 'ROOM_CLOSED' });
-      closeHostNetwork();
+      const oldCode = state.roomCode;
+      publishHostEvent({ type: 'ROOM_CLOSED' });
+      clearRetainedRoomState(oldCode);
+      setTimeout(() => teardownNetwork(), 250);
       state.role = 'none';
       state.roomCode = '';
       state.gameId = null;
@@ -1268,16 +1432,15 @@
         const delta = correct ? (100 + speedBonus) : 0;
         p.score += delta;
 
-        const payload = { type: 'FEEDBACK', correct, delta, correctText: qObj.opts[qObj.ans] };
-        const conn = p.peerId ? hostConns[p.peerId] : null;
-        if (conn && conn.open) { try { conn.send(payload); } catch (e) {} }
-        else if (bc && !p.isBot) { try { bc.postMessage({ roomCode: state.roomCode, from: 'host', payload }); } catch (e) {} }
+        if (!p.isBot) {
+          publishHostEvent({ type: 'FEEDBACK', targetPlayerId: pid, correct, delta, correctText: qObj.opts[qObj.ans] });
+        }
       });
 
       sfx.reveal();
       fireConfetti(2);
       render();
-      syncAllPlayers();
+      publishHostState();
     }
 
     function nextTriviaQuestion() {
@@ -1290,7 +1453,7 @@
         sfx.win();
         fireConfetti(2);
         render();
-        syncAllPlayers();
+        publishHostState();
         return;
       }
       state.trivia.index++;
@@ -1299,7 +1462,7 @@
       state.trivia.timerLeft = state.trivia.timerMax;
       startTimer('trivia');
       render();
-      syncAllPlayers();
+      publishHostState();
       simulateBotSubmissions();
     }
 
@@ -1325,7 +1488,7 @@
       sfx.win();
       fireConfetti(2);
       render();
-      syncAllPlayers();
+      publishHostState();
     }
 
     function nextMostLikely() {
@@ -1337,7 +1500,7 @@
         sfx.win();
         fireConfetti(2);
         render();
-        syncAllPlayers();
+        publishHostState();
         return;
       }
       state.ml.index++;
@@ -1347,21 +1510,24 @@
       state.ml.timerLeft = state.ml.timerMax;
       startTimer('ml');
       render();
-      syncAllPlayers();
+      publishHostState();
       simulateBotSubmissions();
     }
 
     function updateNetworkBadge() {
       const el = document.getElementById('lobbyNetBadge');
       if (!el) return;
-      if (hostTransportStatus === 'ready') {
-        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-tealpop-500 animate-pulse"></span> Live Online Room Ready`;
+      if (netStatus === 'ready') {
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-tealpop-500 animate-pulse"></span> ${escapeHtml(netLabel || 'Live Online • Join from Anywhere')}`;
         el.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-tealpop-600 text-xs font-extrabold';
-      } else if (hostTransportStatus === 'connecting') {
-        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amberpop-500 animate-ping"></span> Opening Live Room...`;
+      } else if (netStatus === 'connecting') {
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amberpop-500 animate-ping"></span> ${escapeHtml(netLabel || 'Connecting...')}`;
         el.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold';
+      } else if (netStatus === 'error') {
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-coral-500"></span> ${escapeHtml(netLabel || 'Offline / Local Only')}`;
+        el.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-coral-600 text-xs font-extrabold';
       } else {
-        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-tealpop-500"></span> Local Tab Sync Ready`;
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-ink-500"></span> Standby`;
         el.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream-200 text-ink-700 text-xs font-extrabold';
       }
     }
@@ -1384,7 +1550,7 @@
         reactBar.classList.remove('hidden');
       } else {
         pill.classList.add('hidden'); pill.classList.remove('flex');
-        sub.textContent = 'Living Room Party Hub';
+        sub.textContent = 'Online Party Hub';
         reactBar.classList.add('hidden');
       }
     }
@@ -1404,7 +1570,7 @@
       bindEvents();
     }
 
-    // --- SCREEN 1: CLEAN START SCREEN (NO QR CODE, NO ROOM CODE!) ---
+    // --- SCREEN 1: CLEAN START SCREEN (NO QR CODE, NO ROOM CODE) ---
     function renderHome() {
       return `
         <div class="max-w-4xl mx-auto py-4 sm:py-8 stage-in space-y-8">
@@ -1416,12 +1582,11 @@
               Grab your phones.<br/>Let's play <span class="text-coral-500">together!</span>
             </h1>
             <p class="text-ink-700 text-base sm:text-lg font-medium leading-relaxed">
-              Put the Host screen up on the TV or laptop, create a lobby for any game mode, and let the whole family jump in with a 4-letter code.
+              Put the Host screen up on the TV or laptop, create a lobby for any game mode, and let anyone join from wherever they are with a 4-letter code.
             </p>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
-            <!-- Host Card -->
             <button id="goHostPickBtn" class="mode-card party-card rounded-3xl p-7 text-left flex flex-col justify-between gap-5 group">
               <div>
                 <div class="w-16 h-16 rounded-2xl bg-coral-500 text-white flex items-center justify-center text-3xl shadow-[0_5px_0_#CC3B40] mb-5 group-hover:scale-110 group-hover:-rotate-3 transition">
@@ -1429,7 +1594,7 @@
                 </div>
                 <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink-900 mb-2">Host a Game</h2>
                 <p class="text-sm text-ink-700 font-medium leading-relaxed">
-                  Pick a game mode to open a fresh lobby with a live Room Code & QR code for the big screen.
+                  Pick a game mode to open a live online lobby with a Room Code & QR code for the big screen.
                 </p>
               </div>
               <div class="inline-flex items-center gap-2 font-extrabold text-coral-500 text-sm">
@@ -1438,7 +1603,6 @@
               </div>
             </button>
 
-            <!-- Join Card -->
             <button id="goPlayerJoinBtn" class="mode-card party-card rounded-3xl p-7 text-left flex flex-col justify-between gap-5 group">
               <div>
                 <div class="w-16 h-16 rounded-2xl bg-tealpop-600 text-white flex items-center justify-center text-3xl shadow-[0_5px_0_#0F766E] mb-5 group-hover:scale-110 group-hover:rotate-3 transition">
@@ -1446,7 +1610,7 @@
                 </div>
                 <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink-900 mb-2">Join a Lobby</h2>
                 <p class="text-sm text-ink-700 font-medium leading-relaxed">
-                  Already have a 4-letter code on the TV? Enter it here, pick your name & avatar, and play from your phone!
+                  Have a 4-letter code from the host? Enter it here, pick your name & avatar, and play from anywhere!
                 </p>
               </div>
               <div class="inline-flex items-center gap-2 font-extrabold text-tealpop-600 text-sm">
@@ -1456,9 +1620,8 @@
             </button>
           </div>
 
-          <!-- Game Modes Preview Strip -->
           <div class="party-card-soft rounded-3xl p-5 sm:p-6">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-ink-500 mb-3 text-center">5 Built-In Family Game Modes</div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-ink-500 mb-3 text-center">5 Built-In Game Modes</div>
             <div class="flex flex-wrap justify-center gap-2.5">
               ${GAME_MODES.map(m => `
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl border-2 border-cream-200 bg-white text-xs sm:text-sm font-bold text-ink-900">
@@ -1485,7 +1648,7 @@
 
           <div class="text-center max-w-xl mx-auto">
             <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink-900 mb-2">Pick a Game to Host</h2>
-            <p class="text-sm text-ink-700 font-medium">Select a mode below to generate a live room code and open your lobby.</p>
+            <p class="text-sm text-ink-700 font-medium">Select a mode below to generate a live room code and open your online lobby.</p>
           </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -1511,7 +1674,7 @@
       `;
     }
 
-    // --- SCREEN 3: ACTIVE HOST LOBBY (CODE + QR POP UP HERE!) ---
+    // --- SCREEN 3: ACTIVE HOST LOBBY ---
     function renderHostLobby() {
       const mode = getMode(state.gameId);
       const playerList = Object.values(state.players);
@@ -1522,11 +1685,10 @@
         <div class="space-y-6 stage-in">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <button id="closeRoomBtn" class="btn-3d btn-white px-4 py-2 rounded-xl text-xs font-extrabold text-coral-600">✕ Close Lobby</button>
-            <div id="lobbyNetBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream-200 text-ink-700 text-xs font-extrabold">Opening Live Room...</div>
+            <div id="lobbyNetBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream-200 text-ink-700 text-xs font-extrabold">Connecting...</div>
           </div>
 
           <div class="grid lg:grid-cols-12 gap-6 items-start">
-            <!-- Left: Room Code & QR Code Card -->
             <div class="lg:col-span-5 party-card rounded-3xl p-6 text-center space-y-4">
               <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold" style="background:${mode.bg}; color:${mode.color}">
                 <span>${mode.icon}</span> ${escapeHtml(mode.title)}
@@ -1548,13 +1710,12 @@
               </div>
             </div>
 
-            <!-- Right: Joined Players & Start Controls -->
             <div class="lg:col-span-7 space-y-5">
               <div class="party-card rounded-3xl p-6">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <div>
                     <h2 class="font-display text-2xl font-bold text-ink-900">Players in Lobby (${playerList.length})</h2>
-                    <p class="text-xs font-semibold text-ink-500">Players pop up here live as soon as they scan or type the code!</p>
+                    <p class="text-xs font-semibold text-ink-500">Players pop up here live from anywhere as soon as they join!</p>
                   </div>
                   <button id="addBotBtn" class="btn-3d btn-white px-3.5 py-2 rounded-xl text-xs font-extrabold text-tealpop-600">+ Add Demo Bot</button>
                 </div>
@@ -1562,8 +1723,8 @@
                 ${playerList.length === 0 ? `
                   <div class="rounded-2xl border-2 border-dashed border-cream-300 bg-cream-50 p-8 text-center">
                     <div class="text-4xl mb-2">👋</div>
-                    <div class="font-display font-bold text-lg text-ink-900 mb-1">Waiting for the family to join...</div>
-                    <p class="text-xs text-ink-500 max-w-sm mx-auto">Open this page in another tab or on a phone, tap <strong>Join a Lobby</strong>, and enter <strong>${escapeHtml(state.roomCode)}</strong> — or tap <strong>+ Add Demo Bot</strong> to test solo!</p>
+                    <div class="font-display font-bold text-lg text-ink-900 mb-1">Waiting for players to join...</div>
+                    <p class="text-xs text-ink-500 max-w-sm mx-auto">Scan the QR code or share the Join Link so anyone can join with code <strong>${escapeHtml(state.roomCode)}</strong> — or tap <strong>+ Add Demo Bot</strong> to test solo!</p>
                   </div>
                 ` : `
                   <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -1572,7 +1733,7 @@
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 text-white shadow-sm" style="background:${p.color}">${p.avatar}</div>
                         <div class="min-w-0 flex-1">
                           <div class="font-extrabold text-sm text-ink-900 truncate">${escapeHtml(p.name)}</div>
-                          <div class="text-[10px] font-bold ${p.online ? 'text-tealpop-600' : 'text-ink-500'}">${p.isBot ? '🤖 Demo Bot' : (p.online ? '● Ready' : '○ Offline')}</div>
+                          <div class="text-[10px] font-bold text-tealpop-600">${p.isBot ? '🤖 Demo Bot' : '● Ready'}</div>
                         </div>
                       </div>
                     `).join('')}
@@ -1633,7 +1794,6 @@
             ${renderTimerWidget(state.trivia.timerLeft, state.trivia.timerMax, state.trivia.timerRunning)}
           </div>
 
-          <!-- Live Player Answer Status Strip -->
           <div class="party-card-soft rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               ${playerList.map(p => {
@@ -1651,7 +1811,6 @@
             <span class="text-xs font-extrabold text-ink-500">${answeredCount}/${playerList.length} Locked In</span>
           </div>
 
-          <!-- Question Stage -->
           <div class="party-card rounded-3xl p-6 sm:p-10">
             ${qObj.svg ? `<div class="mb-6 flex justify-center pop-bounce">${qObj.svg}</div>` : ''}
             <h2 class="font-display text-2xl sm:text-4xl font-bold text-ink-900 text-center leading-tight mb-8 max-w-4xl mx-auto">
@@ -1708,6 +1867,7 @@
     function renderHostMostLikely() {
       const prompt = state.ml.deck[state.ml.index] || '';
       const playerList = Object.values(state.players);
+      const candidates = getMlCandidates();
       const { leaders, maxVotes, totalVotes, sorted } = getMlResults();
       const votedCount = Object.keys(state.ml.voterMap).length;
 
@@ -1779,12 +1939,12 @@
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                   <h3 class="font-display text-lg font-bold text-ink-900">Live Voting (Phones + Optional Quick Tap)</h3>
-                  <p class="text-xs text-ink-500 font-semibold">Phones vote privately, or tap any family name below to add a room vote.</p>
+                  <p class="text-xs text-ink-500 font-semibold">Phones vote privately, or tap any player name below to add a room vote.</p>
                 </div>
                 <button id="revealMlBtn" class="btn-3d btn-amber px-6 py-2.5 rounded-2xl font-display font-bold text-base">👑 Reveal Winner (${totalVotes})</button>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
-                ${state.roster.map(name => {
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+                ${candidates.map(name => {
                   const v = state.ml.votes[name] || 0;
                   return `
                     <button data-host-ml-vote="${escapeHtml(name)}" class="btn-3d rounded-2xl p-3 border-2 text-center transition ${v > 0 ? 'bg-rose-50 border-coral-500' : 'bg-cream-50 border-cream-200 hover:border-coral-500/50'}">
@@ -1842,7 +2002,7 @@
       `;
     }
 
-    // --- SCREEN 6: PLAYER JOIN SCREEN ---
+    // --- SCREEN 6: PLAYER JOIN SCREEN (CLEAN PLACEHOLDER, NO FAMILY EXAMPLES) ---
     function renderPlayerJoin() {
       const p = state.player;
       return `
@@ -1864,7 +2024,7 @@
 
               <div>
                 <label class="block text-xs font-extrabold uppercase tracking-wider text-ink-500 mb-1.5">Your Name</label>
-                <input id="joinNameInput" type="text" maxlength="18" placeholder="e.g. Reka, Olivia, Noah..." value="${escapeHtml(p.name)}" class="w-full px-4 py-3 rounded-2xl bg-cream-100 border-2 border-cream-300 font-bold text-base text-ink-900 outline-none focus:border-coral-500" />
+                <input id="joinNameInput" type="text" maxlength="18" placeholder="Enter your name" value="${escapeHtml(p.name)}" class="w-full px-4 py-3.5 rounded-2xl bg-cream-100 border-2 border-cream-300 font-bold text-base text-ink-900 outline-none focus:border-coral-500" />
               </div>
 
               <div>
@@ -1876,10 +2036,11 @@
                 </div>
               </div>
 
+              ${p.status === 'connecting' && p.statusDetail ? `<div class="p-3 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-800 text-xs font-extrabold text-center">${escapeHtml(p.statusDetail)}</div>` : ''}
               ${p.errorMsg ? `<div class="p-3 rounded-2xl bg-rose-50 border-2 border-rose-200 text-coral-600 text-xs font-extrabold text-center">${escapeHtml(p.errorMsg)}</div>` : ''}
 
               <button id="submitJoinBtn" class="btn-3d btn-teal w-full py-4 rounded-2xl font-display font-bold text-lg" ${p.status === 'connecting' ? 'disabled' : ''}>
-                ${p.status === 'connecting' ? 'Connecting to Lobby...' : '🚀 Enter Lobby'}
+                ${p.status === 'connecting' ? 'Connecting...' : '🚀 Enter Lobby'}
               </button>
             </div>
           </div>
@@ -1887,7 +2048,7 @@
       `;
     }
 
-    // --- SCREEN 7: PLAYER WAITING IN LOBBY (CAN EDIT NAME & AVATAR LIVE!) ---
+    // --- SCREEN 7: PLAYER WAITING IN LOBBY ---
     function renderPlayerLobby() {
       const p = state.player;
       const snap = p.snapshot;
@@ -1904,7 +2065,6 @@
             <p class="text-xs font-bold text-coral-500 uppercase tracking-wider mt-1">${escapeHtml(snap?.gameTitle || 'Game Night')}</p>
             <p class="text-sm text-ink-700 font-medium mt-2">Waiting for <strong>${escapeHtml(snap?.hostName || 'the host')}</strong> to press Start...</p>
 
-            <!-- Live Editable Name & Avatar -->
             <div class="mt-5 p-4 rounded-2xl bg-cream-100 border-2 border-cream-200 text-left space-y-3">
               <div class="text-[11px] font-extrabold uppercase tracking-wider text-ink-500">Change Your Name or Avatar Anytime</div>
               <div class="flex gap-2">
@@ -1918,7 +2078,6 @@
               </div>
             </div>
 
-            <!-- Who's in the lobby -->
             <div class="mt-4 text-left">
               <div class="text-[11px] font-extrabold uppercase tracking-wider text-ink-500 mb-2">Players Here (${players.length})</div>
               <div class="flex flex-wrap gap-1.5">
@@ -1958,7 +2117,6 @@
         `;
       }
 
-      // Most Likely Controller
       if (snap.gameId === 'whos_most_likely' && snap.ml) {
         const m = snap.ml;
         if (m.revealed) {
@@ -1973,6 +2131,7 @@
             </div>
           `;
         }
+        const candidates = snap.candidates || (snap.players || []).map(pl => pl.name);
         return `
           <div class="max-w-md mx-auto space-y-4 stage-in">
             <div class="party-card-soft rounded-2xl px-4 py-2.5 flex justify-between items-center text-xs font-extrabold">
@@ -1983,7 +2142,7 @@
               <h3 class="font-display text-xl font-bold text-ink-900 text-center mb-4">${escapeHtml(m.prompt)}</h3>
               ${p.submitted ? `<div class="mb-3 p-2.5 rounded-xl bg-teal-50 border border-teal-200 text-center text-xs font-extrabold text-teal-800">🗳️ Voted for ${escapeHtml(p.submitted)} (tap to change)</div>` : ''}
               <div class="grid grid-cols-2 gap-2 max-h-[52vh] overflow-y-auto pr-1">
-                ${(snap.roster || state.roster).map(name => `
+                ${candidates.map(name => `
                   <button data-p-ml="${escapeHtml(name)}" class="btn-3d px-3 py-3 rounded-xl font-extrabold text-sm border-2 ${p.submitted === name ? 'bg-coral-500 text-white border-coral-600' : 'bg-cream-50 text-ink-900 border-cream-200'}">${escapeHtml(name)}</button>
                 `).join('')}
               </div>
@@ -1992,7 +2151,6 @@
         `;
       }
 
-      // Trivia Controller
       if (snap.trivia) {
         const t = snap.trivia;
         const letters = ['A', 'B', 'C', 'D'];
@@ -2038,7 +2196,7 @@
 
       bind('goHostPickBtn', () => { sfx.pop(); state.screen = 'host_pick'; render(); });
       bind('goPlayerJoinBtn', () => { sfx.pop(); state.player.errorMsg = ''; state.screen = 'player_join'; render(); });
-      bind('backToHomeBtn', () => { sfx.pop(); state.screen = 'home'; render(); });
+      bind('backToHomeBtn', () => { sfx.pop(); teardownNetwork(); state.player.status = 'idle'; state.screen = 'home'; render(); });
 
       const hostNameInp = document.getElementById('hostNameInput');
       if (hostNameInp) hostNameInp.addEventListener('input', () => { state.hostName = hostNameInp.value.trim() || 'Host'; saveLocal(); });
@@ -2090,11 +2248,10 @@
           sfx.pop();
           state.ml.votes[n] = (state.ml.votes[n] || 0) + 1;
           render();
-          syncAllPlayers();
+          publishHostState();
         });
       });
 
-      // Player Join
       document.querySelectorAll('[data-pick-avatar]').forEach(btn => {
         btn.addEventListener('click', () => {
           sfx.pop();
@@ -2110,12 +2267,11 @@
         connectPlayerToRoom(code, name);
       });
 
-      // Player Lobby Live Profile Edit
       bind('saveProfileBtn', () => {
         const val = (document.getElementById('lobbyEditName')?.value || '').trim().slice(0, 18);
         if (!val) return;
         state.player.name = val;
-        try { localStorage.setItem('dmv_pname_v1', val); } catch (e) {}
+        try { localStorage.setItem('dmv_pname_v4', val); } catch (e) {}
         sendToHost({ type: 'UPDATE_PROFILE', playerId: state.player.id, name: state.player.name, avatar: state.player.avatar, color: state.player.color });
         showToast('Name updated!');
         render();
@@ -2124,14 +2280,13 @@
         btn.addEventListener('click', () => {
           sfx.pop();
           state.player.avatar = btn.dataset.liveAvatar;
-          try { localStorage.setItem('dmv_pavatar_v1', state.player.avatar); } catch (e) {}
+          try { localStorage.setItem('dmv_pavatar_v4', state.player.avatar); } catch (e) {}
           sendToHost({ type: 'UPDATE_PROFILE', playerId: state.player.id, name: state.player.name, avatar: state.player.avatar, color: state.player.color });
           render();
         });
       });
-      bind('leaveLobbyBtn', leavePlayerRoom);
+      bind('leaveLobbyBtn', () => leavePlayerRoom(true));
 
-      // Player Game Controls
       document.querySelectorAll('[data-p-opt]').forEach(btn => {
         btn.addEventListener('click', () => {
           const opt = Number(btn.dataset.pOpt);
@@ -2156,7 +2311,6 @@
       });
     }
 
-    // Roster & Scores Modal
     function renderRosterModal() {
       document.querySelectorAll('.modal-tab').forEach(b => {
         const active = b.dataset.mtab === modalTab;
@@ -2178,70 +2332,68 @@
           `).join('')}</div>
         ` : `<div class="text-center py-8 text-sm font-bold text-ink-500">No active lobby players yet. Create or join a lobby to see live scores!</div>`;
       } else if (modalTab === 'crowns') {
-        const list = state.roster.map(n => ({ n, w: state.mostLikelyWins[n] || 0 })).sort((a, b) => b.w - a.w || a.n.localeCompare(b.n));
-        body.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${list.map(x => `
-          <div class="rounded-xl px-3 py-2 border-2 flex justify-between items-center ${x.w > 0 ? 'bg-amber-50 border-amberpop-400' : 'bg-cream-50 border-cream-200'}">
-            <span class="font-bold text-sm truncate">${x.w > 0 ? '👑 ' : ''}${escapeHtml(x.n)}</span>
-            <span class="font-display font-bold text-coral-500">${x.w}</span>
+        const entries = Object.entries(state.mostLikelyWins).sort((a, b) => b[1] - a[1]);
+        body.innerHTML = entries.length ? `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${entries.map(([n, w]) => `
+          <div class="rounded-xl px-3 py-2 border-2 flex justify-between items-center bg-amber-50 border-amberpop-400">
+            <span class="font-bold text-sm truncate">👑 ${escapeHtml(n)}</span>
+            <span class="font-display font-bold text-coral-500">${w}</span>
           </div>
-        `).join('')}</div>`;
+        `).join('')}</div>` : `<div class="text-center py-8 text-sm font-bold text-ink-500">No Most Likely crowns awarded yet!</div>`;
       } else {
         body.innerHTML = `
+          <p class="text-xs text-ink-500 font-semibold mb-3">Joined lobby players are automatically included in "Who's Most Likely To...". Add extra names below only if someone is playing without a phone:</p>
           <div class="flex gap-2 mb-4">
-            <input id="addFamilyInp" type="text" placeholder="Add a family member..." class="flex-1 px-4 py-2.5 rounded-xl bg-cream-100 border-2 border-cream-300 text-sm font-bold outline-none focus:border-coral-500" />
+            <input id="addFamilyInp" type="text" placeholder="Add an extra name..." class="flex-1 px-4 py-2.5 rounded-xl bg-cream-100 border-2 border-cream-300 text-sm font-bold outline-none focus:border-coral-500" />
             <button id="addFamilyBtn" class="btn-3d btn-teal px-5 py-2 rounded-xl text-xs font-extrabold">+ Add</button>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            ${state.roster.map((n, i) => `
-              <div class="rounded-xl px-3 py-2 bg-cream-50 border-2 border-cream-200 flex items-center justify-between gap-2">
-                <span class="font-bold text-sm truncate">${escapeHtml(n)}</span>
-                <button data-del-fam="${i}" class="text-ink-500 hover:text-coral-600 font-bold text-xs">✕</button>
-              </div>
-            `).join('')}
-          </div>
-          <div class="mt-4 text-right">
-            <button id="restore22Btn" class="text-xs font-extrabold text-tealpop-600 hover:underline">Restore Default 22 Family Names</button>
-          </div>
+          ${state.extraNames.length ? `
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${state.extraNames.map((n, i) => `
+                <div class="rounded-xl px-3 py-2 bg-cream-50 border-2 border-cream-200 flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm truncate">${escapeHtml(n)}</span>
+                  <button data-del-fam="${i}" class="text-ink-500 hover:text-coral-600 font-bold text-xs">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : `<div class="text-center py-4 text-xs font-bold text-ink-500">No extra names added.</div>`}
         `;
         const addFn = () => {
           const inp = document.getElementById('addFamilyInp');
           const v = (inp.value || '').trim();
-          if (!v || state.roster.some(x => x.toLowerCase() === v.toLowerCase())) return;
-          state.roster.push(v); saveLocal(); renderRosterModal(); syncAllPlayers();
+          if (!v || state.extraNames.some(x => x.toLowerCase() === v.toLowerCase())) return;
+          state.extraNames.push(v); saveLocal(); renderRosterModal(); publishHostState();
         };
         document.getElementById('addFamilyBtn').addEventListener('click', addFn);
         document.getElementById('addFamilyInp').addEventListener('keydown', e => { if (e.key === 'Enter') addFn(); });
         body.querySelectorAll('[data-del-fam]').forEach(b => b.addEventListener('click', () => {
-          if (state.roster.length <= 2) return;
-          state.roster.splice(Number(b.dataset.delFam), 1); saveLocal(); renderRosterModal(); syncAllPlayers();
+          state.extraNames.splice(Number(b.dataset.delFam), 1); saveLocal(); renderRosterModal(); publishHostState();
         }));
-        document.getElementById('restore22Btn').addEventListener('click', () => {
-          state.roster = [...DEFAULT_FAMILY_ROSTER]; saveLocal(); renderRosterModal(); syncAllPlayers(); showToast('Restored all 22 names!');
-        });
       }
     }
 
     function init() {
       loadSaved();
 
-      // Check if opened via QR code (?room=XXXX)
       try {
         const params = new URLSearchParams(window.location.search);
         const r = params.get('room');
+        const s = params.get('s');
+        if (s !== null && !isNaN(Number(s))) {
+          state.player.preferredServer = Math.max(0, Math.min(BROKERS.length - 1, Number(s)));
+        }
         if (r && r.trim()) {
           state.player.roomInput = r.trim().toUpperCase().slice(0, 6);
           state.screen = 'player_join';
         }
       } catch (e) {}
 
-      // Static Header / Modal Listeners
       document.getElementById('homeBtn').addEventListener('click', () => {
         if (state.role === 'host' && state.roomCode) {
           if (confirm('Close the current lobby and return home?')) closeHostRoom();
         } else if (state.role === 'player' && state.player.status === 'connected') {
-          if (confirm('Leave the current lobby?')) leavePlayerRoom();
+          if (confirm('Leave the current lobby?')) leavePlayerRoom(true);
         } else {
-          state.screen = 'home'; render();
+          teardownNetwork(); state.screen = 'home'; render();
         }
       });
 
@@ -2265,10 +2417,9 @@
       document.getElementById('resetAllStatsBtn').addEventListener('click', () => {
         state.mostLikelyWins = {};
         Object.values(state.players).forEach(p => p.score = 0);
-        saveLocal(); renderRosterModal(); render(); syncAllPlayers(); showToast('Scores & crowns reset!');
+        saveLocal(); renderRosterModal(); render(); publishHostState(); showToast('Scores & crowns reset!');
       });
 
-      // QR URL Settings Modal
       const closeQr = () => { const m = document.getElementById('qrSettingsModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
       document.getElementById('closeQrSettingsBtn').addEventListener('click', closeQr);
       document.getElementById('qrSettingsModal').addEventListener('click', e => { if (e.target.id === 'qrSettingsModal') closeQr(); });
@@ -2280,7 +2431,6 @@
         saveLocal(); render(); closeQr(); showToast('QR code updated!');
       });
 
-      // Reactions
       document.querySelectorAll('.reaction-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const emoji = btn.dataset.emoji;
@@ -2289,7 +2439,7 @@
             sendToHost({ type: 'REACTION', emoji, name: state.player.name });
           } else if (state.role === 'host') {
             spawnEmoji(emoji, 5, state.hostName);
-            broadcastFromHost({ type: 'REACTION', emoji, name: state.hostName });
+            publishHostEvent({ type: 'REACTION', emoji, name: state.hostName });
           }
         });
       });
