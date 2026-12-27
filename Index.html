@@ -1,0 +1,351 @@
+﻿<html lang="en">
+<head><meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DMV Family Game Night</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" />
+<style>
+  body { font-family: 'Fredoka', sans-serif; background-color: #1a1a2e; color: #ffffff; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+
+<!-- Host Top Controls -->
+<header id="hostHeader" class="w-full max-w-4xl flex justify-between items-center mb-6">
+  <div class="flex items-center space-x-3">
+    <span class="text-xl font-bold tracking-wider uppercase text-purple-400">DMV Family Game Night</span>
+    <span id="roomCodePill" class="bg-gray-800 text-sm font-semibold px-3 py-1 rounded-full border border-gray-700">Room: <span id="displayRoomCode">XXXX</span></span>
+  </div>
+  
+  <div class="flex items-center space-x-2">
+    <!-- QR TOGGLE BUTTON -->
+    <button id="openHostQrBtn" aria-label="Toggle QR Code" class="bg-gray-800 hover:bg-gray-700 p-2 rounded-full border border-gray-700 transition">
+      <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v10m6-6H8m5-2v10m6-6H6" />
+      </svg>
+    </button>
+    <button id="muteBtn" class="bg-gray-800 hover:bg-gray-700 p-2 rounded-full border border-gray-700 transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+      </svg>
+    </button>
+    <button id="trophyBtn" class="bg-gray-800 hover:bg-gray-700 p-2 rounded-full border border-gray-700 transition">
+      <svg class="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+
+<!-- Views Wrapper -->
+<main class="w-full max-w-4xl flex-1 flex flex-col items-center justify-center">
+
+
+  <!-- LOGIN & LOBBY VIEW -->
+  <section id="lobbyView" class="w-full max-w-md bg-gray-900 border border-gray-800 p-8 rounded-2xl shadow-2xl text-center space-y-6">
+    <h1 class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">DMV Game Night</h1>
+    
+    <!-- Player Room Code Input -->
+    <div id="playerRoomEntry" class="space-y-4">
+      <p class="text-sm text-gray-400">Already in the game? Enter room code to rejoin:</p>
+      <input type="text" id="joinRoomInput" placeholder="Enter Room Code (e.g. D1M7)" maxlength="4" class="w-full p-3 rounded-xl bg-gray-800 border border-gray-700 text-center uppercase text-xl font-bold tracking-widest focus:ring-2 focus:ring-purple-500 outline-none" />
+      <button id="rejoinBtn" class="w-full bg-purple-600 hover:bg-purple-500 py-3 rounded-xl font-semibold transition">Rejoin Room</button>
+    </div>
+
+
+    <!-- Host Mode Switcher -->
+    <div class="border-t border-gray-800 pt-6 space-y-3">
+      <p class="text-sm font-semibold uppercase tracking-wider text-gray-400">Host Mode</p>
+      <div id="modeSwitcher" class="grid grid-cols-2 gap-2">
+        <button data-mode="dmv-trivia" class="mode-btn bg-gray-800 hover:bg-gray-700 p-3 rounded-xl border border-gray-700 transition">DMV Culture Trivia</button>
+        <button data-mode="majority-wins" class="mode-btn bg-gray-800 hover:bg-gray-700 p-3 rounded-xl border border-gray-700 transition">Majority Wins</button>
+        <button data-mode="photo-guess" class="mode-btn bg-gray-800 hover:bg-gray-700 p-3 rounded-xl border border-gray-700 transition">Photo Guess</button>
+        <button data-mode="music-quiz" class="mode-btn bg-gray-800 hover:bg-gray-700 p-3 rounded-xl border border-gray-700 transition">Go-Go Music Quiz</button>
+        <button data-mode="most-likely" class="mode-btn bg-gray-800 hover:bg-gray-700 p-3 rounded-xl border border-gray-700 transition">Who's Most Likely</button>
+        <button data-mode="speed-round" class="mode-btn bg-gray-800 hover:bg-gray-700 p-3 rounded-xl border border-gray-700 transition">Speed Round</button>
+      </div>
+      <button id="startHostGameBtn" class="w-full mt-4 bg-gradient-to-r from-purple-500 to-pink-600 font-bold py-3.5 rounded-xl shadow-lg transition">Start Game</button>
+    </div>
+  </section>
+
+
+  <!-- GAMEPLAY VIEW -->
+  <section id="gameView" class="w-full hidden flex-col items-center space-y-6">
+    <!-- Round Meta -->
+    <div class="flex items-center justify-between w-full text-sm font-bold uppercase tracking-wide">
+      <span id="difficultyBadge">Difficulty</span>
+      <span id="questionCounter">Question 1 of 10</span>
+    </div>
+
+
+    <!-- Main Question Box -->
+    <div id="questionWrapper" class="w-full bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-xl space-y-4">
+      <h2 id="questionText" class="text-2xl font-bold leading-snug">Question text loads here...</h2>
+      
+      <!-- Power up indicator -->
+      <div id="activePowerUpBanner" class="hidden text-xs font-semibold py-1 px-3 rounded-full bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 w-fit">
+        Active: Double Down (2x Points)
+      </div>
+
+
+      <div id="optionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Buttons injected dynamically -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LEADERBOARD VIEW -->
+  <section id="leaderboardView" class="w-full hidden flex-col items-center space-y-6">
+    <h3 class="text-2xl font-bold uppercase tracking-widest text-purple-400">Round Leaderboard</h3>
+    <div id="leaderboardList" class="w-full max-w-md bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-xl space-y-4">
+      <!-- Ranks populate dynamically -->
+    </div>
+  </section>
+
+
+  <!-- END PODIUM VIEW -->
+  <section id="endView" class="w-full hidden flex-col items-center space-y-8 text-center">
+    <h1 class="text-4xl font-extrabold uppercase tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">Winners!</h1>
+    
+    <div id="podium" class="flex items-end justify-center space-x-6 w-full max-w-md pb-6 border-b border-gray-800">
+      <!-- Podium columns inject dynamically -->
+    </div>
+
+
+    <!-- Host Back to Menu Button -->
+    <button id="backToMenuBtn" class="bg-gradient-to-r from-purple-600 to-pink-600 px-8 py-3.5 rounded-full font-bold shadow-lg transition transform hover:scale-105">
+      Back to Main Menu / Select New Game
+    </button>
+  </section>
+
+
+</main>
+
+
+<!-- HOST QR MODAL -->
+<section id="hostQrModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+  <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center space-y-4 relative">
+    <button id="closeHostQrBtn" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+
+    <h3 class="text-xl font-bold text-gray-200">Scan to Join</h3>
+
+
+    <!-- Dynamic SVG injected here -->
+    <div id="hostQrModalSvg" class="mx-auto bg-white p-4 rounded-xl w-48 h-48 flex items-center justify-center text-black">
+      <span class="text-xs font-mono">QR Placeholder</span>
+    </div>
+
+
+    <div class="space-y-1">
+      <p class="text-sm text-gray-400">Room Code</p>
+      <p id="hostQrModalCode" class="text-2xl font-black tracking-widest text-purple-400">XXXX</p>
+    </div>
+
+
+    <input type="text" id="hostQrModalUrl" readonly class="w-full p-2 bg-gray-800 text-gray-300 text-xs rounded-lg text-center select-all border border-gray-700" />
+    
+    <button id="doneHostQrBtn" class="w-full bg-purple-600 hover:bg-purple-500 py-2.5 rounded-xl font-semibold text-sm transition">Done</button>
+  </div>
+</section>
+
+
+<script>
+  // Game State
+  const state = {
+    roomCode: "D1M7",
+    players: [],
+    mode: "dmv-trivia",
+    currentQuestionIndex: 0,
+    activePowerUps: []
+  };
+
+
+  // Question Bank with New DMV Trivia Questions & Grits Option
+  const QUESTIONS_DMV_TRIVIA = [
+    {
+      question: "Which of these classic local breakfast orders is a staple debate at DMV family tables?",
+      difficulty: "Classic",
+      difficultyColor: "#f59e0b", // Amber
+      options: [
+        "Grits with cheese and butter",
+        "Grits with sugar",
+        "Scrapple and eggs",
+        "Fried fish and white bread"
+      ],
+      answer: "Grits with cheese and butter"
+    },
+    {
+      question: "You're heading to a cookout in PG County. What are you bringing to ensure you don't hear any complaints?",
+      difficulty: "Chill",
+      difficultyColor: "#10b981", // Green
+      options: [
+        "Store bought potato salad",
+        "Spiced wings and half-smokes",
+        "Unseasoned chicken",
+        "Plain tap water"
+      ],
+      answer: "Spiced wings and half-smokes"
+    },
+    {
+      question: "When navigating the DMV, what color line on the Metro train map will get you from Greenbelt to Branch Avenue?",
+      difficulty: "Pro",
+      difficultyColor: "#ef4444", // Red
+      options: [
+        "Red Line",
+        "Blue Line",
+        "Green Line",
+        "Yellow Line"
+      ],
+      answer: "Green Line"
+    },
+    {
+      question: "What footwear choice is unanimously respected acrossDC, Maryland, and Virginia as timeless?",
+      difficulty: "Chill",
+      difficultyColor: "#10b981",
+      options: [
+        "Crisp Air Forces",
+        "Crocs with socks",
+        "Dress shoes to the cookout",
+        "Barefoot"
+      ],
+      answer: "Crisp Air Forces"
+    },
+    {
+      question: "Which iconic dessert involves thin layers of yellow cake stacked high with chocolate fudge frosting?",
+      difficulty: "Classic",
+      difficultyColor: "#f59e0b",
+      options: [
+        "New York Cheesecake",
+        "Smith Island Cake",
+        "Tres Leches",
+        "Pound Cake"
+      ],
+      answer: "Smith Island Cake"
+    }
+  ];
+
+
+  // DOM Elements
+  const openHostQrBtn = document.getElementById('openHostQrBtn');
+  const closeHostQrBtn = document.getElementById('closeHostQrBtn');
+  const doneHostQrBtn = document.getElementById('doneHostQrBtn');
+  const hostQrModal = document.getElementById('hostQrModal');
+  const backToMenuBtn = document.getElementById('backToMenuBtn');
+  const lobbyView = document.getElementById('lobbyView');
+  const gameView = document.getElementById('gameView');
+  const leaderboardView = document.getElementById('leaderboardView');
+  const endView = document.getElementById('endView');
+
+
+  // QR Modal Toggle
+  openHostQrBtn.addEventListener('click', () => {
+    document.getElementById('hostQrModalCode').textContent = state.roomCode;
+    document.getElementById('hostQrModalUrl').value = \`https://dmv-gamenight.local/join?room=\${state.roomCode}\`;
+    hostQrModal.classList.remove('hidden');
+    hostQrModal.classList.add('flex');
+  });
+
+
+  closeHostQrBtn.addEventListener('click', () => {
+    hostQrModal.classList.add('hidden');
+    hostQrModal.classList.remove('flex');
+  });
+
+
+  doneHostQrBtn.addEventListener('click', () => {
+    hostQrModal.classList.add('hidden');
+    hostQrModal.classList.remove('flex');
+  });
+
+
+  // Host Mode Switcher
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('bg-purple-600', 'text-white'));
+      btn.classList.add('bg-purple-600', 'text-white');
+      state.mode = btn.dataset.mode;
+    });
+  });
+
+
+  // Start Game Flow
+  document.getElementById('startHostGameBtn').addEventListener('click', () => {
+    lobbyView.classList.add('hidden');
+    gameView.classList.remove('hidden');
+    gameView.classList.add('flex');
+    loadQuestion(0);
+  });
+
+
+  // Back to Main Menu from End Screen
+  backToMenuBtn.addEventListener('click', () => {
+    endView.classList.add('hidden');
+    lobbyView.classList.remove('hidden');
+    // Reset Views
+    document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+    lobbyView.classList.remove('hidden');
+    lobbyView.classList.add('block');
+  });
+
+
+  // Question Runner
+  function loadQuestion(index) {
+    if (index >= QUESTIONS_DMV_TRIVIA.length) {
+      showEndScreen();
+      return;
+    }
+
+
+    const q = QUESTIONS_DMV_TRIVIA[index];
+    document.getElementById('questionCounter').textContent = \`Question \${index + 1} of \${QUESTIONS_DMV_TRIVIA.length}\`;
+    document.getElementById('difficultyBadge').textContent = q.difficulty;
+    document.getElementById('difficultyBadge').style.color = q.difficultyColor;
+    document.getElementById('questionText').textContent = q.question;
+
+
+    const grid = document.getElementById('optionsGrid');
+    grid.innerHTML = '';
+
+
+    q.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'w-full p-4 bg-gray-800 hover:bg-gray-700 rounded-xl border border-gray-700 text-left transition font-medium';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => handleAnswer(opt, q.answer));
+      grid.appendChild(btn);
+    });
+  }
+
+
+  function handleAnswer(selected, correct) {
+    if (selected !== correct) {
+      // Example of Wrong Answer Marking (Host POV)
+      alert("Oops! Wrong answer. The correct answer was: " + correct);
+    }
+    
+    // Simulate progression to leaderboard or next q
+    state.currentQuestionIndex++;
+    if (state.currentQuestionIndex < QUESTIONS_DMV_TRIVIA.length) {
+      loadQuestion(state.currentQuestionIndex);
+    } else {
+      showEndScreen();
+    }
+  }
+
+
+  function showEndScreen() {
+    gameView.classList.add('hidden');
+    endView.classList.remove('hidden');
+    endView.classList.add('flex');
+  }
+</script>
+</body>
+</html>
